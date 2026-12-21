@@ -45,6 +45,39 @@ stat values 20/600 tabular. Reading serif only for long-form text.
 Mono only for ids, urls, keys — and it inherits the row size.
 No one-off sizes; if it is not on the scale it is wrong.
 
+## Typefaces: sans, serif, mono, small caps
+
+Four roles, no others. Drafted from existing practice across
+the apps; flagged items need review before they harden.
+
+- Sans (`--font-ui`): the default. Navigation, buttons, labels,
+  tables, forms, headings, brand, metadata, counts in chrome.
+  If in doubt, sans.
+- Serif (`--font-reading`): reading text only — note and
+  article body, long-form prose the user settles into. Never
+  UI chrome, buttons, labels, metadata, or table cells. A
+  note's title in a list is UI (sans); the note's body is
+  reading (serif).
+- Monospaced (`--font-mono`): code, ids/nicks, file paths,
+  URLs, and numbers that must align or be compared in a column
+  (times, durations, metrics). It inherits the row's font size
+  — mono never shrinks — and tabular figures
+  (`font-variant-numeric: tabular-nums`) are preferred over
+  mono for aligned numbers in sans UI. Never body text,
+  headings, or labels. Keyboard shortcuts in help may be mono
+  (needs review).
+- Small caps: section and field labels only — panel eyebrow
+  labels, table column heads, kind labels. The label role is
+  one token set: 11px (`--text-xs`), uppercase, 0.04em tracking
+  (`--tracking-label`; 0.06em wide variant for sidebar section
+  titles), muted, semibold. Never sentences, buttons, titles,
+  or emphasis inside prose.
+- Small caps means uppercase + tracking, not true small-caps
+  glyphs (`font-variant-caps`): the UI sans has no reliable
+  true small caps across web/native, and uppercase+tracking is
+  what every app already does. One choice, everywhere (needs
+  review if true small caps are wanted for reading surfaces).
+
 ## Layout
 
 - Content column 1180px centered, 16px web padding; native one

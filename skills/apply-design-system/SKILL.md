@@ -38,10 +38,16 @@ description: Build or change any app surface (web, iOS, Mac) using the shared to
    `/`/Cmd-K search, `?` help listing "Label (shortcut)",
    focus never stolen by refresh, no traps, single-key bindings
    only outside text fields. Same key, same meaning, every app.
-10. Type only from the scale table in guidelines (micro 10 to
+10. Typefaces by role: sans for all UI chrome; serif only for
+    reading text (note/article body); mono only for code, ids,
+    paths, aligned numbers, inheriting row size; small caps
+    (11px uppercase, 0.04em, muted) only for section/field
+    labels, never buttons/titles/sentences. Uppercase+tracking,
+    not true small-caps glyphs.
+11. Type only from the scale table in guidelines (micro 10 to
     xxl 20); detail is 12 muted, labels 11 uppercase, mono
     inherits row size. No literal sizes anywhere.
-11. Single-source values (icon colors, widget background,
+12. Single-source values (icon colors, widget background,
     accent, radii, layout widths) come from tokens only. To
     change one, change it in the design system and re-pin;
     never patch one app.
