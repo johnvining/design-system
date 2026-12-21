@@ -91,11 +91,17 @@ Four roles, no others.
 
 ## Layout
 
-- Content column 1180px centered, 16px web padding; native one
-  20pt left edge on every device. Header bar confined to the
-  content column — hairline ends at the content edges.
+- Web content column 1180px centered, 16px web padding; native
+  one 20pt left edge on every device. Header bar confined to the
+  content column — hairline ends at the content edges. The
+  1180px cap is a web/reading measure, not a native layout: see
+  Native windows below.
 - Brand lowercase. Cross-app links sit in the right margin only
   when the viewport is wide enough to have one (≥1540px).
+  An app built for someone else is outside the set: it is not
+  listed in other apps' cross-app links, and it shows no
+  cross-app links itself. (Status surfaces may still report
+  on it; that is status, not cross-linking.)
 - Vertical alignment is exact. Rows in a band share tracks
   (shared grid/subgrid tracks, as in aligned card bands), so
   titles, values, and detail lines start at the same height
@@ -153,6 +159,70 @@ The header is one row inside the content column, never a card:
 - Sidebar is plain text rows, no surface. Selected row: hover
   ground + straight 2px accent bar, square corners.
 
+## Native windows
+
+Mac and iOS windows follow the same header, density, and
+spacing rules as web. A native window is not a web page pasted
+into a frame, and platform defaults do not override tokens.
+
+- The app name appears once. The header brand is it: lowercase,
+  15/600, with system details beside it (counts, unfiled, sync
+  state — muted, tabular, 11–12px). Never repeat the app name
+  as a large in-page title under the window title, and never
+  show both a window title and a content title saying the same
+  thing. A heading inside the content names the current view
+  or item, on the type scale, only when it says something the
+  brand does not.
+- The toolbar is the header row. Global actions (settings,
+  search, new, view switches) sit in the same 44pt header row
+  as the brand, on the same baseline, above the same hairline.
+  Never a floating pill, card, or detached cluster in a corner,
+  and never a second toolbar row that exists only to hold two
+  or three controls. Sync state is a system detail — quiet
+  muted text beside the brand or at the right end of the
+  header — not a pill button.
+- No refresh control where sync or auto-refresh already covers
+  the surface. A synced indicator next to a refresh button is
+  a contradiction: pick silent sync (the default) and show
+  state, or manual refresh and show no sync claim.
+- Content fills the window, in both dimensions. Capture
+  fields, lists, and tables use the full available width; a
+  sidebar takes the `--sidebar-width` token where the app has
+  one and the list/detail takes the rest. A maximum column
+  width applies only to reading prose (the reading measure),
+  never to a capture/list surface: a narrow centered column
+  with vast empty margins in a wide window is wrong. Test by
+  widening: if widening only adds empty margin, the layout is
+  wrong (reading surfaces excepted).
+- Empty states are compact and adjacent to the controls they
+  relate to: one or two muted lines next to the capture field
+  or at the head of the empty list, never a message centered
+  in a vast empty area, and never a huge empty input. A
+  capture field starts at the height its content needs (a few
+  lines) and grows with the text; it does not reserve half
+  the window for text that is not there. The window's default
+  size fits the content the app actually opens with — an app
+  that opens nearly empty opens small — and every window
+  stays fully usable at small sizes (see Responsive).
+- One primary action per surface, with consistent emphasis:
+  the primary is filled/accent, everything else is quiet
+  (text, icon, or hairline outline). The same role gets the
+  same emphasis in every state and every app; a secondary
+  action never looks primary, and the primary never looks
+  disabled or quiet. If two buttons compete, one of them is
+  not primary.
+- Archive and history are views, placed like views: a global
+  archive/history switch is a header global view action; an
+  archive scoped to one list sits in that list's footer,
+  adjacent to its last item, or in the list's own toolbar.
+  Never an orphaned button alone in a bottom corner or
+  floating away from the thing it archives or reveals.
+- Density and spacing tokens are mandatory on native, at the
+  same numbers as web (pt = px): the space scale, 44pt header,
+  28pt button height, type scale, radii. No platform-default
+  chunky padding, no arbitrary gaps, no per-app spacing. If a
+  gap is not on the space scale, it is wrong.
+
 ## Responsive
 
 Drafted from existing practice; flagged items need review.
@@ -171,7 +241,8 @@ Drafted from existing practice; flagged items need review.
   card, and never squeezes main content below readable width.
 - Cross-app links top-right only when the right margin is
   ≥180px (≥1540px viewport), hidden otherwise, never wrapping
-  into the header.
+  into the header. Apps built for someone else neither appear
+  in the list nor show the list.
 - Card/panel grids: multi-column on desktop, single column on
   phone; card rows/bands align where a grid exists; no fixed
   heights that clip content.

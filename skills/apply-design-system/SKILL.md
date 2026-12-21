@@ -21,7 +21,9 @@ description: Build or change any app surface (web, iOS, Mac) using the shared to
    each with tooltip/label and shortcut where one exists.
    Hairline: 1px `--hairline` on the inner row, spanning the
    content width inside the 16px padding, header 44px including
-   the line. Cross-app links only in a wide right margin.
+   the line. Cross-app links only in a wide right margin; an app
+   built for someone else is never listed in them and shows
+   none itself.
    Sidebar is plain rows at the single `--sidebar-width` token
    (250px). Refresh by push or silent polling; no refresh
    button where auto-refresh covers it, otherwise wait until
@@ -88,3 +90,26 @@ description: Build or change any app surface (web, iOS, Mac) using the shared to
     (aspect-ratio, object-fit), panels, and scrollbars
     (scrollbar-gutter); loading is static text/block at final
     size, never shimmer/skeleton; refresh never moves UI.
+17. Native windows: the app name appears once — header brand
+    lowercase 15/600 with system details beside it, never a
+    duplicated large in-page title under the window title.
+    The toolbar is the header row (same baseline, same
+    hairline), never a floating pill or detached cluster;
+    sync state is quiet muted text, not a pill button. No
+    refresh control where sync/auto-refresh covers the
+    surface. Content fills the window: capture/list/table at
+    full available width (sidebar at the shared token where
+    one exists); a max column width is for reading prose
+    only, never a narrow centered capture/list column in a
+    wide window. Empty states compact, adjacent to their
+    controls; capture field starts a few lines tall and grows
+    with content; default window size fits what the app opens
+    with and stays usable small. One primary action per
+    surface (filled/accent), the rest quiet, same emphasis
+    for the same role everywhere. Archive/history is a header
+    global view action or a footer adjacent to its list,
+    never an orphaned corner button. Density/spacing/type
+    tokens mandatory on native at web numbers (pt = px); no
+    platform-default padding, no arbitrary gaps. Verify at
+    default, small, and wide sizes: widening must add content
+    room, not empty margin (reading excepted).
