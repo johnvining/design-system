@@ -166,6 +166,14 @@ Drafted from existing practice; flagged items need review.
 - Type scale does not shrink on phone (13px UI floor);
   reading-text line length is capped by the content column.
 - No animation on resize or collapse; layout changes instantly.
+- Small windows are a first-class size, not an edge case:
+  every app stays fully usable narrow AND short (half-screen,
+  sidebar-sized, menu-bar popover). Dense layout, no wasted
+  padding, header collapses to essentials, sidebar drawer or
+  hidden, panels stack, primary action and keyboard navigation
+  still work, nothing clipped, no horizontal scroll.
+  Minimized/collapsed sections start minimized where set.
+  Compact is the default density, not a special mode.
 
 ## Interaction
 
