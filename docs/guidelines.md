@@ -145,7 +145,17 @@ The header is one row inside the content column, never a card:
 - Capture is instant: focused blank field, autosave, Enter is a
   newline where text is the point. Suggestions are shown, never
   auto-applied; the user is in charge.
-- No animation on state changes. Disabled at 0.45 opacity.
+- No animations, ever. Speed is maximally important: no CSS
+  transitions or keyframe animations, no animated layout,
+  selection, or scroll (`scroll-behavior: auto`, instant), no
+  fade/slide, no skeleton shimmer, no animated spinner if
+  avoidable. State changes render instantly; loading is instant
+  content or plain text. `prefers-reduced-motion` is moot
+  because nothing animates.
+- Speed rules: silent refresh never blocks input; keyboard
+  response is immediate; no debounce that delays visible
+  feedback; keep payloads and renders small.
+- Disabled at 0.45 opacity.
 - Every app shows its identity and source (name, and repo where
   relevant) — including derivative apps that share a repo.
 
