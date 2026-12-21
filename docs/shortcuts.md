@@ -20,8 +20,8 @@ the destructive action is the dialog's sole primary action.
 | Cmd-K | Search / command bar | App-wide | mod | active |
 | ? | Shortcut help overlay | App-wide | plain | inert typing |
 | Ctrl-A | Accept dialog (any) | Modal/dialog/overlay | ctrl (Cmd-A on Mac) | accepts even in text fields, overriding select-all; destructive only if sole primary action |
-| Cmd-N / n | New item | Where creation is the point | mod / plain | inert typing (plain) |
-| Ctrl-Space | Capture (Loose Ends) | Global capture (Mac) | ctrl | active |
+| n / c | New item | Where creation is the point | plain | inert typing |
+| Ctrl-Space | Capture (Loose Ends web) | Global capture | ctrl | active |
 | Cmd-Enter | Save / submit | Text fields | mod | active |
 | Space | Complete / toggle selected | Task lists | plain | inert typing |
 | e | Edit selected | Lists | plain | inert typing |
@@ -31,7 +31,14 @@ the destructive action is the dialog's sole primary action.
 | h | Home | Task lists | plain | inert typing |
 | c | New task | Task lists | plain | inert typing |
 | 1-4 | Lookback range | Nutrition | plain | inert typing |
-| Cmd-1..9 | Route directly | Loose Ends | mod | active |
+
+Browser-reserved chords are never bound on web: Cmd/Ctrl+L
+(address bar), T (new tab), W (close tab), N (new window),
+R (reload), Ctrl+P (print), Cmd+D (bookmark), Cmd/Ctrl+1..9
+(tab switching), Cmd/Ctrl+S (save page). A native app may use
+Cmd-N / Cmd-L where the platform owns no such chord; the web
+surface uses the plain key instead. Priority/flag chords do
+not exist: priority is not a concept in these apps.
 
 Per-app audit notes live in each app's DESIGN.md / issues;
 this table is the standard they are diffed against.

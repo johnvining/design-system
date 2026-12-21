@@ -344,7 +344,7 @@ the same keys mean the same thing in every app:
 - `Enter`: open/confirm the selected item. `Escape`: back out one
   level — close overlay, clear search, leave edit, return to list —
   in that order, never destroying work.
-- `/` or Cmd-K: search. `n` / Cmd-N: new item where creation is
+- `/` or Cmd-K: search. `n` / `c`: new item (Cmd-N native only) where creation is
   the point. Cmd-Enter: save/submit from a text field; plain Enter
   is a newline where text is the point.
 - `?`: shortcut help, listing every binding as "Label (shortcut)".
@@ -369,8 +369,13 @@ the same keys mean the same thing in every app:
 - Modifier rule: plain keys (j/k, Enter, Escape, `/`) for
   in-list/in-context navigation and actions when not typing;
   a modifier is required only for global actions (Cmd-K
-  search/command, Cmd-N new, Ctrl-Space Loose Ends capture)
+  search/command, Ctrl-Space capture where applicable)
   and anything that would conflict with typing.
+- Browser-reserved chords are never bound on web: Cmd/Ctrl+L,
+  T, W, N, R, Ctrl+P, Cmd+D, Cmd/Ctrl+1..9, Cmd/Ctrl+S belong
+  to the browser. Native may use Cmd-N/Cmd-L; web uses the
+  plain key. Priority/flag is not a concept in these apps:
+  no badge, menu, chord, or sort role.
 - Ctrl-A accepts any dialog: in a modal/dialog/overlay with a
   primary accept action, Ctrl-A (Cmd-A where Cmd is the
   modifier) accepts/confirms it, identical in every app —
