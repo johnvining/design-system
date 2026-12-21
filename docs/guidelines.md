@@ -122,6 +122,14 @@ Same in every app: cream `#fdf4e0` ground and deep blue `#1d4e79`
 glyph in light; black ground, `#5b9bd5` glyph in dark. Glyph
 differs, palette never does.
 
+## Copy
+
+- Counts agree in number: "1 issue", "0 issues", "2 issues";
+  "1 note", "1 task due", "1 day". Every count label goes
+  through one pluralizing helper per app, never a bare
+  `${n} issues` template. Same for units and verbs that
+  follow a count.
+
 ## Dark mode
 
 Follows the system unless a toggle forces it. Every color token

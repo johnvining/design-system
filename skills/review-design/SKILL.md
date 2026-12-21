@@ -23,7 +23,8 @@ only for summary/stat blocks; header right side global-scope
 only, hairline 1px confined inside the page padding at 44px
 total, brand 15/600 lowercase with system details; sidebar at
 the shared 250px token; selected row square with straight bar,
-selected card accent border.
+selected card accent border; count labels agree in number
+(1 issue, not 1 issues).
 Also check: keyboard path complete (j/k, Enter, Escape, search,
 `?` help accurate); focus visible and never stolen; type sizes
 all on scale with correct roles; icon/widget colors from tokens,
