@@ -51,3 +51,9 @@ description: Build or change any app surface (web, iOS, Mac) using the shared to
     accent, radii, layout widths) come from tokens only. To
     change one, change it in the design system and re-pin;
     never patch one app.
+13. Versioning: record app version + design pin in DESIGN.md.
+    App major = server/client incompatibility (server accepts
+    previous major, or deploy waits for TestFlight); minor =
+    new feature, compatible; patch/build = fixes/styling,
+    marketing version unmoved. Native version bumps are filed
+    per platform, never in a web commit.

@@ -239,3 +239,30 @@ Changing one of these is a design-system change: edit the token,
 bump the version, then update each app's pinned copy. Fixing a
 value inside one app only is a bug, because the next app will
 need the same fix again.
+
+## Versioning
+
+Design system (semver, in `package.json`):
+
+- Patch: a token value tweak whose meaning is unchanged. Apps
+  take it blindly by re-pinning.
+- Minor: a new token, component, semantic rule, or
+  clarification. Additive only; existing surfaces stay valid.
+- Major: a token renamed or removed, a value that changes
+  meaning, or a semantic rule reversed. Apps are audited
+  against the change before adopting; never re-pin blindly.
+
+Apps (marketing version; TestFlight build number is separate):
+
+- Major: server/client incompatibility — API shape, auth, or a
+  data migration old clients cannot read. The old app must
+  update. The server must accept the previous major client, or
+  the deploy waits until the new client is in TestFlight.
+- Minor: a new feature or surface, backward compatible.
+- Patch/build: fixes and styling. The build number covers it;
+  the marketing version does not move.
+
+Each app's DESIGN.md records its current app version, its
+design-system pin, and this rule. Native marketing-version
+bumps are native work, filed per platform, never folded into a
+web commit.

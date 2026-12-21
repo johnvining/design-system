@@ -40,5 +40,8 @@ is wrong or the token set needs a deliberate addition (see
 
 ## Versioning
 
-Semver in `package.json`. Token value changes are minor; token
-renames/removals are major. Apps record the version they pin.
+Semver in `package.json` (full rules in `docs/guidelines.md`):
+patch = token value tweak, meaning unchanged, apps take it
+blindly; minor = new token/component/rule, additive; major =
+rename/removal, meaning change, or rule reversal — apps audit
+before adopting. Apps record the version they pin.

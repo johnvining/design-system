@@ -11,7 +11,10 @@ description: Add or change a token, component, or rule in the design system itse
   `DesignTokens.swift` (light and dark), run `npm run check`,
   show it in `examples/index.html`, and state its semantic rule
   in `docs/guidelines.md`. A token without a rule is a liability.
-- Renames/removals are major-version changes; apps pin versions
-  and upgrade deliberately, one app at a time, verified in render.
+- Version by the rules in guidelines: patch = value tweak,
+  meaning unchanged (apps take blindly); minor = new
+  token/component/rule or clarification, additive; major =
+  rename/removal, meaning change, or rule reversal (apps audit
+  before adopting, one at a time, verified in render).
 - This repo is public: no hostnames, addresses, personal data,
   instance values, or app-internal URLs in code, docs, or examples.
