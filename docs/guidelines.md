@@ -280,6 +280,15 @@ the same keys mean the same thing in every app:
   a modifier is required only for global actions (Cmd-K
   search/command, Cmd-N new, Cmd-L capture where applicable)
   and anything that would conflict with typing.
+- Ctrl-A accepts any dialog: in a modal/dialog/overlay with a
+  primary accept action, Ctrl-A (Cmd-A where Cmd is the
+  modifier) accepts/confirms it, identical in every app;
+  Escape cancels/closes one level. Guard: focus in a text
+  field inside the dialog keeps Ctrl-A/Cmd-A as select-all
+  for that field. Accept is the safe primary action only;
+  destructive confirmations keep their explicit control.
+  Shortcut displays list "Accept dialog (Ctrl-A)" wherever
+  dialogs exist.
 - Typing guard: single-key shortcuts are inactive in inputs,
   textareas, and contenteditable, except Escape.
 - Shortcut registries are shared in spirit: if two apps both have

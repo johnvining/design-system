@@ -1,0 +1,32 @@
+# Shortcut registry
+
+One registry for every app. Same key, same meaning; new
+bindings are added here first. Modifier column: plain =
+no modifier; mod = Cmd (Ctrl where Cmd is unavailable).
+Typing guard: single keys are inert in text fields except
+Escape; Ctrl-A in a text field is select-all, not accept.
+
+| Key | Action | Context | Modifier | Typing guard |
+|---|---|---|---|---|
+| j / k | Next / previous item | Lists, readers, lightbox | plain | inert typing |
+| Enter | Open / confirm selected | Lists, dialogs | plain | newline in text |
+| Escape | Back out one level | Everywhere | plain | always active |
+| / | Search | App-wide | plain | inert typing |
+| Cmd-K | Search / command bar | App-wide | mod | active |
+| ? | Shortcut help overlay | App-wide | plain | inert typing |
+| Ctrl-A | Accept dialog | Modal/dialog/overlay | ctrl (Cmd-A on Mac) | select-all in text fields |
+| Cmd-N / n | New item | Where creation is the point | mod / plain | inert typing (plain) |
+| Cmd-L | Capture (Loose Ends) | Global capture | mod | active |
+| Cmd-Enter | Save / submit | Text fields | mod | active |
+| Space | Complete / toggle selected | Task lists | plain | inert typing |
+| e | Edit selected | Lists | plain | inert typing |
+| s / d | Schedule / deadline | Task lists | plain | inert typing |
+| x | Select (multi) | Task lists | plain | inert typing |
+| i | Inspector | Task lists | plain | inert typing |
+| h | Home | Task lists | plain | inert typing |
+| c | New task | Task lists | plain | inert typing |
+| 1-4 | Lookback range | Nutrition | plain | inert typing |
+| Cmd-1..9 | Route directly | Loose Ends | mod | active |
+
+Per-app audit notes live in each app's DESIGN.md / issues;
+this table is the standard they are diffed against.
