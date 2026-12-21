@@ -34,7 +34,14 @@ description: Build or change any app surface (web, iOS, Mac) using the shared to
    never moves selection/scroll/focus/drafts. No animation.
 8. Verify in a real render, light and dark, narrow and wide,
    before calling it done. Screenshot beats assertion.
-9. Keyboard per guidelines: j/k, Enter, Escape (one level),
+9. Shortcut display in every app, never by default: `?`
+   overlay "Label (shortcut)", grouped, same layout/order;
+   holding Cmd (Ctrl where Cmd is unavailable) reveals inline
+   hints until released; no permanent footer hints or badges
+   at rest. Plain keys in context, modifier only for global
+   actions or typing conflicts; single keys inert while typing
+   except Escape.
+10. Keyboard per guidelines: j/k, Enter, Escape (one level),
    `/`/Cmd-K search, `?` help listing "Label (shortcut)",
    focus never stolen by refresh, no traps, single-key bindings
    only outside text fields. Same key, same meaning, every app.

@@ -199,6 +199,22 @@ the same keys mean the same thing in every app:
   return focus to the invoking element on close.
 - Single-key shortcuts fire only when not typing in a field.
   Modifier shortcuts are consistent across web, Mac, and iPad.
+- Every app has a shortcut display, never shown by default:
+  `?` opens a help overlay listing actions as
+  "Label (shortcut)", grouped, same layout and order in every
+  app; Escape closes it one level. No permanent footer hints
+  and no inline shortcut badges at rest.
+- Holding the modifier key (Cmd on Mac/web, Ctrl where Cmd is
+  unavailable) temporarily reveals inline shortcut hints on
+  controls; releasing hides them. The `?` overlay is the
+  persistent-until-dismissed version of the same display.
+- Modifier rule: plain keys (j/k, Enter, Escape, `/`) for
+  in-list/in-context navigation and actions when not typing;
+  a modifier is required only for global actions (Cmd-K
+  search/command, Cmd-N new, Cmd-L capture where applicable)
+  and anything that would conflict with typing.
+- Typing guard: single-key shortcuts are inactive in inputs,
+  textareas, and contenteditable, except Escape.
 - Shortcut registries are shared in spirit: if two apps both have
   "next item", it is the same key in both. New bindings are added
   here first, then implemented per app.
