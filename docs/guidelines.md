@@ -369,7 +369,7 @@ the same keys mean the same thing in every app:
 - Modifier rule: plain keys (j/k, Enter, Escape, `/`) for
   in-list/in-context navigation and actions when not typing;
   a modifier is required only for global actions (Cmd-K
-  search/command, Cmd-N new, Cmd-L capture where applicable)
+  search/command, Cmd-N new, Ctrl-Space Loose Ends capture)
   and anything that would conflict with typing.
 - Ctrl-A accepts any dialog: in a modal/dialog/overlay with a
   primary accept action, Ctrl-A (Cmd-A where Cmd is the

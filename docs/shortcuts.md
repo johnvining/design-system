@@ -21,7 +21,7 @@ the destructive action is the dialog's sole primary action.
 | ? | Shortcut help overlay | App-wide | plain | inert typing |
 | Ctrl-A | Accept dialog (any) | Modal/dialog/overlay | ctrl (Cmd-A on Mac) | accepts even in text fields, overriding select-all; destructive only if sole primary action |
 | Cmd-N / n | New item | Where creation is the point | mod / plain | inert typing (plain) |
-| Cmd-L | Capture (Loose Ends) | Global capture | mod | active |
+| Ctrl-Space | Capture (Loose Ends) | Global capture (Mac) | ctrl | active |
 | Cmd-Enter | Save / submit | Text fields | mod | active |
 | Space | Complete / toggle selected | Task lists | plain | inert typing |
 | e | Edit selected | Lists | plain | inert typing |
