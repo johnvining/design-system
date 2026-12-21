@@ -157,6 +157,11 @@ differs, palette never does.
 
 ## Copy
 
+- Identifiers that exist on GitHub link there: a commit hash
+  links to that commit in its repo, `#N` to that issue, a repo
+  name to the repo. Derivative apps link to the repo they
+  actually live in. A hash or issue number rendered as bare
+  text when its target is known is a bug.
 - Counts agree in number: "1 issue", "0 issues", "2 issues";
   "1 note", "1 task due", "1 day". Every count label goes
   through one pluralizing helper per app, never a bare
