@@ -98,6 +98,11 @@ Four roles, no others.
   Native windows below.
 - Brand lowercase. Cross-app links sit in the right margin only
   when the viewport is wide enough to have one (≥1540px).
+  Every surface lists all the others, never itself, in this
+  order: commonplace, read later, timer, edition, not busy,
+  daily, nutrition, loose ends, dashboard. Surfaces sharing
+  one site skip whichever of them is current. A new surface
+  is added to every list in the same change that ships it.
   An app built for someone else is outside the set: it is not
   listed in other apps' cross-app links, and it shows no
   cross-app links itself. (Status surfaces may still report
