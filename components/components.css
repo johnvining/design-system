@@ -1,0 +1,118 @@
+/* Reference components: semantic layer over tokens.css.
+   No raw colors or font sizes here — tokens only (checked). */
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--background); color: var(--ink);
+  font-family: var(--font-ui); font-size: var(--text-md); line-height: var(--leading-body); }
+.shell { max-width: var(--content-width); margin: 0 auto; padding: 0 var(--main-pad); }
+
+/* Header: confined to the content column, hairline ends at its edges.
+   Brand lowercase 14/600, meta muted 12, actions right. */
+.topbar { position: sticky; top: 0; z-index: 5; background: var(--background); }
+.topbar-inner { max-width: var(--content-width); margin: 0 auto; padding: 0 var(--main-pad);
+  height: var(--topbar-height); display: flex; align-items: center; gap: var(--space-lg);
+  border-bottom: 1px solid var(--hairline); }
+.brand { font-size: var(--text-lg); font-weight: var(--weight-semibold); letter-spacing: var(--tracking-title); }
+.brand-meta { color: var(--muted); font-size: var(--text-sm); font-variant-numeric: tabular-nums; }
+.topbar-actions { margin-left: auto; display: flex; gap: var(--space-xxs); align-items: center; }
+/* Cross-app links live in the right margin, only when it is wide. */
+.app-links { display: none; }
+@media (min-width: 1540px) {
+  .app-links { display: flex; flex-direction: column; gap: var(--space-xxs);
+    position: fixed; top: calc(var(--topbar-height) + var(--space-xl));
+    right: var(--space-xl); font-size: var(--text-sm); }
+  .app-links a { color: var(--muted); text-decoration: none; padding: 3px 8px; border-radius: var(--radius-button); }
+  .app-links a:hover { background: var(--hover); color: var(--ink); }
+}
+
+/* Labels and detail: one role everywhere. */
+.label { color: var(--muted); font-size: var(--text-xs); font-weight: var(--weight-semibold);
+  text-transform: uppercase; letter-spacing: var(--tracking-label); }
+.detail { color: var(--muted); font-size: var(--text-sm); }
+.mono { font-family: var(--font-mono); } /* family only, inherits size */
+
+/* Quiet buttons: transparent until hover/focus/selected. */
+.button, .icon-button { font: inherit; font-size: var(--text-sm); color: var(--muted);
+  background: transparent; border: 1px solid transparent; border-radius: var(--radius-button);
+  padding: 3px 8px; cursor: pointer; }
+.button:hover, .icon-button:hover { background: var(--hover); color: var(--ink); }
+.button.selected, .button[aria-pressed="true"] { background: var(--hover); color: var(--ink); border-color: var(--hairline); }
+.button:disabled { opacity: var(--opacity-disabled); cursor: default; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
+::selection { background: var(--accent-soft); }
+
+/* Panels and stat cards: for grouped stats/charts, not for lists. */
+.panel { background: var(--surface); border: 1px solid var(--hairline);
+  border-radius: var(--radius-panel); padding: 12px 14px; margin-bottom: 14px; }
+.panel-head { display: flex; align-items: baseline; gap: var(--space-lg); flex-wrap: wrap; margin-bottom: var(--space-sm); }
+.panel-head h2 { font-size: var(--text-lg); font-weight: var(--weight-semibold); margin: 0; }
+.cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 10px; margin-bottom: 14px; }
+.stat-card { background: var(--surface); border: 1px solid var(--hairline);
+  border-radius: var(--radius-card); padding: 10px 12px; }
+.stat-card .value { font-size: var(--text-xxl); font-weight: var(--weight-semibold);
+  margin: 2px 0; font-variant-numeric: tabular-nums; }
+.stat-card .value .of { color: var(--muted); font-size: var(--text-md); font-weight: var(--weight-medium); }
+
+/* Slim bars: fill toward a goal, or remaining from the other direction
+   for limits. Blue = undecided, green = hit, red = missed/over. */
+.bar { height: 6px; border-radius: 3px; background: var(--hover); margin-top: var(--space-md); overflow: hidden; }
+.bar-fill { height: 100%; border-radius: 3px; background: var(--accent); }
+.bar-fill.hit { background: var(--success); }
+.bar-fill.over { background: var(--danger); }
+
+/* Content cards: discrete units only (a note). Selected = accent
+   border + hover ground; never an inset bar on a rounded card. */
+.note-card { background: var(--surface); border: 1px solid var(--hairline);
+  border-radius: var(--radius-card); padding: 10px 12px; margin-bottom: 10px; }
+.note-card.selected { border-color: var(--accent); background: var(--hover); }
+.note-card .note-title { font-size: var(--text-title); font-weight: var(--weight-semibold); line-height: var(--leading-title); }
+.note-card .note-text { font-family: var(--font-reading); font-size: var(--text-title); line-height: var(--leading-reading); }
+
+/* Rows: lists, sidebars, related items, entity headers. Plain,
+   square, hairline-separated. Selected row = hover ground + straight
+   2px accent bar (square corners so the bar stays straight). */
+.row { display: flex; align-items: baseline; gap: var(--space-md);
+  padding: 6px 8px; border-bottom: 1px solid var(--hairline); }
+.row:hover { background: var(--hover); }
+.row.selected { background: var(--hover); box-shadow: inset 2px 0 0 var(--accent); }
+.sidebar { width: var(--sidebar-width); } /* no card, no surface */
+.sidebar .row { border-bottom: none; padding: 4px 8px; }
+.entity-head { padding: var(--space-md) 0; border-bottom: 1px solid var(--hairline); }
+.entity-head h1 { font-size: var(--text-xxl); font-weight: var(--weight-semibold); margin: 0; }
+
+/* Aligned card bands: shared row tracks so Web/iOS/Mac/Server-style
+   lines start at the same height in every card in the band. */
+.card-band { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 14px; }
+.card-band .stat-card { display: grid; grid-template-rows: subgrid; grid-row: span 5; }
+
+/* Status: a dot is enough. No edge bars, no colored text blocks;
+   failure detail is muted text under the line it belongs to. */
+.dot { width: 8px; height: 8px; border-radius: 50%; flex: none; align-self: center; background: var(--faint); }
+.dot.ok { background: var(--success); }
+.dot.warn { background: var(--warning); }
+.dot.bad { background: var(--danger); }
+.status-detail { color: var(--muted); font-size: var(--text-sm); }
+
+/* Tags: square, category purple only for categories, accent for ideas. */
+.tag { display: inline-flex; align-items: center; height: var(--tag-height);
+  padding: 0 6px; gap: var(--space-xs); border-radius: var(--radius-tag);
+  font-size: var(--text-sm); background: var(--accent-soft); color: var(--accent); }
+.tag.category { background: var(--category-soft); color: var(--category); }
+
+/* Inputs: page ground, surface on focus, accent border on focus. */
+.input { font: inherit; font-size: var(--text-md); color: var(--ink);
+  background: var(--background); border: 1px solid var(--hairline);
+  border-radius: var(--radius-input); padding: 6px 8px; }
+.input:focus { background: var(--surface); border-color: var(--accent); outline: none; }
+
+/* Tables: numeric right, first column left, muted heads, hairlines. */
+table.data { border-collapse: collapse; width: 100%; font-variant-numeric: tabular-nums; }
+table.data th, table.data td { text-align: right; padding: 4px 8px;
+  border-bottom: 1px solid var(--hairline); white-space: nowrap; }
+table.data th:first-child, table.data td:first-child { text-align: left; }
+table.data th { color: var(--muted); font-weight: var(--weight-medium); font-size: var(--text-sm); }
+
+/* Charts: hairline grid, muted 11px axis, accent line, soft area. */
+.chart .gridline { stroke: var(--hairline); stroke-width: 1; }
+.chart .axis { fill: var(--muted); font-size: var(--text-xs); }
+.chart .line { fill: none; stroke: var(--accent); stroke-width: 2.5; }
+.chart .area { fill: var(--accent); opacity: 0.13; }

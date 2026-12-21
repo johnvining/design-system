@@ -1,0 +1,41 @@
+# design-system
+
+One visual language for a family of small apps — web, iOS, and Mac.
+Two layers:
+
+1. **Tokens** (`tokens/`) — the named values. Colors, type, spacing,
+   radii, layout. Change a value here, every app follows.
+2. **Skills** (`skills/`) — how the tokens are used semantically:
+   when something is a card, when it is a row, when color may speak,
+   how headers, sidebars, lists, stats, and charts behave.
+   Agents and humans read the skill before building a surface.
+
+Components (`components/components.css`) are the reference web
+implementation of the skills using only tokens. `examples/index.html`
+is the living style guide.
+
+## Principles
+
+- Quiet by default. Hairlines instead of boxes; one blue accent;
+  controls small and unadorned until hover, focus, or selection.
+- Cards are for discrete content units (a note, a stat). Lists,
+  sidebars, headers, and related-item lists are plain rows — carding
+  them makes every surface shout at the same volume.
+- Status is a dot. No colored edge bars, no blocks of orange text.
+- One type scale, one left edge, rows that align across columns.
+- Dense and keyboard-first; background refresh never moves the UI.
+- Lowercase app names in the brand position.
+
+## Use in an app
+
+Copy or vendor `tokens/tokens.css` (web) / `tokens/DesignTokens.swift`
+(native), pin the version from `package.json`, and read
+`skills/apply-design-system/SKILL.md` before adding a surface.
+Do not invent near-miss values: if a value is not a token, either it
+is wrong or the token set needs a deliberate addition (see
+`skills/extend-design-system/SKILL.md`).
+
+## Versioning
+
+Semver in `package.json`. Token value changes are minor; token
+renames/removals are major. Apps record the version they pin.

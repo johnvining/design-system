@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>design-system</title>
+<link rel="stylesheet" href="../tokens/tokens.css">
+<link rel="stylesheet" href="../components/components.css">
+</head><body>
+<header class="topbar"><div class="topbar-inner">
+  <span class="brand">design-system</span>
+  <span class="brand-meta">tokens · components · skills</span>
+  <nav class="topbar-actions"><button class="button selected">light</button><button class="button">dark</button></nav>
+</div></header>
+<main class="shell" style="padding-top:16px">
+  <section class="cards">
+    <div class="stat-card"><div class="label">Stat</div><div class="value">20<span class="of"> / 20</span></div><div class="detail">value 20/600 tabular</div><div class="bar"><div class="bar-fill hit" style="width:100%"></div></div></div>
+    <div class="stat-card"><div class="label">Limit</div><div class="value">30<span class="of"> / 35</span></div><div class="detail">5 left, bar shows remaining</div><div class="bar"><div class="bar-fill" style="width:14%"></div></div></div>
+    <div class="stat-card"><div class="label">Status</div><div class="value"><span class="dot ok"></span> ok</div><div class="detail">a dot is enough</div></div>
+  </section>
+  <section class="panel"><div class="panel-head"><h2>Panel</h2><span class="detail">stats and charts live here</span></div>
+    <div class="row selected"><span class="dot bad"></span><span>Row, selected</span><span class="detail">hover ground + straight accent bar</span></div>
+    <div class="row"><span class="dot ok"></span><span>Row</span><span class="tag">idea</span><span class="tag category">category</span></div>
+    <div class="row"><span class="dot warn"></span><span>Row</span><span class="status-detail">detail is muted, never an orange block</span></div>
+  </section>
+  <article class="note-card selected"><div class="note-title">Note card</div>
+    <p class="note-text">Cards are for discrete content units. Lists, sidebars, and headers are rows.</p></article>
+  <p><button class="button">quiet button</button> <input class="input" placeholder="input"> <span class="mono">mono inherits size</span></p>
+</main></body></html>
