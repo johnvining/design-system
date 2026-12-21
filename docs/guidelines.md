@@ -30,6 +30,14 @@ inbox app, keyboard density from the tasks app.
 - Purple only for the category concept, nowhere else.
 - Status is a dot (green/amber/red/gray). No colored edge bars,
   no orange text blocks; failure detail is muted text.
+- Amber is status only, used sparingly: `--warning` for a
+  caution dot or short text, `--warning-soft` as the ground
+  behind it; `--review` on `--review-soft` for the
+  your-turn/review state; `--priority-medium` for medium
+  priority (high is `--danger`, low is `--accent` — no
+  separate tokens). Dots, chips, and short text only: never
+  blocks, banners, edge bars, or large fills. If amber
+  covers more than a chip, it is wrong.
 - Green means confirmed/hit, never merely suggested. Red means
   missed/over/due, in the smallest possible area (a date, a dot,
   a value) — not a banner.
@@ -39,16 +47,19 @@ inbox app, keyboard density from the tasks app.
 
 ## Type
 
-One scale (10/11/12/13/14/15/16/20). UI 13, detail 12 muted,
+One UI scale (10/11/12/13/14/15/16/20). UI 13, detail 12 muted,
 labels 11 uppercase muted, panel heads 14/600, page titles 20/600,
-stat values 20/600 tabular. Reading serif only for long-form text.
+stat values 20/600 tabular. Reading roles sit above the UI
+scale, serif only, one set for every reading surface:
+reading-body 17, reading-heading 20, reading-title 26 (the
+maximum; consolidated smaller than the old 34/30/18–19
+article/entity/note sizes — no per-app reading sizes).
 Mono only for ids, urls, keys — and it inherits the row size.
 No one-off sizes; if it is not on the scale it is wrong.
 
 ## Typefaces: sans, serif, mono, small caps
 
-Four roles, no others. Drafted from existing practice across
-the apps; flagged items need review before they harden.
+Four roles, no others.
 
 - Sans (`--font-ui`): the default. Navigation, buttons, labels,
   tables, forms, headings, brand, metadata, counts in chrome.
@@ -75,8 +86,8 @@ the apps; flagged items need review before they harden.
 - Small caps means uppercase + tracking, not true small-caps
   glyphs (`font-variant-caps`): the UI sans has no reliable
   true small caps across web/native, and uppercase+tracking is
-  what every app already does. One choice, everywhere (needs
-  review if true small caps are wanted for reading surfaces).
+  what every app already does. Settled: one choice,
+  everywhere, reading surfaces included.
 
 ## Layout
 
@@ -85,6 +96,12 @@ the apps; flagged items need review before they harden.
   content column — hairline ends at the content edges.
 - Brand lowercase. Cross-app links sit in the right margin only
   when the viewport is wide enough to have one (≥1540px).
+- No vertical divider lines. Separate columns and regions by
+  spacing, alignment, a horizontal hairline, or a surface
+  change — never a vertical rule between them. Two
+  exceptions, neither of them a divider: the selected-row
+  accent bar (a state indicator) and card/panel borders
+  (they enclose a discrete unit).
 - Sidebar width is the single `--sidebar-width` token (250px,
   the tasks app's default, adopted as the standard;
   `DS.Layout.sidebarWidth` native), the same in every app. An
@@ -282,15 +299,19 @@ the same keys mean the same thing in every app:
   and anything that would conflict with typing.
 - Ctrl-A accepts any dialog: in a modal/dialog/overlay with a
   primary accept action, Ctrl-A (Cmd-A where Cmd is the
-  modifier) accepts/confirms it, identical in every app;
-  Escape cancels/closes one level. Guard: focus in a text
-  field inside the dialog keeps Ctrl-A/Cmd-A as select-all
-  for that field. Accept is the safe primary action only;
-  destructive confirmations keep their explicit control.
+  modifier) accepts/confirms it, identical in every app —
+  including when focus is in a text field inside the dialog,
+  where it overrides select-all. Outside a dialog,
+  Ctrl-A/Cmd-A keeps its usual meaning (select-all in text
+  fields). Escape cancels/closes one level. Destructive
+  confirmations are never accepted by Ctrl-A/Cmd-A unless
+  the destructive action is the dialog's sole primary
+  action; otherwise they keep their explicit control.
   Shortcut displays list "Accept dialog (Ctrl-A)" wherever
   dialogs exist.
 - Typing guard: single-key shortcuts are inactive in inputs,
-  textareas, and contenteditable, except Escape.
+  textareas, and contenteditable, except Escape — and except
+  Ctrl-A/Cmd-A accepting an open dialog, above.
 - Shortcut registries are shared in spirit: if two apps both have
   "next item", it is the same key in both. New bindings are added
   here first, then implemented per app.
@@ -310,6 +331,9 @@ Web px and native pt are the same numbers.
 | title | 15 | app-card names, group titles (600) |
 | xl | 16 | section titles, large inputs |
 | xxl | 20 | page titles, stat values (600, tabular) |
+| reading-body | 17 | long-form serif body, leading 1.5 |
+| reading-heading | 20 | headings inside reading text |
+| reading-title | 26 | article/entity/note title on a reading surface (maximum) |
 
 - Weights: 400 body, 500 medium (names, table heads), 600
   semibold (heads, titles, stats). Nothing bolder.
@@ -317,7 +341,13 @@ Web px and native pt are the same numbers.
   Titles: tracking -0.01em. Numbers that align: tabular.
 - Detail text is sm muted; it never renders at body size/ink.
 - Mono inherits the size of its row — it must not shrink.
-- Reading serif only for long-form text, at md/lg, leading 1.5.
+- Reading serif only for long-form text, at the reading
+  roles: body 17 (leading 1.5), heading 20, title 26 max.
+  17 keeps long-form clearly above 13px UI without the old
+  18–19px note body; 26 gives a title ~1.5x the body while
+  staying well under the old 30/34px entity/article titles.
+  Reading sizes never appear in UI chrome, and UI sizes
+  never substitute on a reading surface.
 - If a size is not in this table, it is wrong; extend the system
   deliberately instead of adding a one-off.
 
@@ -329,8 +359,9 @@ never re-specify per app:
 - Icon background/accent/surface (light and dark): `icon-*`.
 - Widget background (light and dark): `widget-background`.
   Widgets use this token, never the system background.
-- Accent, surface, hairline, status colors, type scale, radii,
-  content width, header height, sidebar width.
+- Accent, surface, hairline, status colors (amber family
+  included), type scale and reading roles, radii, content
+  width, header height, sidebar width.
 
 Changing one of these is a design-system change: edit the token,
 bump the version, then update each app's pinned copy. Fixing a

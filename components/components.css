@@ -77,8 +77,10 @@ body { margin: 0; background: var(--background); color: var(--ink);
 .note-card .note-text { font-family: var(--font-reading); font-size: var(--text-title); line-height: var(--leading-reading); }
 
 /* Rows: lists, sidebars, related items, entity headers. Plain,
-   square, hairline-separated. Selected row = hover ground + straight
-   2px accent bar (square corners so the bar stays straight). */
+   square, separated by horizontal hairlines — no vertical divider
+   lines anywhere; spacing/alignment/surface separate regions.
+   Selected row = hover ground + straight 2px accent bar (a state
+   indicator, not a divider; square corners keep it straight). */
 .row { display: flex; align-items: baseline; gap: var(--space-md);
   padding: 6px 8px; border-bottom: 1px solid var(--hairline); }
 .row:hover { background: var(--hover); }
@@ -100,6 +102,24 @@ body { margin: 0; background: var(--background); color: var(--ink);
 .dot.warn { background: var(--warning); }
 .dot.bad { background: var(--danger); }
 .status-detail { color: var(--muted); font-size: var(--text-sm); }
+
+/* Amber: status only, sparingly — a review chip, a priority
+   label. Never a block, banner, or edge bar. */
+.tag.review { background: var(--review-soft); color: var(--review);
+  font-weight: var(--weight-semibold); }
+.pri-medium { color: var(--priority-medium); }
+
+/* Reading surface: serif role sizes, one set everywhere.
+   Body 17/1.5, heading 20, title 26 max. */
+.reading { font-family: var(--font-reading);
+  font-size: var(--text-reading-body); line-height: var(--leading-reading);
+  max-width: 65ch; }
+.reading-title { font-size: var(--text-reading-title);
+  line-height: var(--leading-title); font-weight: var(--weight-semibold);
+  letter-spacing: var(--tracking-title); margin: 0 0 var(--space-md); }
+.reading-heading { font-size: var(--text-reading-heading);
+  line-height: var(--leading-title); font-weight: var(--weight-semibold);
+  margin: var(--space-xl) 0 var(--space-sm); }
 
 /* Tags: square, category purple only for categories, accent for ideas. */
 .tag { display: inline-flex; align-items: center; height: var(--tag-height);

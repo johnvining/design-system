@@ -4,7 +4,12 @@ One registry for every app. Same key, same meaning; new
 bindings are added here first. Modifier column: plain =
 no modifier; mod = Cmd (Ctrl where Cmd is unavailable).
 Typing guard: single keys are inert in text fields except
-Escape; Ctrl-A in a text field is select-all, not accept.
+Escape. Exception: Ctrl-A/Cmd-A accepts any open dialog,
+even with focus in a text field inside it — there it
+overrides select-all. Outside a dialog, Ctrl-A/Cmd-A in a
+text field is select-all as usual. Destructive
+confirmations are never accepted by Ctrl-A/Cmd-A unless
+the destructive action is the dialog's sole primary action.
 
 | Key | Action | Context | Modifier | Typing guard |
 |---|---|---|---|---|
@@ -14,7 +19,7 @@ Escape; Ctrl-A in a text field is select-all, not accept.
 | / | Search | App-wide | plain | inert typing |
 | Cmd-K | Search / command bar | App-wide | mod | active |
 | ? | Shortcut help overlay | App-wide | plain | inert typing |
-| Ctrl-A | Accept dialog | Modal/dialog/overlay | ctrl (Cmd-A on Mac) | select-all in text fields |
+| Ctrl-A | Accept dialog (any) | Modal/dialog/overlay | ctrl (Cmd-A on Mac) | accepts even in text fields, overriding select-all; destructive only if sole primary action |
 | Cmd-N / n | New item | Where creation is the point | mod / plain | inert typing (plain) |
 | Cmd-L | Capture (Loose Ends) | Global capture | mod | active |
 | Cmd-Enter | Save / submit | Text fields | mod | active |

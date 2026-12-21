@@ -28,8 +28,15 @@ description: Build or change any app surface (web, iOS, Mac) using the shared to
    staleness is a problem. Selected row: square + straight
    accent bar; selected note card: accent border.
 5. Status as dots; color only where guidelines allow; state words
-   with color, never color alone.
+   with color, never color alone. Amber sparingly, status only:
+   `warning`/`warning-soft` caution, `review`/`review-soft`
+   your-turn, `priority-medium` medium priority — dots, chips,
+   short text; never blocks, banners, or edge bars.
 6. Align rows across cards in a band; one left edge everywhere.
+   No vertical divider lines: separate regions by spacing,
+   alignment, a horizontal hairline, or a surface change. The
+   selected-row accent bar (state, not a divider) and
+   card/panel borders are the only exceptions.
 7. Keyboard: j/k, Enter, Escape, `?` help. Silent refresh that
    never moves selection/scroll/focus/drafts. No animation.
 8. Verify in a real render, light and dark, narrow and wide,
@@ -45,32 +52,40 @@ description: Build or change any app surface (web, iOS, Mac) using the shared to
    `/`/Cmd-K search, `?` help listing "Label (shortcut)",
    focus never stolen by refresh, no traps, single-key bindings
    only outside text fields. Same key, same meaning, every app.
-10. Typefaces by role: sans for all UI chrome; serif only for
+   Ctrl-A/Cmd-A accepts any open dialog, even with focus in a
+   text field inside it (overrides select-all there; outside a
+   dialog it is select-all as usual). Destructive confirmations
+   never take Ctrl-A/Cmd-A unless the destructive action is
+   the dialog's sole primary action.
+11. Typefaces by role: sans for all UI chrome; serif only for
     reading text (note/article body); mono only for code, ids,
     paths, aligned numbers, inheriting row size; small caps
     (11px uppercase, 0.04em, muted) only for section/field
     labels, never buttons/titles/sentences. Uppercase+tracking,
-    not true small-caps glyphs.
-11. Type only from the scale table in guidelines (micro 10 to
-    xxl 20); detail is 12 muted, labels 11 uppercase, mono
-    inherits row size. No literal sizes anywhere.
-12. Single-source values (icon colors, widget background,
+    not true small-caps glyphs — settled, reading surfaces
+    included.
+12. Type only from the scale table in guidelines (UI micro 10
+    to xxl 20; reading roles body 17 / heading 20 / title 26
+    max, serif, reading surfaces only); detail is 12 muted,
+    labels 11 uppercase, mono inherits row size. No literal
+    sizes anywhere, no per-app reading sizes.
+13. Single-source values (icon colors, widget background,
     accent, radii, layout widths) come from tokens only. To
     change one, change it in the design system and re-pin;
     never patch one app.
-13. Versioning: record app version + design pin in DESIGN.md.
+14. Versioning: record app version + design pin in DESIGN.md.
     App major = server/client incompatibility (server accepts
     previous major, or deploy waits for TestFlight); minor =
     new feature, compatible; patch/build = fixes/styling,
     marketing version unmoved. Native version bumps are filed
     per platform, never in a web commit.
-14. Responsive: breakpoint tokens only (768/1024/1540), column
+15. Responsive: breakpoint tokens only (768/1024/1540), column
     1180 confined header at all widths, sidebar drawer on
     phone, app-links only ≥1540, grids single-column on phone,
     tables scroll in-panel, header truncates without wrapping,
     touch targets ≥44px, type never shrinks on phone, instant
     layout change.
-15. Zero layout shift: reserve exact boxes for images/media
+16. Zero layout shift: reserve exact boxes for images/media
     (aspect-ratio, object-fit), panels, and scrollbars
     (scrollbar-gutter); loading is static text/block at final
     size, never shimmer/skeleton; refresh never moves UI.

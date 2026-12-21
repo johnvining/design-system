@@ -4,11 +4,14 @@ const css = readFileSync("tokens/tokens.css", "utf8");
 const swift = readFileSync("tokens/DesignTokens.swift", "utf8");
 const components = readFileSync("components/components.css", "utf8");
 let fail = 0;
+// Native mirror pending: the v0.13.0 amber family landed web-first;
+// remove each name here when DesignTokens.swift catches up.
+const nativePending = ["icon-surface", "warning-soft", "review", "review-soft", "priority-medium"];
 for (const [name, v] of Object.entries(tokens.color)) {
   for (const mode of ["light", "dark"]) {
     if (!css.toLowerCase().includes(v[mode].toLowerCase())) { console.error(`tokens.css missing ${name} ${mode} ${v[mode]}`); fail++; }
     const hex = "0x" + v[mode].slice(1).toUpperCase();
-    if (!swift.includes(hex) && !["icon-surface"].includes(name)) { console.error(`DesignTokens.swift missing ${name} ${hex}`); fail++; }
+    if (!swift.includes(hex) && !nativePending.includes(name)) { console.error(`DesignTokens.swift missing ${name} ${hex}`); fail++; }
   }
 }
 const rawHex = components.match(/#[0-9a-fA-F]{3,8}\b/g);

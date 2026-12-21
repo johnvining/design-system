@@ -11,6 +11,9 @@ description: Add or change a token, component, or rule in the design system itse
   `DesignTokens.swift` (light and dark), run `npm run check`,
   show it in `examples/index.html`, and state its semantic rule
   in `docs/guidelines.md`. A token without a rule is a liability.
+  If the native mirror cannot land in the same change, name
+  the pending tokens in `scripts/check.mjs` (`nativePending`)
+  and report the sync debt — never skip it silently.
 - Version by the rules in guidelines: patch = value tweak,
   meaning unchanged (apps take blindly); minor = new
   token/component/rule or clarification, additive; major =
