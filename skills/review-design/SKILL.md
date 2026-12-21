@@ -21,6 +21,13 @@ spacing that is on no scale. If it looks bad and the checklist
 below passes, the checklist is missing something — say so and
 propose the rule; do not report a bad-looking surface as fine.
 
+Measure, do not eyeball: dump computed font-size, family,
+and color for brand, labels, titles, body/detail, and buttons
+from the rendered DOM and check each against the type table
+and component treatment; a grep for literals is not a design
+review. A preview/mock must inline the same base styles as
+the real surface or say where it diverges.
+
 Then check, in order, and report each violation with its location:
 raw hex/px values; off-scale font sizes; carded lists/sidebars/
 headers; colored edge bars or text blocks where a dot belongs;
