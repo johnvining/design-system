@@ -194,6 +194,21 @@ Drafted from existing practice; flagged items need review.
   avoidable. State changes render instantly; loading is instant
   content or plain text. `prefers-reduced-motion` is moot
   because nothing animates.
+- Zero layout shift: the display must not jump around. Reserve
+  exact space before load — images/media get an
+  aspect-ratio/width/height box blocked out at final size
+  (object-fit defined; a slow or broken image keeps its box);
+  lists/panels/tables reserve height or render the final
+  layout with placeholder content of the same dimensions;
+  fonts must not swap-shift (font-display strategy plus
+  metric-compatible fallback); reserve scrollbars
+  (`scrollbar-gutter: stable`) so content does not shift when
+  they appear.
+- Loading occupies the exact final space: a simple static
+  indicator (plain text, or a static block in the final box).
+  No shimmer, no animated skeleton, no spinner that changes
+  layout. Shimmer would only be acceptable at exactly the
+  replacement size, and it is ugly and distracting anyway.
 - Speed rules: silent refresh never blocks input; keyboard
   response is immediate; no debounce that delays visible
   feedback; keep payloads and renders small.

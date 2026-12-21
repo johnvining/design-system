@@ -70,3 +70,7 @@ description: Build or change any app surface (web, iOS, Mac) using the shared to
     tables scroll in-panel, header truncates without wrapping,
     touch targets ≥44px, type never shrinks on phone, instant
     layout change.
+15. Zero layout shift: reserve exact boxes for images/media
+    (aspect-ratio, object-fit), panels, and scrollbars
+    (scrollbar-gutter); loading is static text/block at final
+    size, never shimmer/skeleton; refresh never moves UI.
