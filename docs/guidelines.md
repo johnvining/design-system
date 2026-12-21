@@ -151,6 +151,20 @@ The header is one row inside the content column, never a card:
   (44px) including the hairline (border-box), so the line sits
   at the same offset under the brand everywhere. Brand is
   15/600 lowercase; system details 11–12px muted tabular.
+- The header stays at the top while content scrolls under it:
+  `position: sticky; top: 0` with the page background
+  (`--background`) and a z-index above content, as `.topbar`
+  in components.css does. The background covers the full
+  sticky band including the page-padding gutter, so scrolled
+  content never shows beside the header; the hairline itself
+  stays confined to the content column. A secondary nav row
+  under the header (section labels, view tabs) sticks
+  directly under it the same way, hairline below. Anchor
+  jumps and keyboard-selection scrolling offset by the total
+  sticky height (`scroll-margin-top`), so targets land below
+  the bar, never hidden under it. Sticky, not fixed: no
+  layout shift, and the bar takes its normal place at the
+  top of the page before any scrolling.
 - Selected state: plain row = square corners + straight 2px
   accent bar + hover ground; note card = accent border + hover
   ground. Settled for now; do not invent per-app variants.
