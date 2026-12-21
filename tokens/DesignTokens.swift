@@ -23,6 +23,8 @@ public enum DS {
         public static let iconBackground = SwiftUI.Color(light: 0xFDF4E0, dark: 0x000000)
         public static let iconSurface = SwiftUI.Color(light: 0xFFFCF5, dark: 0x141414)
         public static let iconAccent = SwiftUI.Color(light: 0x1D4E79, dark: 0x5B9BD5)
+        // Widgets only: specify once here, never system background.
+        public static let widgetBackground = SwiftUI.Color(light: 0xFBFBFA, dark: 0x111214)
     }
     public enum Text {
         public static let micro: CGFloat = 10, xs: CGFloat = 11, sm: CGFloat = 12

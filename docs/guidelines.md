@@ -74,3 +74,75 @@ differs, palette never does.
 
 Follows the system unless a toggle forces it. Every color token
 has a dark value; surfaces stay distinct from the page ground.
+
+## Keyboard principles
+
+Keyboard is a primary input, not an accessibility extra. Every
+list/detail surface must be fully usable without a pointer, and
+the same keys mean the same thing in every app:
+
+- `j` / `k` (and Down/Up where natural): move selection. Selection
+  is always visible (hover ground + straight accent bar, square
+  corners) and survives background refresh, filtering, and
+  returning from a detail view.
+- `Enter`: open/confirm the selected item. `Escape`: back out one
+  level — close overlay, clear search, leave edit, return to list —
+  in that order, never destroying work.
+- `/` or Cmd-K: search. `n` / Cmd-N: new item where creation is
+  the point. Cmd-Enter: save/submit from a text field; plain Enter
+  is a newline where text is the point.
+- `?`: shortcut help, listing every binding as "Label (shortcut)".
+  A shortcut that is not in the help does not exist.
+- Focus is always visible and never stolen: refresh, toasts, and
+  background sync must not move focus, selection, scroll, or a
+  draft. Opening a surface focuses its primary field only when
+  capture/search is that surface's purpose.
+- No keyboard traps: Tab order follows visual order; overlays
+  return focus to the invoking element on close.
+- Single-key shortcuts fire only when not typing in a field.
+  Modifier shortcuts are consistent across web, Mac, and iPad.
+- Shortcut registries are shared in spirit: if two apps both have
+  "next item", it is the same key in both. New bindings are added
+  here first, then implemented per app.
+
+## Type scale in detail
+
+Sizes are tokens (`--text-*` / `DS.Text.*`), never literals.
+Web px and native pt are the same numbers.
+
+| Token | Size | Use |
+|---|---|---|
+| micro | 10 | axis ticks, badges, dense table meta |
+| xs | 11 | uppercase labels, table heads, card row labels |
+| sm | 12 | detail/sub text, buttons, quiet controls, tables |
+| md | 13 | default UI, list rows, body text |
+| lg | 14 | panel heads (600), brand, emphasized rows |
+| title | 15 | app-card names, group titles (600) |
+| xl | 16 | section titles, large inputs |
+| xxl | 20 | page titles, stat values (600, tabular) |
+
+- Weights: 400 body, 500 medium (names, table heads), 600
+  semibold (heads, titles, stats). Nothing bolder.
+- Labels: xs, uppercase, muted, tracking 0.04em (0.06em wide).
+  Titles: tracking -0.01em. Numbers that align: tabular.
+- Detail text is sm muted; it never renders at body size/ink.
+- Mono inherits the size of its row — it must not shrink.
+- Reading serif only for long-form text, at md/lg, leading 1.5.
+- If a size is not in this table, it is wrong; extend the system
+  deliberately instead of adding a one-off.
+
+## Single-source values
+
+Some values exist exactly once, here, and apps reference them —
+never re-specify per app:
+
+- Icon background/accent/surface (light and dark): `icon-*`.
+- Widget background (light and dark): `widget-background`.
+  Widgets use this token, never the system background.
+- Accent, surface, hairline, status colors, type scale, radii,
+  content width, header height, sidebar width.
+
+Changing one of these is a design-system change: edit the token,
+bump the version, then update each app's pinned copy. Fixing a
+value inside one app only is a bug, because the next app will
+need the same fix again.

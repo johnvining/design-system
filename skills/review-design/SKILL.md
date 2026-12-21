@@ -14,3 +14,9 @@ double padding / staggered left edges; mono shrinking inside rows;
 refresh that moves UI; missing keyboard path or focus ring;
 dark-mode values missing. Fix by token or classification change,
 never by adding a one-off override.
+
+Also check: keyboard path complete (j/k, Enter, Escape, search,
+`?` help accurate); focus visible and never stolen; type sizes
+all on scale with correct roles; icon/widget colors from tokens,
+not re-specified; app records its pinned design-system version
+and its DESIGN.md points here.
