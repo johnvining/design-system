@@ -15,9 +15,10 @@ any transition/animation/keyframes/smooth scroll; refresh that moves UI or a ref
 header without system details, text buttons where icons belong,
 icon buttons without tooltip/label/shortcut, item actions in the
 header, sidebar width off the shared token; missing keyboard path or focus ring;
-dark-mode values missing; vertical divider lines between
-regions (selected-row accent bar and card/panel borders are
-not dividers); amber beyond a dot/chip/short text, or amber
+dark-mode values missing; vertical misalignment — rows in a
+band not on shared tracks, text off baseline, left edges
+differing across cards/columns, eyeballed per-element offsets
+faking alignment; amber beyond a dot/chip/short text, or amber
 blocks/banners/edge bars; a dialog where Ctrl-A/Cmd-A does
 not accept from a text field inside it, or a destructive
 confirmation Ctrl-A/Cmd-A can accept when it is not the sole

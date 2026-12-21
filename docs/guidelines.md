@@ -96,12 +96,15 @@ Four roles, no others.
   content column — hairline ends at the content edges.
 - Brand lowercase. Cross-app links sit in the right margin only
   when the viewport is wide enough to have one (≥1540px).
-- No vertical divider lines. Separate columns and regions by
-  spacing, alignment, a horizontal hairline, or a surface
-  change — never a vertical rule between them. Two
-  exceptions, neither of them a divider: the selected-row
-  accent bar (a state indicator) and card/panel borders
-  (they enclose a discrete unit).
+- Vertical alignment is exact. Rows in a band share tracks
+  (shared grid/subgrid tracks, as in aligned card bands), so
+  titles, values, and detail lines start at the same height
+  in every column; text within a row is baseline-aligned;
+  icons and controls sit on the row's track, not nudged per
+  element. Left edges are identical across cards, columns,
+  and sections. No eyeballed offsets: if something does not
+  line up, fix the shared track — never add a one-off margin
+  or padding to fake it, because the next row will drift.
 - Sidebar width is the single `--sidebar-width` token (250px,
   the tasks app's default, adopted as the standard;
   `DS.Layout.sidebarWidth` native), the same in every app. An

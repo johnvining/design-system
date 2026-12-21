@@ -32,11 +32,10 @@ description: Build or change any app surface (web, iOS, Mac) using the shared to
    `warning`/`warning-soft` caution, `review`/`review-soft`
    your-turn, `priority-medium` medium priority — dots, chips,
    short text; never blocks, banners, or edge bars.
-6. Align rows across cards in a band; one left edge everywhere.
-   No vertical divider lines: separate regions by spacing,
-   alignment, a horizontal hairline, or a surface change. The
-   selected-row accent bar (state, not a divider) and
-   card/panel borders are the only exceptions.
+6. Vertical alignment exact: rows across cards in a band share
+   tracks (shared grid/subgrid), text baseline-aligned, one
+   left edge everywhere. No eyeballed offsets — fix the shared
+   track, never nudge one element into line.
 7. Keyboard: j/k, Enter, Escape, `?` help. Silent refresh that
    never moves selection/scroll/focus/drafts. No animation.
 8. Verify in a real render, light and dark, narrow and wide,

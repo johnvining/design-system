@@ -16,9 +16,7 @@ is the living style guide.
 
 ## Principles
 
-- Quiet by default. Horizontal hairlines instead of boxes,
-  and no vertical divider lines — spacing, alignment, or a
-  surface change separates regions; one blue accent;
+- Quiet by default. Hairlines instead of boxes; one blue accent;
   controls small and unadorned until hover, focus, or selection.
 - Cards are for discrete content units (a note, a stat). Lists,
   sidebars, headers, and related-item lists are plain rows — carding
@@ -26,6 +24,8 @@ is the living style guide.
 - Status is a dot. Amber sparingly, status only. No colored
   edge bars, no blocks of orange text.
 - One type scale, one left edge, rows that align across columns.
+  Vertical alignment is exact: shared row tracks and baselines,
+  never eyeballed offsets.
 - Dense and keyboard-first; background refresh never moves the UI.
 - Lowercase app names in the brand position; header carries
   system details (counts) left and a few global icon actions /

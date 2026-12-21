@@ -77,10 +77,10 @@ body { margin: 0; background: var(--background); color: var(--ink);
 .note-card .note-text { font-family: var(--font-reading); font-size: var(--text-title); line-height: var(--leading-reading); }
 
 /* Rows: lists, sidebars, related items, entity headers. Plain,
-   square, separated by horizontal hairlines — no vertical divider
-   lines anywhere; spacing/alignment/surface separate regions.
-   Selected row = hover ground + straight 2px accent bar (a state
-   indicator, not a divider; square corners keep it straight). */
+   square, hairline-separated, baseline-aligned on shared tracks —
+   vertical alignment exact, no eyeballed offsets. Selected row =
+   hover ground + straight 2px accent bar (square corners so the
+   bar stays straight). */
 .row { display: flex; align-items: baseline; gap: var(--space-md);
   padding: 6px 8px; border-bottom: 1px solid var(--hairline); }
 .row:hover { background: var(--hover); }
