@@ -64,3 +64,9 @@ description: Build or change any app surface (web, iOS, Mac) using the shared to
     new feature, compatible; patch/build = fixes/styling,
     marketing version unmoved. Native version bumps are filed
     per platform, never in a web commit.
+14. Responsive: breakpoint tokens only (768/1024/1540), column
+    1180 confined header at all widths, sidebar drawer on
+    phone, app-links only ≥1540, grids single-column on phone,
+    tables scroll in-panel, header truncates without wrapping,
+    touch targets ≥44px, type never shrinks on phone, instant
+    layout change.

@@ -41,6 +41,9 @@ public enum DS {
         public static let topbarHeight: CGFloat = 44
         public static let sidebarWidth: CGFloat = 250 // one width, every app
         public static let headerHairlineWidth: CGFloat = 1
+        public static let breakpointPhone: CGFloat = 768
+        public static let breakpointDesktop: CGFloat = 1024
+        public static let breakpointWide: CGFloat = 1540
         public static let buttonHeight: CGFloat = 28
     }
     public enum Radius {

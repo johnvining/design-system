@@ -133,6 +133,40 @@ The header is one row inside the content column, never a card:
 - Sidebar is plain text rows, no surface. Selected row: hover
   ground + straight 2px accent bar, square corners.
 
+## Responsive
+
+Drafted from existing practice; flagged items need review.
+
+- Breakpoints are tokens, same in every app, no app-specific
+  values: phone <768px, tablet 768–1023px, desktop ≥1024px,
+  wide ≥1540px (`--breakpoint-*`). (Existing 1100px sidebar
+  and assorted local breakpoints are drift to converge —
+  needs review whether sidebar collapse belongs at desktop
+  or wide.)
+- Content column max 1180px centered; header confined to the
+  column at all widths; page padding is the token, shrinking
+  on phone (needs review: exact phone padding).
+- Sidebar: full `--sidebar-width` on desktop; on phone it
+  collapses to a drawer/overlay with a hairline edge, never a
+  card, and never squeezes main content below readable width.
+- Cross-app links top-right only when the right margin is
+  ≥180px (≥1540px viewport), hidden otherwise, never wrapping
+  into the header.
+- Card/panel grids: multi-column on desktop, single column on
+  phone; card rows/bands align where a grid exists; no fixed
+  heights that clip content.
+- Tables scroll horizontally inside their panel on phone, or
+  stack label/value; never page-level horizontal scroll; mono
+  and tabular numbers stay aligned.
+- Header: brand + system details truncate gracefully; global
+  icon actions stay visible; overflow goes to help/menu, never
+  wrapping to a second line.
+- Touch: targets ≥44px at touch widths; hover-only actions
+  get a visible/tap equivalent; swipe actions are labeled.
+- Type scale does not shrink on phone (13px UI floor);
+  reading-text line length is capped by the content column.
+- No animation on resize or collapse; layout changes instantly.
+
 ## Interaction
 
 - Keyboard first: j/k move, Enter opens, Escape backs out, `?`
