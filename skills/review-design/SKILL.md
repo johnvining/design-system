@@ -18,6 +18,12 @@ header, sidebar width off the shared token; missing keyboard path or focus ring;
 dark-mode values missing. Fix by token or classification change,
 never by adding a one-off override.
 
+Also check: cards only for discrete units, never links; panels
+only for summary/stat blocks; header right side global-scope
+only, hairline 1px confined inside the page padding at 44px
+total, brand 15/600 lowercase with system details; sidebar at
+the shared 250px token; selected row square with straight bar,
+selected card accent border.
 Also check: keyboard path complete (j/k, Enter, Escape, search,
 `?` help accurate); focus visible and never stolen; type sizes
 all on scale with correct roles; icon/widget colors from tokens,

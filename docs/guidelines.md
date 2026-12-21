@@ -8,13 +8,21 @@ inbox app, keyboard density from the tasks app.
 
 ## When is it a card?
 
-- Card: a discrete content unit you could pick up — a note, a stat,
-  a chart panel. Surface, hairline, 8px radius, 10–14px padding.
+- Card: a discrete unit read or acted on as a whole — a note, a
+  stat. Surface, hairline, 8px radius, 10–14px padding.
+- Never a card for a link. A related note is really a link to
+  that note, so it is plain. Anything whose job is to take you
+  somewhere else is a row/link, however note-like it looks.
 - Row: anything in a list, a sidebar, a related-items list, an
   entity header. Plain on the page background, hairline below,
   square corners. Carding rows was tried and looked worse: every
   item shouted, alignment broke, scanning slowed.
-- Panel: a group of stats or one chart with a 14/600 head.
+- Panel: Nutrition-style surface for summary/stat blocks only
+  (a group of stats, one chart, 14/600 head). No exceptions to
+  start; if a surface seems to need one, raise it for review
+  instead of quietly paneling a list.
+- Weird exceptions get fixed as they come up; the formulation
+  above is the default until a ruling changes it.
 
 ## Color speaks rarely
 
@@ -44,10 +52,12 @@ No one-off sizes; if it is not on the scale it is wrong.
   content column — hairline ends at the content edges.
 - Brand lowercase. Cross-app links sit in the right margin only
   when the viewport is wide enough to have one (≥1540px).
-- Sidebar width is the single `--sidebar-width` token (190px;
-  `DS.Layout.sidebarWidth` native), the same in every app. An app
-  that wants a different width changes the token here, never a
-  local width. The sidebar itself is plain rows, never a card.
+- Sidebar width is the single `--sidebar-width` token (250px,
+  the tasks app's default, adopted as the standard;
+  `DS.Layout.sidebarWidth` native), the same in every app. An
+  app that wants a different width changes the token here,
+  never a local width. The sidebar itself is plain rows, never
+  a card.
 
 ## Header
 
@@ -57,10 +67,11 @@ The header is one row inside the content column, never a card:
   describe the whole system at a glance (number of notes, tasks
   due, unfiled count, last sync). Muted, tabular, 12px; counts
   update silently with the data.
-- Right: a few global actions and/or a few global view options,
-  nothing else. Global means it applies to the whole app (new,
-  search, theme, view mode), not to the selected item — item
-  actions live on the item.
+- Right: global view actions only — controls that apply to the
+  entire site (note type, lookback period, theme, search, new).
+  No cap on the number of icons; the test is scope, not count.
+  Nothing local: no per-list or per-item controls in the header;
+  those live on the list or item they affect.
 - Prefer icons over text buttons in the header. Every icon button
   carries a tooltip and accessible label naming the action, plus
   its keyboard shortcut where one exists ("New note (n)"), and
@@ -68,10 +79,22 @@ The header is one row inside the content column, never a card:
   meaning is not obvious gets a short text label instead.
 - View options show their state (selected ground / aria-pressed);
   actions do not look selected after firing.
-- No refresh button where auto-refresh exists. Data refreshes
-  silently on its own; a manual refresh control is only for
-  surfaces that genuinely cannot poll or subscribe, and then it
-  is an icon like the rest.
+- Refresh: prefer push, else silent polling. No refresh button
+  where auto-refresh already covers the surface. Elsewhere,
+  wait until staleness is actually a problem before adding or
+  removing refresh controls — do not hunt them down on spec.
+- Header hairline, identical in every app: `--header-hairline-
+  width` (1px) solid `--hairline`, on the inner header row,
+  confined to the content column — it spans the content width
+  inside the 16px page padding, ending at the brand's left edge
+  and the actions' right edge, never the full 1180px column and
+  never the viewport. The header row is `--topbar-height`
+  (44px) including the hairline (border-box), so the line sits
+  at the same offset under the brand everywhere. Brand is
+  15/600 lowercase; system details 11–12px muted tabular.
+- Selected state: plain row = square corners + straight 2px
+  accent bar + hover ground; note card = accent border + hover
+  ground. Settled for now; do not invent per-app variants.
 - Rows align across cards in a band (shared subgrid tracks).
   A longer detail line must not pull the next row up in one card.
 - Sidebar is plain text rows, no surface. Selected row: hover
@@ -84,8 +107,8 @@ The header is one row inside the content column, never a card:
 - Background refresh is silent: merge by stable id, publish only
   on change, never move selection, scroll, focus, or drafts,
   no spinner, no layout shift. Where auto-refresh exists there
-  is no refresh button — the dashboard removed its own for this
-  reason. A stale/fresh indicator, if shown, is muted text.
+  is no refresh button. A stale/fresh indicator, if shown, is
+  muted text.
 - Capture is instant: focused blank field, autosave, Enter is a
   newline where text is the point. Suggestions are shown, never
   auto-applied; the user is in charge.

@@ -5,16 +5,18 @@ body { margin: 0; background: var(--background); color: var(--ink);
   font-family: var(--font-ui); font-size: var(--text-md); line-height: var(--leading-body); }
 .shell { max-width: var(--content-width); margin: 0 auto; padding: 0 var(--main-pad); }
 
-/* Header: confined to the content column, hairline ends at its edges,
-   never a card. Left: lowercase brand 14/600 + system details
-   (counts, muted tabular 12). Right: a few global actions / view
-   options, icons preferred (tooltip + label + shortcut). No
-   refresh button where auto-refresh exists. */
-.topbar { position: sticky; top: 0; z-index: 5; background: var(--background); }
-.topbar-inner { max-width: var(--content-width); margin: 0 auto; padding: 0 var(--main-pad);
-  height: var(--topbar-height); display: flex; align-items: center; gap: var(--space-lg);
-  border-bottom: 1px solid var(--hairline); }
-.brand { font-size: var(--text-lg); font-weight: var(--weight-semibold); letter-spacing: var(--tracking-title); }
+/* Header: confined to the content column, never a card. Left:
+   lowercase brand 15/600 + system details (counts, muted tabular).
+   Right: global view actions only (whole-site scope, no icon cap),
+   icons preferred (tooltip + label + shortcut). Hairline: 1px
+   --hairline on the inner row, spanning the content width inside
+   the 16px padding; row is 44px including the line. Refresh by
+   push/silent polling, no button where auto-refresh covers it. */
+.topbar { position: sticky; top: 0; z-index: 5; background: var(--background);
+  max-width: var(--content-width); margin: 0 auto; padding: 0 var(--main-pad); }
+.topbar-inner { height: var(--topbar-height); display: flex; align-items: center; gap: var(--space-lg);
+  border-bottom: var(--header-hairline-width) solid var(--hairline); }
+.brand { font-size: var(--text-title); font-weight: var(--weight-semibold); letter-spacing: var(--tracking-title); }
 .brand-meta { color: var(--muted); font-size: var(--text-sm); font-variant-numeric: tabular-nums; }
 .topbar-actions { margin-left: auto; display: flex; gap: var(--space-xxs); align-items: center; }
 /* Cross-app links live in the right margin, only when it is wide. */

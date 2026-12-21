@@ -7,18 +7,26 @@ description: Build or change any app surface (web, iOS, Mac) using the shared to
 
 1. Read `docs/guidelines.md` and `tokens/tokens.json`. Vendor
    `tokens.css` / `DesignTokens.swift` at the pinned version.
-2. Classify each element before styling: card (discrete unit),
-   panel (stats/chart group), or row (list/sidebar/related/header).
+2. Classify each element before styling: card (discrete unit
+   read/acted on as a whole; never a link — related items are
+   links, plain rows), panel (summary/stat blocks only, no
+   exceptions to start), or row (list/sidebar/related/header).
    When unsure, it is a row.
 3. Use tokens for every color, size, radius, and spacing value.
    No raw hex, no raw px font sizes, no near-miss values.
 4. Header confined to the 1180px column, never a card: lowercase
-   brand + system details (counts, muted tabular) left; a few
-   global actions and/or global view options right, icons
-   preferred, each with tooltip/label and shortcut where one
-   exists. Cross-app links only in a wide right margin. Sidebar
-   is plain rows at the single `--sidebar-width` token. No
-   refresh button where auto-refresh exists.
+   brand (15/600) + system details (counts, muted tabular) left;
+   global view actions only on the right (whole-site scope, no
+   icon cap, no per-list/per-item controls), icons preferred,
+   each with tooltip/label and shortcut where one exists.
+   Hairline: 1px `--hairline` on the inner row, spanning the
+   content width inside the 16px padding, header 44px including
+   the line. Cross-app links only in a wide right margin.
+   Sidebar is plain rows at the single `--sidebar-width` token
+   (250px). Refresh by push or silent polling; no refresh
+   button where auto-refresh covers it, otherwise wait until
+   staleness is a problem. Selected row: square + straight
+   accent bar; selected note card: accent border.
 5. Status as dots; color only where guidelines allow; state words
    with color, never color alone.
 6. Align rows across cards in a band; one left edge everywhere.
