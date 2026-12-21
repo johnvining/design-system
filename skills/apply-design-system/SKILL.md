@@ -12,8 +12,13 @@ description: Build or change any app surface (web, iOS, Mac) using the shared to
    When unsure, it is a row.
 3. Use tokens for every color, size, radius, and spacing value.
    No raw hex, no raw px font sizes, no near-miss values.
-4. Header confined to the 1180px column, lowercase brand, actions
-   right, cross-app links only in a wide right margin.
+4. Header confined to the 1180px column, never a card: lowercase
+   brand + system details (counts, muted tabular) left; a few
+   global actions and/or global view options right, icons
+   preferred, each with tooltip/label and shortcut where one
+   exists. Cross-app links only in a wide right margin. Sidebar
+   is plain rows at the single `--sidebar-width` token. No
+   refresh button where auto-refresh exists.
 5. Status as dots; color only where guidelines allow; state words
    with color, never color alone.
 6. Align rows across cards in a band; one left edge everywhere.

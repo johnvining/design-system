@@ -5,8 +5,11 @@ body { margin: 0; background: var(--background); color: var(--ink);
   font-family: var(--font-ui); font-size: var(--text-md); line-height: var(--leading-body); }
 .shell { max-width: var(--content-width); margin: 0 auto; padding: 0 var(--main-pad); }
 
-/* Header: confined to the content column, hairline ends at its edges.
-   Brand lowercase 14/600, meta muted 12, actions right. */
+/* Header: confined to the content column, hairline ends at its edges,
+   never a card. Left: lowercase brand 14/600 + system details
+   (counts, muted tabular 12). Right: a few global actions / view
+   options, icons preferred (tooltip + label + shortcut). No
+   refresh button where auto-refresh exists. */
 .topbar { position: sticky; top: 0; z-index: 5; background: var(--background); }
 .topbar-inner { max-width: var(--content-width); margin: 0 auto; padding: 0 var(--main-pad);
   height: var(--topbar-height); display: flex; align-items: center; gap: var(--space-lg);
@@ -35,6 +38,10 @@ body { margin: 0; background: var(--background); color: var(--ink);
   background: transparent; border: 1px solid transparent; border-radius: var(--radius-button);
   padding: 3px 8px; cursor: pointer; }
 .button:hover, .icon-button:hover { background: var(--hover); color: var(--ink); }
+.icon-button { width: var(--button-height); height: var(--button-height);
+  padding: 0; display: inline-flex; align-items: center; justify-content: center; }
+.icon-button svg { width: 16px; height: 16px; }
+.icon-button[aria-pressed="true"] { background: var(--hover); color: var(--ink); border-color: var(--hairline); }
 .button.selected, .button[aria-pressed="true"] { background: var(--hover); color: var(--ink); border-color: var(--hairline); }
 .button:disabled { opacity: var(--opacity-disabled); cursor: default; }
 :focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
@@ -74,7 +81,7 @@ body { margin: 0; background: var(--background); color: var(--ink);
   padding: 6px 8px; border-bottom: 1px solid var(--hairline); }
 .row:hover { background: var(--hover); }
 .row.selected { background: var(--hover); box-shadow: inset 2px 0 0 var(--accent); }
-.sidebar { width: var(--sidebar-width); } /* no card, no surface */
+.sidebar { width: var(--sidebar-width); flex: none; } /* single shared width token; no card, no surface */
 .sidebar .row { border-bottom: none; padding: 4px 8px; }
 .entity-head { padding: var(--space-md) 0; border-bottom: 1px solid var(--hairline); }
 .entity-head h1 { font-size: var(--text-xxl); font-weight: var(--weight-semibold); margin: 0; }

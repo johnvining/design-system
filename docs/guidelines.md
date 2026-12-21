@@ -42,9 +42,36 @@ No one-off sizes; if it is not on the scale it is wrong.
 - Content column 1180px centered, 16px web padding; native one
   20pt left edge on every device. Header bar confined to the
   content column — hairline ends at the content edges.
-- Brand lowercase, meta counts muted tabular beside it, actions
-  right. Cross-app links sit in the right margin only when the
-  viewport is wide enough to have one (≥1540px).
+- Brand lowercase. Cross-app links sit in the right margin only
+  when the viewport is wide enough to have one (≥1540px).
+- Sidebar width is the single `--sidebar-width` token (190px;
+  `DS.Layout.sidebarWidth` native), the same in every app. An app
+  that wants a different width changes the token here, never a
+  local width. The sidebar itself is plain rows, never a card.
+
+## Header
+
+The header is one row inside the content column, never a card:
+
+- Left: lowercase brand, then system details — the facts that
+  describe the whole system at a glance (number of notes, tasks
+  due, unfiled count, last sync). Muted, tabular, 12px; counts
+  update silently with the data.
+- Right: a few global actions and/or a few global view options,
+  nothing else. Global means it applies to the whole app (new,
+  search, theme, view mode), not to the selected item — item
+  actions live on the item.
+- Prefer icons over text buttons in the header. Every icon button
+  carries a tooltip and accessible label naming the action, plus
+  its keyboard shortcut where one exists ("New note (n)"), and
+  appears in the `?` help under the same label. An icon whose
+  meaning is not obvious gets a short text label instead.
+- View options show their state (selected ground / aria-pressed);
+  actions do not look selected after firing.
+- No refresh button where auto-refresh exists. Data refreshes
+  silently on its own; a manual refresh control is only for
+  surfaces that genuinely cannot poll or subscribe, and then it
+  is an icon like the rest.
 - Rows align across cards in a band (shared subgrid tracks).
   A longer detail line must not pull the next row up in one card.
 - Sidebar is plain text rows, no surface. Selected row: hover
@@ -56,7 +83,9 @@ No one-off sizes; if it is not on the scale it is wrong.
   shows shortcuts as "Label (shortcut)". Focus always visible.
 - Background refresh is silent: merge by stable id, publish only
   on change, never move selection, scroll, focus, or drafts,
-  no spinner, no layout shift.
+  no spinner, no layout shift. Where auto-refresh exists there
+  is no refresh button — the dashboard removed its own for this
+  reason. A stale/fresh indicator, if shown, is muted text.
 - Capture is instant: focused blank field, autosave, Enter is a
   newline where text is the point. Suggestions are shown, never
   auto-applied; the user is in charge.

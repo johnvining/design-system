@@ -36,6 +36,12 @@ public enum DS {
         public static let md: CGFloat = 8, lg: CGFloat = 12, xl: CGFloat = 16
         public static let contentMargin: CGFloat = 20 // one left edge, all devices
     }
+    public enum Layout {
+        public static let contentWidth: CGFloat = 1180
+        public static let topbarHeight: CGFloat = 44
+        public static let sidebarWidth: CGFloat = 190 // one width, every app
+        public static let buttonHeight: CGFloat = 28
+    }
     public enum Radius {
         public static let tag: CGFloat = 0, pill: CGFloat = 2, input: CGFloat = 3
         public static let panel: CGFloat = 8, card: CGFloat = 8

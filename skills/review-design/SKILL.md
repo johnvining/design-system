@@ -11,7 +11,10 @@ headers; colored edge bars or text blocks where a dot belongs;
 purple outside categories; green for unconfirmed states; header
 spanning past the content column; misaligned rows across cards;
 double padding / staggered left edges; mono shrinking inside rows;
-refresh that moves UI; missing keyboard path or focus ring;
+refresh that moves UI or a refresh button beside auto-refresh;
+header without system details, text buttons where icons belong,
+icon buttons without tooltip/label/shortcut, item actions in the
+header, sidebar width off the shared token; missing keyboard path or focus ring;
 dark-mode values missing. Fix by token or classification change,
 never by adding a one-off override.
 

@@ -24,7 +24,10 @@ is the living style guide.
 - Status is a dot. No colored edge bars, no blocks of orange text.
 - One type scale, one left edge, rows that align across columns.
 - Dense and keyboard-first; background refresh never moves the UI.
-- Lowercase app names in the brand position.
+- Lowercase app names in the brand position; header carries
+  system details (counts) left and a few global icon actions /
+  view options right. No refresh button where auto-refresh
+  exists. One sidebar width token for every app.
 
 ## Use in an app
 
