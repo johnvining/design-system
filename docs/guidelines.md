@@ -397,9 +397,15 @@ the same keys mean the same thing in every app:
   search/command, Ctrl-Space capture where applicable)
   and anything that would conflict with typing.
 - Browser-reserved chords are never bound on web: Cmd/Ctrl+L,
-  T, W, N, R, Ctrl+P, Cmd+D, Cmd/Ctrl+1..9, Cmd/Ctrl+S belong
-  to the browser. Native may use Cmd-N/Cmd-L; web uses the
-  plain key. Priority/flag is not a concept in these apps:
+  T, W, N, R, Ctrl+P, Cmd+D, Cmd/Ctrl+S belong to the browser.
+  Cmd/Ctrl+digit is never bound on web, full stop: Cmd+1..9
+  (Ctrl+1..9 off Mac) switches browser tabs before the page
+  sees it, so it cannot work and must never appear in help,
+  hints, tooltips, or key badges either. Numbered actions on
+  web use plain digits inert while typing (Edition sections),
+  or Option+digit where they must fire from a text field
+  (Loose Ends routes). Native apps may use Cmd+digit in menus.
+  Native may use Cmd-N/Cmd-L; web uses the plain key. Priority/flag is not a concept in these apps:
   no badge, menu, chord, or sort role.
 - Ctrl-A accepts any dialog: in a modal/dialog/overlay with a
   primary accept action, Ctrl-A (Cmd-A where Cmd is the

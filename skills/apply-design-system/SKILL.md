@@ -53,6 +53,9 @@ description: Build or change any app surface (web, iOS, Mac) using the shared to
    `/`/Cmd-K search, `?` help listing "Label (shortcut)",
    focus never stolen by refresh, no traps, single-key bindings
    only outside text fields. Same key, same meaning, every app.
+   Cmd/Ctrl+digit is never bound or advertised on web (browser
+   tab switching); numbered actions use plain digits inert
+   while typing, or Option+digit from a text field.
    Ctrl-A/Cmd-A accepts any open dialog, even with focus in a
    text field inside it (overrides select-all there; outside a
    dialog it is select-all as usual). Destructive confirmations

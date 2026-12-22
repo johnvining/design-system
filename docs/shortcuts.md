@@ -32,13 +32,19 @@ the destructive action is the dialog's sole primary action.
 | c | New task | Task lists | plain | inert typing |
 | 1-4 | Lookback range | Nutrition | plain | inert typing |
 | 1-8 | Jump to section | Edition | plain | inert typing; never Cmd/Ctrl+digit (browser tabs) |
+| Option+1..9 | Route directly | Loose Ends web | option | active, incl. text field; never Cmd/Ctrl+digit |
 
 Browser-reserved chords are never bound on web: Cmd/Ctrl+L
 (address bar), T (new tab), W (close tab), N (new window),
-R (reload), Ctrl+P (print), Cmd+D (bookmark), Cmd/Ctrl+1..9
-(tab switching), Cmd/Ctrl+S (save page). A native app may use
-Cmd-N / Cmd-L where the platform owns no such chord; the web
-surface uses the plain key instead. Priority/flag chords do
+R (reload), Ctrl+P (print), Cmd+D (bookmark), Cmd/Ctrl+S
+(save page). Cmd/Ctrl+digit is never bound on web, full stop:
+Cmd+1..9 (Ctrl+1..9 off Mac) switches browser tabs before the
+page sees it. It must never appear in help, hints, tooltips,
+or key badges. Numbered actions use plain digits inert while
+typing, or Option+digit where they must fire from a text
+field. A native app may use Cmd+digit in menus, and Cmd-N /
+Cmd-L where the platform owns no such chord; the web surface
+uses the plain key instead. Priority/flag chords do
 not exist: priority is not a concept in these apps.
 
 Per-app audit notes live in each app's DESIGN.md / issues;
