@@ -31,6 +31,7 @@ the destructive action is the dialog's sole primary action.
 | h | Home | Task lists | plain | inert typing |
 | c | New task | Task lists | plain | inert typing |
 | 1-4 | Lookback range | Nutrition | plain | inert typing |
+| 1-8 | Jump to section | Edition | plain | inert typing; never Cmd/Ctrl+digit (browser tabs) |
 
 Browser-reserved chords are never bound on web: Cmd/Ctrl+L
 (address bar), T (new tab), W (close tab), N (new window),
