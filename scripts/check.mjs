@@ -4,9 +4,9 @@ const css = readFileSync("tokens/tokens.css", "utf8");
 const swift = readFileSync("tokens/DesignTokens.swift", "utf8");
 const components = readFileSync("components/components.css", "utf8");
 let fail = 0;
-// Native mirror pending: the v0.13.0 amber family landed web-first;
-// remove each name here when DesignTokens.swift catches up.
-const nativePending = ["icon-surface", "warning-soft", "review", "review-soft", "priority-medium"];
+// Native mirror pending: web-first tokens land here until
+// DesignTokens.swift catches up; remove each name as it does.
+const nativePending = [];
 for (const [name, v] of Object.entries(tokens.color)) {
   for (const mode of ["light", "dark"]) {
     if (!css.toLowerCase().includes(v[mode].toLowerCase())) { console.error(`tokens.css missing ${name} ${mode} ${v[mode]}`); fail++; }

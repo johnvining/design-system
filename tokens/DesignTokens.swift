@@ -19,6 +19,10 @@ public enum DS {
         public static let dangerSoft = SwiftUI.Color(light: 0xFBE9E7, dark: 0x3A1D1B)
         public static let success = SwiftUI.Color(light: 0x2E7D32, dark: 0x81C784)
         public static let warning = SwiftUI.Color(light: 0xB26A00, dark: 0xFFB74D)
+        public static let warningSoft = SwiftUI.Color(light: 0xF7EAD2, dark: 0x3A2C14)
+        public static let review = SwiftUI.Color(light: 0x8A5A00, dark: 0xE8B45A)
+        public static let reviewSoft = SwiftUI.Color(light: 0xF7EAD2, dark: 0x3A2C14)
+        public static let priorityMedium = SwiftUI.Color(light: 0xA05C00, dark: 0xE0A24A)
         // App icons only: cream/blue light, black/blue dark, same in every app.
         public static let iconBackground = SwiftUI.Color(light: 0xFDF4E0, dark: 0x000000)
         public static let iconSurface = SwiftUI.Color(light: 0xFFFCF5, dark: 0x141414)
