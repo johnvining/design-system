@@ -396,6 +396,15 @@ the same keys mean the same thing in every app:
   a modifier is required only for global actions (Cmd-K
   search/command, Ctrl-Space capture where applicable)
   and anything that would conflict with typing.
+- Cmd+click always works on web (Ctrl+click off Mac): every
+  link is a plain anchor with a real href, and a modified
+  click opens it in a background tab, always. No JavaScript
+  click handler may intercept, preventDefault, or reroute a
+  Cmd/Ctrl-click on a link — row-click, selection, and
+  in-app-navigation handlers must pass modified clicks on
+  anchors through untouched (check `closest("a")` with
+  meta/ctrl first and return). A title or label that goes
+  somewhere is an anchor, never a click handler on a div.
 - Browser-reserved chords are never bound on web: Cmd/Ctrl+L,
   T, W, N, R, Ctrl+P, Cmd+D, Cmd/Ctrl+S belong to the browser.
   Cmd/Ctrl+digit is never bound on web, full stop: Cmd+1..9

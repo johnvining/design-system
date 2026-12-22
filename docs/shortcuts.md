@@ -34,6 +34,11 @@ the destructive action is the dialog's sole primary action.
 | 1-8 | Jump to section | Edition | plain | inert typing; never Cmd/Ctrl+digit (browser tabs) |
 | Option+1..9 | Route directly | Loose Ends web | option | active, incl. text field; never Cmd/Ctrl+digit |
 
+Cmd+click always works on web (Ctrl+click off Mac): links
+are plain anchors with real hrefs, modified click opens a
+background tab, and no click handler intercepts,
+preventDefaults, or reroutes a Cmd/Ctrl-click on a link.
+
 Browser-reserved chords are never bound on web: Cmd/Ctrl+L
 (address bar), T (new tab), W (close tab), N (new window),
 R (reload), Ctrl+P (print), Cmd+D (bookmark), Cmd/Ctrl+S

@@ -56,6 +56,9 @@ description: Build or change any app surface (web, iOS, Mac) using the shared to
    Cmd/Ctrl+digit is never bound or advertised on web (browser
    tab switching); numbered actions use plain digits inert
    while typing, or Option+digit from a text field.
+   Cmd+click (Ctrl+click off Mac) always opens a link in a
+   background tab: plain anchors with real hrefs, no click
+   handler intercepts a modified click on a link.
    Ctrl-A/Cmd-A accepts any open dialog, even with focus in a
    text field inside it (overrides select-all there; outside a
    dialog it is select-all as usual). Destructive confirmations
