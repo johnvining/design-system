@@ -94,11 +94,19 @@ description: Build or change any app surface (web, iOS, Mac) using the shared to
     accent, radii, layout widths) come from tokens only. To
     change one, change it in the design system and re-pin;
     never patch one app.
-14. Versioning: record app version + design pin in DESIGN.md.
-    App major = server/client incompatibility (server accepts
-    previous major, or deploy waits for TestFlight); minor =
-    new feature, compatible; patch/build = fixes/styling,
-    marketing version unmoved. Native version bumps are filed
+14. Versioning: bump in the same commit as the change it
+    versions — never a later cleanup commit, never skipped
+    because a build number moved. Record app version + design
+    pin in DESIGN.md. App major = server/client
+    incompatibility (server accepts previous major, or deploy
+    waits for TestFlight); minor = new feature or surface,
+    compatible; patch = user-visible fix. Web: minor on a
+    feature/surface, patch on a user-visible fix, same commit,
+    updating `package.json` and DESIGN.md together. Native:
+    `MARKETING_VERSION` minor bump in the same native commit
+    that adds a feature; never ship multiple feature
+    TestFlight builds on one marketing version; the build
+    number is Xcode Cloud's. Native version bumps are filed
     per platform, never in a web commit.
 15. Responsive: breakpoint tokens only (768/1024/1540), column
     1180 confined header at all widths, sidebar drawer on

@@ -551,13 +551,29 @@ Design system (semver, in `package.json`):
 
 Apps (marketing version; TestFlight build number is separate):
 
+The bump lands in the same commit as the change it versions —
+never a later cleanup commit, and never skipped because the
+build number moved. A version that sits still through feature
+releases is a bug.
+
 - Major: server/client incompatibility — API shape, auth, or a
   data migration old clients cannot read. The old app must
   update. The server must accept the previous major client, or
   the deploy waits until the new client is in TestFlight.
 - Minor: a new feature or surface, backward compatible.
-- Patch/build: fixes and styling. The build number covers it;
-  the marketing version does not move.
+- Patch: a user-visible fix. Styling-only and internal changes
+  that no user can see do not move the version.
+
+Web: minor on a feature or new surface, patch on a
+user-visible fix, in the same commit as the change, updating
+`package.json` and the app's DESIGN.md together so the two
+never disagree.
+
+Native: bump `MARKETING_VERSION` by a minor in the same native
+commit that adds a feature. Never ship multiple feature
+TestFlight builds on the same marketing version. The build
+number is Xcode Cloud's; do not hand-edit it to cover a
+missing marketing-version bump.
 
 Each app's DESIGN.md records its current app version, its
 design-system pin, and this rule. Native marketing-version
