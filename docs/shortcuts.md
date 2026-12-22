@@ -4,7 +4,8 @@ One registry for every app. Same key, same meaning; new
 bindings are added here first. Modifier column: plain =
 no modifier; mod = Cmd (Ctrl where Cmd is unavailable).
 Typing guard: single keys are inert in text fields except
-Escape. Exception: Ctrl-A/Cmd-A accepts any open dialog,
+Escape. Exceptions: Ctrl+O opens the quick bar even while
+typing, and Ctrl-A/Cmd-A accepts any open dialog,
 even with focus in a text field inside it — there it
 overrides select-all. Outside a dialog, Ctrl-A/Cmd-A in a
 text field is select-all as usual. Destructive
@@ -18,6 +19,7 @@ the destructive action is the dialog's sole primary action.
 | Escape | Back out one level | Everywhere | plain | always active |
 | / | Search | App-wide | plain | inert typing |
 | Cmd-K | Search / command bar | App-wide | mod | active |
+| Ctrl-O | Quick bar (navigate to other properties) | Every web surface | ctrl, never Cmd-O | active, incl. typing |
 | ? | Shortcut help overlay | App-wide | plain | inert typing |
 | Ctrl-A | Accept dialog (any) | Modal/dialog/overlay | ctrl (Cmd-A on Mac) | accepts even in text fields, overriding select-all; destructive only if sole primary action |
 | n / c | New item | Where creation is the point | plain | inert typing |
@@ -39,10 +41,23 @@ are plain anchors with real hrefs, modified click opens a
 background tab, and no click handler intercepts,
 preventDefaults, or reroutes a Cmd/Ctrl-click on a link.
 
+Ctrl-O quick bar, same on every web surface: the nine
+properties in the cross-app order (commonplace, read later,
+timer, edition, not busy, daily, nutrition, loose ends,
+dashboard), current listed and marked; an app built for
+someone else is not listed and has no quick bar. Filter
+input focused on open, typing filters, Up/Down wrap, Enter
+same tab, Cmd+Enter/Cmd+click background tab (bar stays
+open), Escape or backdrop click closes and restores focus.
+Fixed overlay, zero layout shift, no animation, selected
+row square + accent bar, entries are real anchors with
+runtime-built URLs (never hardcoded hosts/ports), hints
+hidden by default ("Quick bar (Ctrl-O)" in `?` help).
+
 Browser-reserved chords are never bound on web: Cmd/Ctrl+L
 (address bar), T (new tab), W (close tab), N (new window),
 R (reload), Ctrl+P (print), Cmd+D (bookmark), Cmd/Ctrl+S
-(save page). Cmd/Ctrl+digit is never bound on web, full stop:
+(save page), Cmd+O (open file — the quick bar is Ctrl+O). Cmd/Ctrl+digit is never bound on web, full stop:
 Cmd+1..9 (Ctrl+1..9 off Mac) switches browser tabs before the
 page sees it. It must never appear in help, hints, tooltips,
 or key badges. Numbered actions use plain digits inert while

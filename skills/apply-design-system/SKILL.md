@@ -64,6 +64,19 @@ description: Build or change any app surface (web, iOS, Mac) using the shared to
    dialog it is select-all as usual). Destructive confirmations
    never take Ctrl-A/Cmd-A unless the destructive action is
    the dialog's sole primary action.
+   Ctrl+O (never Cmd+O, the browser's open-file) opens the
+   same quick bar on every web surface, even while typing:
+   minimum navigate to the other properties — the nine in
+   cross-app order (commonplace, read later, timer, edition,
+   not busy, daily, nutrition, loose ends, dashboard),
+   current listed and marked; an app built for someone else
+   is not listed and has no quick bar. Filter input focused,
+   typing filters, Up/Down wrap, Enter same tab,
+   Cmd+Enter/Cmd+click background tab (bar stays open),
+   Escape/backdrop closes and restores focus. Fixed overlay,
+   zero layout shift, no animation, selected row square +
+   accent bar, real anchors with runtime-built URLs (never
+   hardcoded hosts/ports), hints hidden by default.
 11. Typefaces by role: sans for all UI chrome; serif only for
     reading text (note/article body); mono only for code, ids,
     paths, aligned numbers, inheriting row size; small caps

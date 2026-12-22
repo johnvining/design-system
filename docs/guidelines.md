@@ -109,6 +109,9 @@ Four roles, no others.
   The list is a vertical stack in the right margin, never a
   horizontal row along the top. A new surface
   is added to every list in the same change that ships it.
+  The same nine, in the same order, are the Ctrl+O quick
+  bar's minimum contents on every web surface, at any
+  viewport width (see Quick bar).
   An app built for someone else is outside the set: it is not
   listed in other apps' cross-app links, and it shows no
   cross-app links itself. (Status surfaces may still report
@@ -407,6 +410,8 @@ the same keys mean the same thing in every app:
   somewhere is an anchor, never a click handler on a div.
 - Browser-reserved chords are never bound on web: Cmd/Ctrl+L,
   T, W, N, R, Ctrl+P, Cmd+D, Cmd/Ctrl+S belong to the browser.
+  Cmd+O is the browser's open-file and is never bound either;
+  the quick bar is Ctrl+O on every platform (see Quick bar).
   Cmd/Ctrl+digit is never bound on web, full stop: Cmd+1..9
   (Ctrl+1..9 off Mac) switches browser tabs before the page
   sees it, so it cannot work and must never appear in help,
@@ -430,10 +435,55 @@ the same keys mean the same thing in every app:
   dialogs exist.
 - Typing guard: single-key shortcuts are inactive in inputs,
   textareas, and contenteditable, except Escape — and except
-  Ctrl-A/Cmd-A accepting an open dialog, above.
+  Ctrl-A/Cmd-A accepting an open dialog, above, and Ctrl+O
+  opening the quick bar, below.
 - Shortcut registries are shared in spirit: if two apps both have
   "next item", it is the same key in both. New bindings are added
   here first, then implemented per app.
+
+## Quick bar (Ctrl+O, web)
+
+Every web surface has the same quick bar, so moving between
+properties never depends on the wide-viewport margin list
+being visible:
+
+- Ctrl+O opens it, on every platform, including while typing
+  in a field (a typing-guard exception, like Ctrl-A accepting
+  a dialog). Never Cmd+O: that is the browser's open-file
+  chord and stays the browser's.
+- Minimum contents: navigate to the other properties. The
+  list is the same nine, in the same exact order as the
+  cross-app links — commonplace, read later, timer, edition,
+  not busy, daily, nutrition, loose ends, dashboard — with
+  the current property listed and marked current, never
+  omitted. Same list, order, and behavior on every surface;
+  a new surface is added to every quick bar in the same
+  change that ships it. An app built for someone else is
+  outside the set: it is not listed in any quick bar, and it
+  shows no quick bar itself.
+- Entry URLs are runtime-built from the current host, never
+  hardcoded: no hostnames or ports in code, so the same build
+  works wherever it is served. Entries are plain anchors with
+  real hrefs, so Cmd+click (Ctrl+click off Mac) opens a
+  background tab untouched, per the link rule above.
+- It opens as a fixed overlay with a filter input focused;
+  typing filters the list. Up/Down move the selection,
+  wrapping at both ends. Enter opens the selected property
+  in the same tab; Cmd+Enter or Cmd+click opens it in a
+  background tab and leaves the bar open. Escape closes it
+  and restores focus to the element that had it before;
+  clicking the backdrop closes it the same way.
+- Rows are plain, never cards. The selected row is square
+  corners + straight 2px accent bar + hover ground, as
+  everywhere; the current property's mark is the same
+  marking the margin list uses.
+- No animation on open, close, or filtering. The overlay is
+  fixed and causes zero layout shift: content, scroll
+  position, and drafts underneath do not move.
+- Hints hidden by default: no permanent Ctrl+O hint or badge
+  at rest. It appears in the `?` help as "Quick bar
+  (Ctrl-O)" and in the modifier-hold hint reveal, like every
+  other shortcut.
 
 ## Type scale in detail
 

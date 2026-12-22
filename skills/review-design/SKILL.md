@@ -53,7 +53,12 @@ never by adding a one-off override.
 
 Also check: cross-app links only in a wide right margin, and
 an app built for someone else neither listed in them nor
-showing them; cards only for discrete units, never links; panels
+showing them; Ctrl+O (never Cmd+O) quick bar on every web
+surface — nine properties in cross-app order, current listed
+and marked, app built for someone else unlisted and without
+one, filter/arrows-wrap/Enter/Cmd+Enter/Escape-restores-focus/
+backdrop behavior, fixed overlay with zero layout shift and
+no animation, runtime-built URLs, hints hidden by default; cards only for discrete units, never links; panels
 only for summary/stat blocks; header right side global-scope
 only, hairline 1px confined inside the page padding at 44px
 total, brand 15/600 lowercase with system details; sidebar at
