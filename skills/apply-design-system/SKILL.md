@@ -64,7 +64,8 @@ description: Build or change any app surface (web, iOS, Mac) using the shared to
     (11px uppercase, 0.04em, muted) only for section/field
     labels, never buttons/titles/sentences. Uppercase+tracking,
     not true small-caps glyphs — settled, reading surfaces
-    included.
+    included. Publication/outlet names italic, name only,
+    same size/color, proper case.
 12. Type only from the scale table in guidelines (UI micro 10
     to xxl 20; reading roles body 17 / heading 20 / title 26
     max, serif, reading surfaces only); detail is 12 muted,

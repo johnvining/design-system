@@ -88,6 +88,11 @@ Four roles, no others.
   true small caps across web/native, and uppercase+tracking is
   what every app already does. Settled: one choice,
   everywhere, reading surfaces included.
+- Publication names are italic: newspaper, magazine, journal,
+  and other outlet names wherever they appear (bylines,
+  also-covered lines, coverage panels, feed lists). The name
+  only — author, date, and surrounding labels stay upright,
+  at the same size and color. Proper case, never small caps.
 
 ## Layout
 

@@ -61,7 +61,8 @@ the shared 250px token; selected row square with straight bar,
 selected card accent border; count labels agree in number
 (1 issue, not 1 issues); serif only in reading text, mono only
 code/ids/aligned numbers at row size, small caps only on
-section/field labels, no uppercase buttons or titles.
+section/field labels, no uppercase buttons or titles,
+publication/outlet names italic (name only, proper case).
 Also check native windows: app name once (header brand
 15/600 lowercase + system details, no duplicated in-page
 title); toolbar integrated into the header row, never a
