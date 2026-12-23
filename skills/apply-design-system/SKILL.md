@@ -70,13 +70,18 @@ description: Build or change any app surface (web, iOS, Mac) using the shared to
    Destructive confirmations never take Ctrl-A unless the
    destructive action is
    the dialog's sole primary action.
-   Ctrl+O (never Cmd+O, the browser's open-file) opens the
-   same quick bar on every web surface, even while typing:
-   minimum navigate to the other properties — the nine in
+   Two quick bars, never conflated (never Cmd+O, the
+   browser's open-file, or Cmd+Shift+O; both work even
+   while typing): Ctrl+O opens the app's own app-specific
+   quick bar where it has one; Ctrl+Shift+O always opens
+   quick app navigation (go to app) — the nine in
    cross-app order (commonplace, read later, timer, edition,
    not busy, daily, nutrition, loose ends, dashboard),
    current listed and marked; an app built for someone else
-   is not listed and has no quick bar. Filter input focused,
+   is not listed and shows no quick app navigation itself,
+   on either chord. Where an app in the nine has no app
+   quick bar, Ctrl+O falls back to quick app navigation.
+   Either bar: filter input focused,
    typing filters, Up/Down wrap, Enter same tab,
    Ctrl+Enter background tab (Cmd+click likewise via the
    browser; bar stays open),

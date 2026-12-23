@@ -11,8 +11,9 @@ not an app binding at all: Cmd+click on a plain anchor
 stays the browser's background-tab behavior (below).
 Native apps may use Cmd for app actions.
 Typing guard: single keys are inert in text fields except
-Escape. Exceptions: Ctrl+O opens the quick bar even while
-typing, and Ctrl-A accepts any open dialog, even with
+Escape. Exceptions: Ctrl+O and Ctrl+Shift+O open the
+quick bars even while typing, and Ctrl-A accepts any open
+dialog, even with
 focus in a text field inside it — there Ctrl-A overrides
 select-all. Cmd-A is never dialog accept: it always keeps
 its native select-all meaning, inside dialogs too.
@@ -26,7 +27,8 @@ the destructive action is the dialog's sole primary action.
 | Escape | Back out one level | Everywhere | plain | always active |
 | / | Search | App-wide | plain | inert typing |
 | Ctrl-K | Search / command bar | App-wide (web) | ctrl, never Cmd-K | active |
-| Ctrl-O | Quick bar (navigate to other properties) | Every web surface | ctrl, never Cmd-O | active, incl. typing |
+| Ctrl-O | App quick bar (the app's own, where it has one); falls back to quick app navigation where it has none | Every web surface in the nine | ctrl, never Cmd-O | active, incl. typing |
+| Ctrl-Shift-O | Quick app navigation (go to app: navigate to other properties) | Every web surface in the nine | ctrl+shift, never Cmd-Shift-O | active, incl. typing |
 | ? | Shortcut help overlay | App-wide | plain | inert typing |
 | Ctrl-A | Accept dialog (any) | Modal/dialog/overlay | ctrl only, never Cmd-A | accepts even in text fields, overriding select-all; Cmd-A stays native select-all; destructive only if sole primary action |
 | n / c | New item | Where creation is the point | plain | inert typing |
@@ -48,29 +50,40 @@ are plain anchors with real hrefs, modified click opens a
 background tab, and no click handler intercepts,
 preventDefaults, or reroutes a Cmd/Ctrl-click on a link.
 
-Ctrl-O quick bar, same on every web surface: the nine
+Two quick bars, never conflated. Ctrl+O opens the app's
+own app-specific quick bar, where the app has one.
+Ctrl+Shift+O always opens quick app navigation (go to
+app), same on every web surface in the set: the nine
 properties in the cross-app order (commonplace, read later,
 timer, edition, not busy, daily, nutrition, loose ends,
 dashboard), current listed and marked; an app built for
-someone else is not listed and has no quick bar. Filter
-input focused on open, typing filters, Up/Down wrap, Enter
-same tab, Ctrl+Enter background tab (Cmd+click on an
-entry does the same via the browser; bar stays
-open), Escape or backdrop click closes and restores focus.
-Fixed overlay, zero layout shift, no animation, selected
-row square + accent bar, entries are real anchors with
-runtime-built URLs (never hardcoded hosts/ports), hints
-hidden by default ("Quick bar (Ctrl-O)" in `?` help).
+someone else is not listed and shows no quick app
+navigation itself, on either chord. Where an app in the
+nine has no app quick bar of its own, Ctrl+O falls back to
+quick app navigation, so Ctrl+O always opens something
+there. Both bars: filter input focused on open, typing
+filters, Up/Down wrap, Enter same tab, Ctrl+Enter
+background tab (Cmd+click on an entry does the same via
+the browser; bar stays open), Escape or backdrop click
+closes and restores focus. Fixed overlay, zero layout
+shift, no animation, selected row square + accent bar,
+entries are real anchors with runtime-built URLs (never
+hardcoded hosts/ports), hints hidden by default ("Quick
+bar (Ctrl-O)" and "Go to app (Ctrl-Shift-O)" in `?` help;
+where Ctrl+O falls back, help lists go to app on both
+chords).
 
 Cmd chords are never bound on web, full stop: Cmd-L
 (address bar), Cmd-K, Cmd-Enter, Cmd-A (select-all),
-Cmd-O (open file — the quick bar is Ctrl+O), Cmd-T/W/N/R,
+Cmd-O (open file — the quick bars are Ctrl+O and
+Ctrl+Shift+O), Cmd-T/W/N/R,
 Cmd-D, Cmd-S, and Cmd-digit all stay with the system and
 browser, as do the browser's own Ctrl chords where the
 browser owns them (Ctrl+T/W/N/R, Ctrl+P print, Ctrl+S).
 App actions that need a modifier take the Ctrl chord
 instead (Ctrl-K search, Ctrl-Enter save, Ctrl-A accept,
-Ctrl-O quick bar). Ctrl+digit is never bound on web:
+Ctrl-O app quick bar, Ctrl+Shift+O go to app).
+Ctrl+digit is never bound on web:
 Cmd+1..9 (Ctrl+1..9 off Mac) switches browser tabs before the
 page sees it. It must never appear in help, hints, tooltips,
 or key badges. Numbered actions use plain digits inert while

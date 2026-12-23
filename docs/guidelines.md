@@ -109,9 +109,10 @@ Four roles, no others.
   The list is a vertical stack in the right margin, never a
   horizontal row along the top. A new surface
   is added to every list in the same change that ships it.
-  The same nine, in the same order, are the Ctrl+O quick
-  bar's minimum contents on every web surface, at any
-  viewport width (see Quick bar).
+  The same nine, in the same order, are the quick app
+  navigation's contents on every web surface, at any
+  viewport width: Ctrl+Shift+O, and Ctrl+O where the app
+  has no quick bar of its own (see Quick bars).
   An app built for someone else is outside the set: it is not
   listed in other apps' cross-app links, and it shows no
   cross-app links itself. (Status surfaces may still report
@@ -422,8 +423,9 @@ the same keys mean the same thing in every app:
   Cmd-Enter, Cmd-A, Cmd-O open-file, Cmd-T/W/N/R/D/S,
   Cmd-digit) belongs to the system/browser, as do the
   browser's own Ctrl chords (Ctrl+T/W/N/R, Ctrl+P,
-  Ctrl+S). The quick bar is Ctrl+O on every platform
-  (see Quick bar).
+  Ctrl+S). The quick bars are Ctrl+O (the app's own) and
+  Ctrl+Shift+O (go to app) on every platform (see Quick
+  bars).
   Cmd/Ctrl+digit is never bound on web, full stop: Cmd+1..9
   (Ctrl+1..9 off Mac) switches browser tabs before the page
   sees it, so it cannot work and must never appear in help,
@@ -448,56 +450,68 @@ the same keys mean the same thing in every app:
   dialogs exist.
 - Typing guard: single-key shortcuts are inactive in inputs,
   textareas, and contenteditable, except Escape — and except
-  Ctrl-A (never Cmd-A) accepting an open dialog, above, and Ctrl+O
-  opening the quick bar, below.
+  Ctrl-A (never Cmd-A) accepting an open dialog, above, and
+  Ctrl+O / Ctrl+Shift+O opening the quick bars, below.
 - Shortcut registries are shared in spirit: if two apps both have
   "next item", it is the same key in both. New bindings are added
   here first, then implemented per app.
 
-## Quick bar (Ctrl+O, web)
+## Quick bars (Ctrl+O / Ctrl+Shift+O, web)
 
-Every web surface has the same quick bar, so moving between
-properties never depends on the wide-viewport margin list
-being visible:
+Two bars, never conflated: an app-specific quick bar, and
+quick app navigation (go to app) for moving between
+properties, so that never depends on the wide-viewport
+margin list being visible:
 
-- Ctrl+O opens it, on every platform, including while typing
-  in a field (a typing-guard exception, like Ctrl-A accepting
-  a dialog). Never Cmd+O: that is the browser's open-file
-  chord and stays the browser's.
-- Minimum contents: navigate to the other properties. The
-  list is the same nine, in the same exact order as the
-  cross-app links — commonplace, read later, timer, edition,
-  not busy, daily, nutrition, loose ends, dashboard — with
-  the current property listed and marked current, never
-  omitted. Same list, order, and behavior on every surface;
-  a new surface is added to every quick bar in the same
-  change that ships it. An app built for someone else is
-  outside the set: it is not listed in any quick bar, and it
-  shows no quick bar itself.
+- Ctrl+O opens the app's own app-specific quick bar, where
+  the app has one. Ctrl+Shift+O always opens quick app
+  navigation. Where an app in the nine has no app quick
+  bar of its own, Ctrl+O falls back to quick app
+  navigation, so Ctrl+O always opens something there.
+  Both chords work on every platform, including while
+  typing in a field (a typing-guard exception, like Ctrl-A
+  accepting a dialog). Never Cmd+O or Cmd+Shift+O: Cmd+O
+  is the browser's open-file chord and stays the browser's.
+- Quick app navigation contents: navigate to the other
+  properties. The list is the same nine, in the same exact
+  order as the cross-app links — commonplace, read later,
+  timer, edition, not busy, daily, nutrition, loose ends,
+  dashboard — with the current property listed and marked
+  current, never omitted. Same list, order, and behavior on
+  every surface; a new surface is added to every app's
+  quick app navigation in the same change that ships it.
+  An app built for someone else is outside the set: it is
+  not listed in quick app navigation, and it shows no
+  quick app navigation itself, on either chord (the Ctrl+O
+  fallback does not apply there).
 - Entry URLs are runtime-built from the current host, never
   hardcoded: no hostnames or ports in code, so the same build
   works wherever it is served. Entries are plain anchors with
   real hrefs, so Cmd+click (Ctrl+click off Mac) opens a
   background tab untouched, per the link rule above.
-- It opens as a fixed overlay with a filter input focused;
-  typing filters the list. Up/Down move the selection,
-  wrapping at both ends. Enter opens the selected property
-  in the same tab; Ctrl+Enter opens it in a background
+- Either bar opens as a fixed overlay with a filter input
+  focused; typing filters the list. Up/Down move the
+  selection, wrapping at both ends. Enter opens the
+  selected entry in the same tab; Ctrl+Enter opens it in
+  a background
   tab and leaves the bar open (Cmd+click on an entry
   does the same via the browser). Escape closes it
   and restores focus to the element that had it before;
   clicking the backdrop closes it the same way.
 - Rows are plain, never cards. The selected row is square
   corners + straight 2px accent bar + hover ground, as
-  everywhere; the current property's mark is the same
-  marking the margin list uses.
+  everywhere; in quick app navigation, the current
+  property's mark is the same marking the margin list
+  uses.
 - No animation on open, close, or filtering. The overlay is
   fixed and causes zero layout shift: content, scroll
   position, and drafts underneath do not move.
-- Hints hidden by default: no permanent Ctrl+O hint or badge
-  at rest. It appears in the `?` help as "Quick bar
-  (Ctrl-O)" and in the modifier-hold hint reveal, like every
-  other shortcut.
+- Hints hidden by default: no permanent Ctrl+O or
+  Ctrl+Shift+O hint or badge at rest. They appear in the
+  `?` help as "Quick bar (Ctrl-O)" (where the app has its
+  own) and "Go to app (Ctrl-Shift-O)" — where Ctrl+O falls
+  back, help lists go to app on both chords — and in the
+  modifier-hold hint reveal, like every other shortcut.
 
 ## Type scale in detail
 
