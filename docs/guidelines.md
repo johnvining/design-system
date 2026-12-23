@@ -103,13 +103,13 @@ Four roles, no others.
   Native windows below.
 - Brand lowercase. Cross-app links sit in the right margin only
   when the viewport is wide enough to have one (≥1540px).
-  Every surface lists all nine, itself included and marked
-  current, in this order: commonplace, read later, timer,
-  edition, not busy, daily, nutrition, loose ends, dashboard.
+  Every surface lists all eleven, itself included and marked
+  current, in this order: home, commonplace, read later,
+  timer, edition, writing, not busy, daily, nutrition, loose ends, dashboard.
   The list is a vertical stack in the right margin, never a
   horizontal row along the top. A new surface
   is added to every list in the same change that ships it.
-  The same nine, in the same order, are the quick app
+  The same eleven, in the same order, are the quick app
   navigation's contents on every web surface, at any
   viewport width: Ctrl+Shift+O, and Ctrl+O where the app
   has no quick bar of its own (see Quick bars).
@@ -528,7 +528,7 @@ margin list being visible:
 
 - Ctrl+O opens the app's own app-specific quick bar, where
   the app has one. Ctrl+Shift+O always opens quick app
-  navigation. Where an app in the nine has no app quick
+  navigation. Where an app in the eleven has no app quick
   bar of its own, Ctrl+O falls back to quick app
   navigation, so Ctrl+O always opens something there.
   Both chords work on every platform, including while
@@ -536,9 +536,9 @@ margin list being visible:
   accepting a dialog). Never Cmd+O or Cmd+Shift+O: Cmd+O
   is the browser's open-file chord and stays the browser's.
 - Quick app navigation contents: navigate to the other
-  properties. The list is the same nine, in the same exact
-  order as the cross-app links — commonplace, read later,
-  timer, edition, not busy, daily, nutrition, loose ends,
+  properties. The list is the same eleven, in the same exact
+  order as the cross-app links — home, commonplace, read later,
+  timer, edition, writing, not busy, daily, nutrition, loose ends,
   dashboard — with the current property listed and marked
   current, never omitted. Same list, order, and behavior on
   every surface; a new surface is added to every app's

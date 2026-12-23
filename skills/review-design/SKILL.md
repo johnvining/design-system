@@ -63,7 +63,7 @@ Cmd+O) opens the app's own app-specific quick bar where it
 has one and falls back to quick app navigation where it
 has none, Ctrl+Shift+O (never Cmd+Shift+O) always opens
 quick app navigation (go to app) on every web surface in
-the nine — nine properties in cross-app order, current
+the eleven — eleven properties in cross-app order, current
 listed and marked, app built for someone else unlisted and
 showing no quick app navigation on either chord,
 filter/arrows-wrap/Enter/Ctrl+Enter/Escape-restores-focus/

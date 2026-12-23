@@ -74,12 +74,13 @@ description: Build or change any app surface (web, iOS, Mac) using the shared to
    browser's open-file, or Cmd+Shift+O; both work even
    while typing): Ctrl+O opens the app's own app-specific
    quick bar where it has one; Ctrl+Shift+O always opens
-   quick app navigation (go to app) — the nine in
-   cross-app order (commonplace, read later, timer, edition,
+   quick app navigation (go to app) — the eleven in
+   cross-app order (home, commonplace, read later, timer,
+   edition, writing,
    not busy, daily, nutrition, loose ends, dashboard),
    current listed and marked; an app built for someone else
    is not listed and shows no quick app navigation itself,
-   on either chord. Where an app in the nine has no app
+   on either chord. Where an app in the eleven has no app
    quick bar, Ctrl+O falls back to quick app navigation.
    Either bar: filter input focused,
    typing filters, Up/Down wrap, Enter same tab,
