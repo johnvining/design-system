@@ -6,9 +6,10 @@ no modifier; ctrl = Control. Web rule: app shortcuts use
 Control; Cmd is left to the system and browser and is
 never bound or intercepted for an app action on web —
 not Cmd-L (address bar), Cmd-K, Cmd-Enter, Cmd-A
-(select-all), Cmd-O, or Cmd-digit. The one exception is
-not an app binding at all: Cmd+click on a plain anchor
-stays the browser's background-tab behavior (below).
+(select-all), Cmd-O, or Cmd-digit. Two exceptions only:
+Cmd+click on a plain anchor is not an app binding at all
+and stays the browser's background-tab behavior (below),
+and Cmd-S in a writing surface saves the piece (below).
 Native apps may use Cmd for app actions.
 Typing guard: single keys are inert in text fields except
 Escape. Exceptions: Ctrl+O and Ctrl+Shift+O open the
@@ -34,6 +35,7 @@ the destructive action is the dialog's sole primary action.
 | n / c | New item | Where creation is the point | plain | inert typing |
 | Ctrl-Space | Capture (Loose Ends web) | Global capture | ctrl | active |
 | Ctrl-Enter | Save / submit | Text fields (web) | ctrl, never Cmd-Enter | active |
+| Cmd-S / Ctrl-S | Save piece | Writing surface only (web) | cmd exception, see below | active, incl. typing |
 | Space | Complete / toggle selected | Task lists | plain | inert typing |
 | e | Edit selected | Lists | plain | inert typing |
 | s / d | Schedule / deadline | Task lists | plain | inert typing |
@@ -77,9 +79,14 @@ Cmd chords are never bound on web, full stop: Cmd-L
 (address bar), Cmd-K, Cmd-Enter, Cmd-A (select-all),
 Cmd-O (open file — the quick bars are Ctrl+O and
 Ctrl+Shift+O), Cmd-T/W/N/R,
-Cmd-D, Cmd-S, and Cmd-digit all stay with the system and
+Cmd-D and Cmd-digit all stay with the system and
 browser, as do the browser's own Ctrl chords where the
-browser owns them (Ctrl+T/W/N/R, Ctrl+P print, Ctrl+S).
+browser owns them (Ctrl+T/W/N/R, Ctrl+P print).
+Explicit exception: Cmd-S (and Ctrl-S) in a writing
+surface saves the piece and never opens the browser's
+save-page dialog. Writing is the one context where the
+user's muscle memory is document-save; every other web
+surface leaves Cmd-S/Ctrl-S to the browser.
 App actions that need a modifier take the Ctrl chord
 instead (Ctrl-K search, Ctrl-Enter save, Ctrl-A accept,
 Ctrl-O app quick bar, Ctrl+Shift+O go to app).

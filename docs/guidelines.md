@@ -452,7 +452,10 @@ the same keys mean the same thing in every app:
   system and browser and is never bound or intercepted
   for an app action on web — not Cmd-L (address bar),
   Cmd-K, Cmd-Enter, Cmd-A (select-all), Cmd-O, or
-  Cmd-digit. Native apps may use Cmd. Cmd+click on a
+  Cmd-digit. Sole app-binding exception: Cmd-S in a
+  writing surface saves the piece (never the browser's
+  save-page dialog); see the shortcut registry. Native
+  apps may use Cmd. Cmd+click on a
   plain anchor is not an app binding; it stays the
   browser's background-tab behavior (next rule). Native
   text editing (Cmd-A/C/V/X/Z) is never intercepted.
