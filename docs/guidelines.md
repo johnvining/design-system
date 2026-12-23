@@ -396,6 +396,12 @@ no emoji, no per-app stroke or size variants. The button carries
 the label (`title` + `aria-label`, and the `?` help under the
 same label); the glyph itself is `aria-hidden`.
 
+Running timer, wherever it appears (top bar, writing header,
+home): the standard `.timer` component — kind label, subject,
+elapsed, spaced with `--space-md`, elapsed tabular and muted,
+subject truncates with ellipsis. Never a bespoke crammed
+`KindSubject0:03` string, never per-surface timer styling.
+
 ## Copy
 
 - Identifiers that exist on GitHub link there: a commit hash
