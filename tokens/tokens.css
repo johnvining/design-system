@@ -69,8 +69,11 @@
   --breakpoint-desktop: 1024px;
   --breakpoint-wide: 1540px;
   --button-height: 28px;
+  --selection-circle-hit: 28px;
+  --selection-circle-size: 18px;
   --tag-height: 19px;
   --opacity-disabled: 0.45;
+  --opacity-selection-circle: 0.55;
   color-scheme: light;
 }
 

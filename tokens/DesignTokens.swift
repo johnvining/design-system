@@ -49,6 +49,13 @@ public enum DS {
         public static let breakpointDesktop: CGFloat = 1024
         public static let breakpointWide: CGFloat = 1540
         public static let buttonHeight: CGFloat = 28
+        public static let selectionCircleHit: CGFloat = 28
+        public static let selectionCircleSize: CGFloat = 18
+    }
+    public enum Opacity {
+        public static let disabled: Double = 0.45
+        public static let icon: Double = 0.7
+        public static let selectionCircle: Double = 0.55
     }
     public enum Radius {
         public static let tag: CGFloat = 0, pill: CGFloat = 2, input: CGFloat = 3

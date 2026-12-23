@@ -92,6 +92,14 @@ same role; archive/history as a header global view action or
 adjacent list footer, never orphaned; density/spacing/type
 tokens at web numbers on native, no platform-default padding
 or arbitrary gaps.
+Also check selection circles: 28px hit area, 18px glyph,
+hollow muted unchecked, filled accent with check checked,
+resting opacity 0.55 rising to full on row hover / selected
+row / circle hover / checked / focus, disabled 0.45,
+focus-visible 2px accent outline at 1px offset, real
+checkbox hidden but focusable with an accessible name; flag
+any square or visible native checkbox and any per-app size
+or opacity variant.
 Also check: keyboard path complete (j/k, Enter, Escape, search,
 `?` help accurate); focus visible and never stolen; type sizes
 all on scale with correct roles; icon/widget colors from tokens,

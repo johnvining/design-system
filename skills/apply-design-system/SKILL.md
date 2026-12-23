@@ -153,3 +153,16 @@ description: Build or change any app surface (web, iOS, Mac) using the shared to
     platform-default padding, no arbitrary gaps. Verify at
     default, small, and wide sizes: widening must add content
     room, not empty margin (reading excepted).
+18. Selection circles: the one checkbox treatment in every
+    app (selection, completion, multi-select) — 28px hit
+    area, 18px glyph, hollow muted circle unchecked, filled
+    accent with surface check checked (`circle` /
+    `check_circle`, native `checkmark.circle.fill`), resting
+    opacity 0.55, full opacity on row hover / selected row /
+    circle hover / checked / keyboard focus, disabled 0.45,
+    focus-visible 2px accent outline at 1px offset, real
+    checkbox visually hidden but focusable with an accessible
+    name, never a square or visible native checkbox. Use
+    `.selection-circle` from `components/components.css` and
+    the selection-circle tokens; activating it toggles only,
+    never opens the row.

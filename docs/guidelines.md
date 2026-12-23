@@ -336,6 +336,53 @@ Drafted from existing practice; flagged items need review.
 - Every app shows its identity and source (name, and repo where
   relevant) — including derivative apps that share a repo.
 
+## Selection circles
+
+One checkbox treatment in every app, web and native, for row
+selection, completion, and multi-select. No square checkboxes,
+no visible native checkbox, no per-app size or opacity variant.
+
+- Hit area 28px (`--selection-circle-hit` /
+  `DS.Layout.selectionCircleHit`), glyph 18px
+  (`--selection-circle-size` / `DS.Layout.selectionCircleSize`),
+  centered in the hit area. On touch surfaces the hit area may
+  grow toward 44px with negative margin so the row layout and
+  the 18px glyph do not move.
+- Unchecked: hollow circle, 1.5px muted stroke, transparent
+  fill. Checked: filled accent circle with a surface check.
+  Icon implementations use the same glyphs at 18px: `circle`
+  unchecked, `check_circle` checked (native: `circle` /
+  `checkmark.circle.fill` at 18pt).
+- Resting opacity 0.55 (`--opacity-selection-circle` /
+  `DS.Opacity.selectionCircle`). Full opacity when the row is
+  hovered, the row is selected, the circle itself is hovered,
+  the circle is checked, or it has keyboard focus. Disabled:
+  0.45 opacity (`--opacity-disabled`), default cursor, checked
+  fill kept if already checked.
+- Focus: `focus-visible` shows a 2px accent outline at 1px
+  offset around the glyph. The real checkbox stays focusable
+  and in the accessibility tree, visually hidden
+  (`opacity: 0`, never `display: none`), with an accessible
+  name for the item and action (for example "Select <item>" or
+  "Complete <item>").
+- Activating the circle toggles selection or completion only;
+  it never opens the row, and row click behavior is unchanged.
+  State changes render instantly, no animation.
+
+Reference markup and styles: `.selection-circle` in
+`components/components.css`:
+
+```html
+<label class="selection-circle">
+  <input type="checkbox" aria-label="Select item">
+  <span class="selection-circle-mark" aria-hidden="true"></span>
+</label>
+```
+
+An 18px circle/check icon may replace the span as
+`.selection-circle-mark`; hit area, opacity, checked color,
+and focus ring are identical.
+
 ## Icons
 
 Same in every app: cream `#fdf4e0` ground and deep blue `#1d4e79`

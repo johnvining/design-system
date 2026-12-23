@@ -133,6 +133,50 @@ body { margin: 0; background: var(--background); color: var(--ink);
   border-radius: var(--radius-input); padding: 6px 8px; }
 .input:focus { background: var(--surface); border-color: var(--accent); outline: none; }
 
+/* Selection circle: the one checkbox treatment in every app
+   (row selection, completion, multi-select). Markup:
+   <label class="selection-circle"><input type="checkbox"
+   aria-label="Select item"><span class="selection-circle-mark"
+   aria-hidden="true"></span></label>
+   An 18px circle/check icon (circle unchecked, check_circle
+   checked) may replace the span as .selection-circle-mark;
+   hit area, opacity, and focus ring are identical. 28px hit
+   area, 18px glyph, resting opacity 0.55, full opacity on row
+   hover, selected row, circle hover, or checked. Unchecked is
+   a hollow muted circle; checked is filled accent with a
+   surface check. The native checkbox stays in the layout for
+   keyboard and assistive tech, visually hidden, never
+   display:none. Activating the circle toggles only; it never
+   opens the row. */
+.selection-circle { position: relative; flex: none; display: inline-flex;
+  align-items: center; justify-content: center; cursor: pointer;
+  width: var(--selection-circle-hit); height: var(--selection-circle-hit);
+  color: var(--muted); user-select: none; -webkit-user-select: none;
+  -webkit-tap-highlight-color: transparent; }
+.selection-circle > input[type="checkbox"] { position: absolute; margin: 0;
+  width: var(--selection-circle-size); height: var(--selection-circle-size);
+  opacity: 0; cursor: pointer; }
+.selection-circle-mark { flex: none; pointer-events: none; position: relative;
+  width: var(--selection-circle-size); height: var(--selection-circle-size);
+  opacity: var(--opacity-selection-circle); }
+span.selection-circle-mark { border-radius: 50%; background: transparent;
+  border: 1.5px solid var(--muted); }
+.selection-circle:has(> input[type="checkbox"]:checked) { color: var(--accent); }
+.selection-circle > input[type="checkbox"]:checked + .selection-circle-mark { opacity: 1; }
+.selection-circle > input[type="checkbox"]:checked + span.selection-circle-mark {
+  background: var(--accent); border-color: var(--accent); }
+.selection-circle > input[type="checkbox"]:checked + span.selection-circle-mark::after {
+  content: ""; position: absolute; left: 5px; top: 2px; width: 4px; height: 8px;
+  border: solid var(--surface); border-width: 0 2px 2px 0; transform: rotate(45deg); }
+.row:hover .selection-circle-mark, .row.selected .selection-circle-mark,
+.selection-circle:hover .selection-circle-mark { opacity: 1; }
+.selection-circle > input[type="checkbox"]:focus-visible + .selection-circle-mark {
+  opacity: 1; outline: 2px solid var(--accent); outline-offset: 1px; }
+.selection-circle:has(> input[type="checkbox"]:disabled) { cursor: default; }
+.selection-circle > input[type="checkbox"]:disabled { cursor: default; }
+.selection-circle > input[type="checkbox"]:disabled + .selection-circle-mark {
+  opacity: var(--opacity-disabled); }
+
 /* Tables: numeric right, first column left, muted heads, hairlines. */
 table.data { border-collapse: collapse; width: 100%; font-variant-numeric: tabular-nums; }
 table.data th, table.data td { text-align: right; padding: 4px 8px;
