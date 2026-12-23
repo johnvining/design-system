@@ -422,20 +422,20 @@ the same keys mean the same thing in every app:
   Native may use Cmd-N/Cmd-L; web uses the plain key. Priority/flag is not a concept in these apps:
   no badge, menu, chord, or sort role.
 - Ctrl-A accepts any dialog: in a modal/dialog/overlay with a
-  primary accept action, Ctrl-A (Cmd-A where Cmd is the
-  modifier) accepts/confirms it, identical in every app —
-  including when focus is in a text field inside the dialog,
-  where it overrides select-all. Outside a dialog,
-  Ctrl-A/Cmd-A keeps its usual meaning (select-all in text
-  fields). Escape cancels/closes one level. Destructive
-  confirmations are never accepted by Ctrl-A/Cmd-A unless
+  primary accept action, Ctrl-A only (never Cmd-A) accepts/
+  confirms it, identical in every app — including when focus
+  is in a text field inside the dialog, where Ctrl-A overrides
+  select-all. Cmd-A always keeps its native select-all
+  meaning, inside dialogs too; no handler may intercept it
+  to accept a prompt. Escape cancels/closes one level.
+  Destructive confirmations are never accepted by Ctrl-A unless
   the destructive action is the dialog's sole primary
   action; otherwise they keep their explicit control.
   Shortcut displays list "Accept dialog (Ctrl-A)" wherever
   dialogs exist.
 - Typing guard: single-key shortcuts are inactive in inputs,
   textareas, and contenteditable, except Escape — and except
-  Ctrl-A/Cmd-A accepting an open dialog, above, and Ctrl+O
+  Ctrl-A (never Cmd-A) accepting an open dialog, above, and Ctrl+O
   opening the quick bar, below.
 - Shortcut registries are shared in spirit: if two apps both have
   "next item", it is the same key in both. New bindings are added

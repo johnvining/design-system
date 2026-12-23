@@ -42,9 +42,10 @@ dark-mode values missing; vertical misalignment — rows in a
 band not on shared tracks, text off baseline, left edges
 differing across cards/columns, eyeballed per-element offsets
 faking alignment; amber beyond a dot/chip/short text, or amber
-blocks/banners/edge bars; a dialog where Ctrl-A/Cmd-A does
-not accept from a text field inside it, or a destructive
-confirmation Ctrl-A/Cmd-A can accept when it is not the sole
+blocks/banners/edge bars; a dialog where Ctrl-A does not
+accept from a text field inside it, where Cmd-A accepts
+instead of staying native select-all, or a destructive
+confirmation Ctrl-A can accept when it is not the sole
 primary action; reading text off the reading role tokens
 (body 17 / heading 20 / title 26 max) or reading sizes in UI
 chrome; true small-caps glyphs instead of uppercase+tracking.

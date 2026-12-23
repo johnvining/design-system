@@ -59,10 +59,11 @@ description: Build or change any app surface (web, iOS, Mac) using the shared to
    Cmd+click (Ctrl+click off Mac) always opens a link in a
    background tab: plain anchors with real hrefs, no click
    handler intercepts a modified click on a link.
-   Ctrl-A/Cmd-A accepts any open dialog, even with focus in a
-   text field inside it (overrides select-all there; outside a
-   dialog it is select-all as usual). Destructive confirmations
-   never take Ctrl-A/Cmd-A unless the destructive action is
+   Ctrl-A only (never Cmd-A) accepts any open dialog, even
+   with focus in a text field inside it (Ctrl-A overrides
+   select-all there; Cmd-A always stays native select-all).
+   Destructive confirmations never take Ctrl-A unless the
+   destructive action is
    the dialog's sole primary action.
    Ctrl+O (never Cmd+O, the browser's open-file) opens the
    same quick bar on every web surface, even while typing:
