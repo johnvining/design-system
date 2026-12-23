@@ -385,9 +385,16 @@ and focus ring are identical.
 
 ## Icons
 
-Same in every app: cream `#fdf4e0` ground and deep blue `#1d4e79`
-glyph in light; black ground, `#5b9bd5` glyph in dark. Glyph
-differs, palette never does.
+App icons: same in every app — cream `#fdf4e0` ground and deep
+blue `#1d4e79` glyph in light; black ground, `#5b9bd5` glyph in
+dark. Glyph differs, palette never does.
+
+UI icons: thin line glyphs, same in every app. 16px box
+(`viewBox 0 0 16 16`), `fill: none`, `stroke: currentColor`,
+stroke width 1.4, round line caps and joins. No filled glyphs,
+no emoji, no per-app stroke or size variants. The button carries
+the label (`title` + `aria-label`, and the `?` help under the
+same label); the glyph itself is `aria-hidden`.
 
 ## Copy
 
