@@ -44,7 +44,11 @@ differing across cards/columns, eyeballed per-element offsets
 faking alignment; amber beyond a dot/chip/short text, or amber
 blocks/banners/edge bars; a dialog where Ctrl-A does not
 accept from a text field inside it, where Cmd-A accepts
-instead of staying native select-all, or a destructive
+instead of staying native select-all, any web app action
+bound to a Cmd chord (Cmd-L/K/Enter/A/O/digit — web app
+shortcuts are Ctrl chords; Cmd stays system/browser,
+Cmd+click on plain anchors excepted as browser behavior;
+native apps may use Cmd), or a destructive
 confirmation Ctrl-A can accept when it is not the sole
 primary action; reading text off the reading role tokens
 (body 17 / heading 20 / title 26 max) or reading sizes in UI
@@ -57,7 +61,7 @@ an app built for someone else neither listed in them nor
 showing them; Ctrl+O (never Cmd+O) quick bar on every web
 surface — nine properties in cross-app order, current listed
 and marked, app built for someone else unlisted and without
-one, filter/arrows-wrap/Enter/Cmd+Enter/Escape-restores-focus/
+one, filter/arrows-wrap/Enter/Ctrl+Enter/Escape-restores-focus/
 backdrop behavior, fixed overlay with zero layout shift and
 no animation, runtime-built URLs, hints hidden by default; cards only for discrete units, never links; panels
 only for summary/stat blocks; header right side global-scope

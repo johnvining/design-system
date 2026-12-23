@@ -372,9 +372,9 @@ the same keys mean the same thing in every app:
 - `Enter`: open/confirm the selected item. `Escape`: back out one
   level — close overlay, clear search, leave edit, return to list —
   in that order, never destroying work.
-- `/` or Cmd-K: search. `n` / `c`: new item (Cmd-N native only) where creation is
-  the point. Cmd-Enter: save/submit from a text field; plain Enter
-  is a newline where text is the point.
+- `/` or Ctrl-K: search (web). `n` / `c`: new item (Cmd-N native only) where creation is
+  the point. Ctrl-Enter: save/submit from a text field on web;
+  plain Enter is a newline where text is the point.
 - `?`: shortcut help, listing every binding as "Label (shortcut)".
   A shortcut that is not in the help does not exist.
 - Focus is always visible and never stolen: refresh, toasts, and
@@ -384,21 +384,30 @@ the same keys mean the same thing in every app:
 - No keyboard traps: Tab order follows visual order; overlays
   return focus to the invoking element on close.
 - Single-key shortcuts fire only when not typing in a field.
-  Modifier shortcuts are consistent across web, Mac, and iPad.
+  On web, modifier shortcuts are Ctrl chords; native apps
+  may use Cmd for the same actions.
 - Every app has a shortcut display, never shown by default:
   `?` opens a help overlay listing actions as
   "Label (shortcut)", grouped, same layout and order in every
   app; Escape closes it one level. No permanent footer hints
   and no inline shortcut badges at rest.
-- Holding the modifier key (Cmd on Mac/web, Ctrl where Cmd is
-  unavailable) temporarily reveals inline shortcut hints on
+- Holding the modifier key (Ctrl on web, Cmd in native
+  apps) temporarily reveals inline shortcut hints on
   controls; releasing hides them. The `?` overlay is the
   persistent-until-dismissed version of the same display.
 - Modifier rule: plain keys (j/k, Enter, Escape, `/`) for
   in-list/in-context navigation and actions when not typing;
-  a modifier is required only for global actions (Cmd-K
-  search/command, Ctrl-Space capture where applicable)
-  and anything that would conflict with typing.
+  a modifier is required only for global actions (Ctrl-K
+  search/command on web, Ctrl-Space capture where
+  applicable) and anything that would conflict with typing.
+  Web modifier = Control, always: Cmd is left to the
+  system and browser and is never bound or intercepted
+  for an app action on web — not Cmd-L (address bar),
+  Cmd-K, Cmd-Enter, Cmd-A (select-all), Cmd-O, or
+  Cmd-digit. Native apps may use Cmd. Cmd+click on a
+  plain anchor is not an app binding; it stays the
+  browser's background-tab behavior (next rule). Native
+  text editing (Cmd-A/C/V/X/Z) is never intercepted.
 - Cmd+click always works on web (Ctrl+click off Mac): every
   link is a plain anchor with a real href, and a modified
   click opens it in a background tab, always. No JavaScript
@@ -408,10 +417,13 @@ the same keys mean the same thing in every app:
   anchors through untouched (check `closest("a")` with
   meta/ctrl first and return). A title or label that goes
   somewhere is an anchor, never a click handler on a div.
-- Browser-reserved chords are never bound on web: Cmd/Ctrl+L,
-  T, W, N, R, Ctrl+P, Cmd+D, Cmd/Ctrl+S belong to the browser.
-  Cmd+O is the browser's open-file and is never bound either;
-  the quick bar is Ctrl+O on every platform (see Quick bar).
+- Browser- and system-reserved chords are never bound on
+  web: every Cmd chord (Cmd-L address bar, Cmd-K,
+  Cmd-Enter, Cmd-A, Cmd-O open-file, Cmd-T/W/N/R/D/S,
+  Cmd-digit) belongs to the system/browser, as do the
+  browser's own Ctrl chords (Ctrl+T/W/N/R, Ctrl+P,
+  Ctrl+S). The quick bar is Ctrl+O on every platform
+  (see Quick bar).
   Cmd/Ctrl+digit is never bound on web, full stop: Cmd+1..9
   (Ctrl+1..9 off Mac) switches browser tabs before the page
   sees it, so it cannot work and must never appear in help,
@@ -419,7 +431,8 @@ the same keys mean the same thing in every app:
   web use plain digits inert while typing (Edition sections),
   or Option+digit where they must fire from a text field
   (Loose Ends routes). Native apps may use Cmd+digit in menus.
-  Native may use Cmd-N/Cmd-L; web uses the plain key. Priority/flag is not a concept in these apps:
+  Native may use Cmd-N/Cmd-L; web uses the plain key or a
+  Ctrl chord. Priority/flag is not a concept in these apps:
   no badge, menu, chord, or sort role.
 - Ctrl-A accepts any dialog: in a modal/dialog/overlay with a
   primary accept action, Ctrl-A only (never Cmd-A) accepts/
@@ -469,8 +482,9 @@ being visible:
 - It opens as a fixed overlay with a filter input focused;
   typing filters the list. Up/Down move the selection,
   wrapping at both ends. Enter opens the selected property
-  in the same tab; Cmd+Enter or Cmd+click opens it in a
-  background tab and leaves the bar open. Escape closes it
+  in the same tab; Ctrl+Enter opens it in a background
+  tab and leaves the bar open (Cmd+click on an entry
+  does the same via the browser). Escape closes it
   and restores focus to the element that had it before;
   clicking the backdrop closes it the same way.
 - Rows are plain, never cards. The selected row is square
