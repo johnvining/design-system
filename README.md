@@ -12,7 +12,10 @@ Two layers:
 
 Components (`components/components.css`) are the reference web
 implementation of the skills using only tokens. `examples/index.html`
-is the living style guide.
+is the living style guide. Native: `docs/native-kit.md` (component
+spec and adoption checklist) and `docs/server-url.md` (the one
+server URL and login model, with reference logic in
+`model/server-url.mjs`).
 
 ## Principles
 
@@ -35,7 +38,8 @@ is the living style guide.
 ## Use in an app
 
 Copy or vendor `tokens/tokens.css` (web) / `tokens/DesignTokens.swift`
-(native), pin the version from `package.json`, and read
+(native, whole file, never edited locally), pin the version from
+`package.json` (`DS.version` in the vendored file must match), and read
 `skills/apply-design-system/SKILL.md` before adding a surface.
 Do not invent near-miss values: if a value is not a token, either it
 is wrong or the token set needs a deliberate addition (see

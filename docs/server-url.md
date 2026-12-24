@@ -1,0 +1,125 @@
+# Server URL and login — one model, every app
+
+Every native app talks to one server the user runs. Configuration and
+login are identical in every app, Mac and iOS, so nobody re-learns or
+re-types them per app. This doc is the model; `model/server-url.mjs`
+is the reference logic and `scripts/server-url.test.mjs` its contract.
+Native code mirrors both. Placeholder examples only — no real
+hostname, address, port, token, or credential in code, tests,
+screenshots, or issues.
+
+## Configuration
+
+Three values, nothing else:
+
+1. **Base URL** — scheme and host, optional path prefix, optional
+   explicit port. Example: `https://server.example.com`
+2. **Port override** — optional, empty by default.
+3. **Default port** — one documented constant per app, in code, the
+   only port literal allowed anywhere in the target. The user never
+   has to look it up: leave the override empty and the default applies.
+
+**Precedence, one rule: the override field wins, then an explicit
+port in the base URL, then the app default.** Overrides mean
+overrides. The settings screen shows the resolved URL and which of
+the three supplied the port, so the effective address is never a
+guess.
+
+Fresh install has no base URL. That state is *unconfigured*, shown
+plainly with the settings form — never a silent attempt against a
+placeholder host, and never a blank screen that looks like a server
+failure. An app that worked before an update keeps working: stored
+configuration migrates, it is never dropped by a release.
+
+## Settings UI
+
+Platform-standard place: Cmd-comma Preferences on Mac, in-app
+Settings on iOS. One grouped form, same order everywhere:
+
+- Base URL field
+- Port override field, placeholder showing the default port
+- Resolved URL, muted mono, updating as fields change
+- Username and password (login, below)
+- **Test Connection** and **Reset to Default** buttons
+- Inline error text under the field that is wrong
+
+No token field, in any app, ever. No third-party service token
+either: tokens for outside services live on the server, which the
+app already trusts; an app asking the user for one is a bug.
+
+## Validation
+
+Trim whitespace and trailing slashes. Require `http` or `https` and a
+host. Reject credentials, query, or fragment in the base URL, and a
+non-numeric or out-of-range (1–65535) override, with an inline error.
+Invalid input never overwrites the last working configuration: save
+only a config that resolves, keep the old one until then. Typing in
+the form never retargets the live client before Save/Apply.
+
+## Test Connection and Reset
+
+Test Connection checks the *entered* values, not the saved ones, and
+reports both outcomes in plain words: reachable (with signed-in state
+if login is configured) or the specific failure — DNS, TLS, refused,
+timeout, HTTP status. A spinner with no result is not a test.
+Reset to Default clears base URL and override back to unconfigured
+plus the app default port, and signs out. It asks first; it is the
+only destructive action on the screen.
+
+## Login
+
+One standardized login, same form and words in every app:
+
+- Username and password fields under the server fields, one
+  **Sign In** button, **Sign Out** when signed in, signed-in name
+  shown muted. Password field is a secure field with the platform
+  password-manager affordance.
+- The session credential the server returns (cookie or session token)
+  is stored in the Keychain, never in user defaults, never logged,
+  never shown. The password itself is not stored.
+- Apps on the same server share the sign-in where the platform
+  allows (app group / shared Keychain access group), so signing in
+  once signs in the family. Where sharing is impossible, the form is
+  still identical and pre-filled with the same base URL.
+- A server that needs no login (trusted-network only) hides the
+  login section entirely; it does not show a disabled form or invent
+  a token to paste.
+- Expired or rejected session: show the login form with the reason,
+  keep local data visible read-only where safe, never silently retry
+  forever or present stale data as current.
+
+## Every network path, no bypass
+
+API calls, image and media loads, uploads, downloads, background
+refresh, widgets, and extensions all resolve through this one
+configuration. Search the target for hardcoded hosts, ports, and URL
+literals before shipping; the only literal allowed is the single
+documented default port. A second app's port forced in code, a
+report URL on a fixed port, a nick link built from a literal — all
+bypasses, all bugs. Links the app opens are built from the resolved
+base. Absolute URLs inside server payloads are data, not config, and
+are used as sent.
+
+Changing the server takes effect without reinstalling. Cached data
+from the previous server is invalidated or clearly marked; it is
+never shown as current data from the new server. Widgets and
+extensions read the same stored config (app group), so they follow a
+change without their own settings.
+
+## Transport notes
+
+`https` is the norm. Plain `http` to a local-network host needs the
+platform's local-networking / ATS exception scoped as narrowly as
+the platform allows, documented in the app, not a blanket
+allow-arbitrary-loads. A TLS failure is reported as a TLS failure in
+Test Connection, not retried over `http`.
+
+## Acceptance
+
+Fresh install prompts instead of failing silently; custom base URL
+with default port works; explicit base-URL port works; override
+beats both; invalid input is rejected without breaking the saved
+config; Reset restores unconfigured-plus-default; Test Connection
+reports success and each failure correctly; sign-in persists in
+Keychain across relaunch; a codebase search shows no hardcoded
+bypass.

@@ -307,6 +307,23 @@ usually breaks the first test.
   beyond the platform's own transitions; no layout shift
   when data refreshes, selection and scroll survive sync.
 
+### Server URL and login
+
+- One model in every app, Mac and iOS: base URL plus optional
+  port override over the app's documented default port.
+  Precedence: override field wins, then an explicit port in
+  the base URL, then the default. The user never looks up a
+  port. Unconfigured is a plain prompt, never a silent failure
+  against a placeholder host.
+- One standardized login: username, password, Sign In, session
+  in the Keychain, shared across the family where the platform
+  allows. No token field in any app, and no third-party service
+  token asked of the user — those live on the server.
+- Settings form, validation, Test Connection, Reset to
+  Default, no-hardcoded-bypass, and cache rules:
+  `docs/server-url.md`. Component table and adoption
+  checklist: `docs/native-kit.md`.
+
 ## Responsive
 
 Drafted from existing practice; flagged items need review.

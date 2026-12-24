@@ -109,11 +109,10 @@ body { margin: 0; background: var(--background); color: var(--ink);
 .dot.bad { background: var(--danger); }
 .status-detail { color: var(--muted); font-size: var(--text-sm); }
 
-/* Amber: status only, sparingly — a review chip, a priority
-   label. Never a block, banner, or edge bar. */
+/* Amber: status only, sparingly — a review chip.
+   Never a block, banner, or edge bar. No priority feature. */
 .tag.review { background: var(--review-soft); color: var(--review);
   font-weight: var(--weight-semibold); }
-.pri-medium { color: var(--priority-medium); }
 
 /* Reading surface: serif role sizes, one set everywhere.
    Body 17/1.5, heading 20, title 26 max. */

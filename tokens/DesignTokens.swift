@@ -3,6 +3,9 @@
 import SwiftUI
 
 public enum DS {
+    /// Design-system version this file mirrors. Apps record the pin
+    /// they vendored; a mismatch with package.json is drift.
+    public static let version = "0.39.0"
     public enum Color {
         public static let ink = SwiftUI.Color(light: 0x1B1B1A, dark: 0xE4E4E0)
         public static let muted = SwiftUI.Color(light: 0x6E6E6B, dark: 0x9B9B96)
@@ -34,14 +37,35 @@ public enum DS {
         public static let micro: CGFloat = 10, xs: CGFloat = 11, sm: CGFloat = 12
         public static let md: CGFloat = 13, lg: CGFloat = 14, title: CGFloat = 15
         public static let xl: CGFloat = 16, xxl: CGFloat = 20
+        // Reading roles, not UI scale steps.
+        public static let readingBody: CGFloat = 17
+        public static let readingHeading: CGFloat = 20
+        public static let readingTitle: CGFloat = 26
+    }
+    public enum Weight {
+        public static let medium: Font.Weight = .medium // 500
+        public static let semibold: Font.Weight = .semibold // 600
+    }
+    public enum Leading {
+        public static let body: CGFloat = 1.45
+        public static let reading: CGFloat = 1.5
+        public static let title: CGFloat = 1.3
+    }
+    public enum Tracking {
+        // em values; multiply by font size for points.
+        public static let label: CGFloat = 0.04
+        public static let labelWide: CGFloat = 0.06
+        public static let title: CGFloat = -0.01
     }
     public enum Space {
         public static let xxs: CGFloat = 2, xs: CGFloat = 4, sm: CGFloat = 6
         public static let md: CGFloat = 8, lg: CGFloat = 12, xl: CGFloat = 16
+        public static let xxl: CGFloat = 20
         public static let contentMargin: CGFloat = 20 // one left edge, all devices
     }
     public enum Layout {
         public static let contentWidth: CGFloat = 1180
+        public static let mainPad: CGFloat = 16
         public static let topbarHeight: CGFloat = 44
         public static let sidebarWidth: CGFloat = 250 // one width, every app
         public static let headerHairlineWidth: CGFloat = 1
@@ -51,6 +75,7 @@ public enum DS {
         public static let buttonHeight: CGFloat = 28
         public static let selectionCircleHit: CGFloat = 28
         public static let selectionCircleSize: CGFloat = 18
+        public static let tagHeight: CGFloat = 19
     }
     public enum Opacity {
         public static let disabled: Double = 0.45
