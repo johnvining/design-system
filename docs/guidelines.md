@@ -180,77 +180,132 @@ The header is one row inside the content column, never a card:
   the bar, never hidden under it. Sticky, not fixed: no
   layout shift, and the bar takes its normal place at the
   top of the page before any scrolling.
-- Selected state: plain row = square corners + straight 2px
-  accent bar + hover ground; note card = accent border + hover
-  ground. Settled for now; do not invent per-app variants.
+- Selected state (web): plain row = square corners + straight
+  2px accent bar + hover ground; note card = accent border +
+  hover ground. Web only — native uses system selection
+  (see Native windows). Do not invent per-app variants.
 - Rows align across cards in a band (shared subgrid tracks).
   A longer detail line must not pull the next row up in one card.
-- Sidebar is plain text rows, no surface. Selected row: hover
-  ground + straight 2px accent bar, square corners.
+- Web sidebar is plain text rows, no surface. Selected row:
+  hover ground + straight 2px accent bar, square corners.
+  Native sidebar is a source list with system selection.
 
 ## Native windows
 
-Mac and iOS windows follow the same header, density, and
-spacing rules as web. A native window is not a web page pasted
-into a frame, and platform defaults do not override tokens.
+Native apps should feel like good Mac and iOS apps first, and
+like siblings of the web apps second. The test in both
+directions: a Mac user who has never seen the web version
+finds every control where macOS puts it; a web user moving
+over finds the same names, the same order, the same content,
+and the same actions. Pixel-matching web is not the goal and
+usually breaks the first test.
 
-- The app name appears once. The header brand is it: lowercase,
-  15/600, with system details beside it (counts, unfiled, sync
-  state — muted, tabular, 11–12px). Never repeat the app name
-  as a large in-page title under the window title, and never
-  show both a window title and a content title saying the same
-  thing. A heading inside the content names the current view
-  or item, on the type scale, only when it says something the
-  brand does not.
-- The toolbar is the header row. Global actions (settings,
-  search, new, view switches) sit in the same 44pt header row
-  as the brand, on the same baseline, above the same hairline.
-  Never a floating pill, card, or detached cluster in a corner,
-  and never a second toolbar row that exists only to hold two
-  or three controls. Sync state is a system detail — quiet
-  muted text beside the brand or at the right end of the
-  header — not a pill button.
-- No refresh control where sync or auto-refresh already covers
-  the surface. A synced indicator next to a refresh button is
-  a contradiction: pick silent sync (the default) and show
-  state, or manual refresh and show no sync claim.
-- Content fills the window, in both dimensions. Capture
-  fields, lists, and tables use the full available width; a
-  sidebar takes the `--sidebar-width` token where the app has
-  one and the list/detail takes the rest. A maximum column
-  width applies only to reading prose (the reading measure),
-  never to a capture/list surface: a narrow centered column
-  with vast empty margins in a wide window is wrong. Test by
-  widening: if widening only adds empty margin, the layout is
-  wrong (reading surfaces excepted).
-- Empty states are compact and adjacent to the controls they
-  relate to: one or two muted lines next to the capture field
-  or at the head of the empty list, never a message centered
-  in a vast empty area, and never a huge empty input. A
-  capture field starts at the height its content needs (a few
-  lines) and grows with the text; it does not reserve half
-  the window for text that is not there. The window's default
-  size fits the content the app actually opens with — an app
-  that opens nearly empty opens small — and every window
-  stays fully usable at small sizes (see Responsive).
-- One primary action per surface, with consistent emphasis:
-  the primary is filled/accent, everything else is quiet
-  (text, icon, or hairline outline). The same role gets the
-  same emphasis in every state and every app; a secondary
-  action never looks primary, and the primary never looks
-  disabled or quiet. If two buttons compete, one of them is
-  not primary.
-- Archive and history are views, placed like views: a global
-  archive/history switch is a header global view action; an
-  archive scoped to one list sits in that list's footer,
-  adjacent to its last item, or in the list's own toolbar.
-  Never an orphaned button alone in a bottom corner or
-  floating away from the thing it archives or reveals.
-- Density and spacing tokens are mandatory on native, at the
-  same numbers as web (pt = px): the space scale, 44pt header,
-  28pt button height, type scale, radii. No platform-default
-  chunky padding, no arbitrary gaps, no per-app spacing. If a
-  gap is not on the space scale, it is wrong.
+### Native controls, shared tokens
+
+- Use the platform control when one exists: source-list
+  sidebar, unified toolbar, search field, segmented control,
+  menus, sheets, popovers, grouped forms, toggles, pickers,
+  navigation stack, tab bar. Tint and type them with tokens;
+  do not rebuild them to look like web. Rebuilding a button,
+  list row, or sidebar in web styling is drift, even when the
+  pixels match web exactly.
+- Shared with web: color tokens (ink, accent, surface,
+  hairline, status), type roles and scale, spacing scale,
+  names, screen contents and their order, keyboard meanings,
+  and what each action is called. That sameness is what a
+  person feels moving between versions.
+- Custom-draw only what is the app: editor decorations,
+  nick pills, START HERE marking, timer display, related
+  ranking rows, charts. Everything around those is native.
+  A custom element still takes its colors and type from
+  tokens and its behavior from the platform (focus, selection,
+  context menu, drag).
+- Density comes from tokens, not from shrinking native
+  controls below platform metrics: compact rows and the
+  space scale, but native hit areas, native sidebar row
+  height, and native toolbar height stay native. If a gap
+  is not on the space scale, it is wrong; if a control is
+  smaller than the platform's, that is also wrong.
+
+### Selection is the system's, never an accent bar
+
+- Native selection is the system selection: source-list fill
+  with light text, gray when the window is inactive, keyboard
+  focus ring where the platform puts it. The web selected-row
+  treatment (square corners, straight 2px accent bar, hover
+  ground) is a web invention for a surface with no system
+  selection to borrow. It never appears on Mac or iOS, in
+  sidebars, outlines, lists, or quick bars. Where a web rule
+  below says "accent bar", read it as web-only.
+- "Where you are" inside content (current outline section,
+  current heading) uses that same system selection in its
+  list, not a second invented marker. A different fact gets
+  a different, quieter mark: START HERE in an outline is a
+  flag glyph on its section, never a dot-plus-bar pair
+  meaning two things at once.
+- Checked/completed state keeps the shared selection circle
+  (see Selection circles); that is a state glyph, not row
+  selection, and it is the one custom circle everywhere.
+
+### Structure: sidebar, panes, stacks
+
+- Mac: source-list sidebar (vibrant material, section caps,
+  counts trailing), content, and where the app has material
+  beside the work, a coequal pane — not an inspector demoting
+  it. Writing is the reference: draft and scrap/material sit
+  side by side at equal width, both fully editable, neither
+  a preview or a toggle away. A segmented Draft/Scrap switch
+  on Mac is wrong; both are present. The pane collapses
+  first as the window narrows, and only then becomes a
+  toggle.
+- A pane that opens things is a navigation stack: a root
+  that is always there (writing: the scrap page), pushed
+  items on top (an opened note, related results, a pile),
+  back pops one level and lands exactly as left, cursor and
+  scroll intact. Opening never replaces the root or the
+  draft. The stack header shows back, the current item, and
+  where it sits; pushed notes are the normal note view with
+  copy-nick, not a pane-specific lookalike.
+- iPhone: grouped lists, large title, tab bar where the app
+  is one of several surfaces, sheets for selection actions.
+  Coequal panes become coequal segments (Draft | Scrap) with
+  the same text and actions; material pushes as a stack.
+  iPad uses the Mac split view.
+- The app name appears once, as the window title. Never
+  repeat it as a large in-page title, and never show both a
+  window title and a content title saying the same thing.
+  A heading inside content names the current view or item.
+  System details (counts, unfiled, sync state) are quiet
+  muted tabular text in the toolbar or sidebar footer,
+  never a pill button. No refresh control where sync covers
+  the surface.
+- Content fills the window in both dimensions. A maximum
+  column width applies only to reading prose, never to a
+  capture/list surface. Widening that only adds empty margin
+  is wrong, reading surfaces excepted.
+- Empty states are compact and adjacent to their controls,
+  never centered in a vast empty area. A capture field
+  starts at the height its content needs and grows. An app
+  that opens nearly empty opens small; every window stays
+  usable narrow and short.
+- One primary action per surface, filled/accent; everything
+  else quiet. Archive and history are views, placed like
+  views, never an orphaned corner button.
+
+### Native behavior
+
+- Menus are real menus: every toolbar action also in a menu
+  with its shortcut, Cmd-comma Preferences with API URLs,
+  standard Edit/View/Window menus untouched. Keyboard:
+  native chords (Cmd) for the same actions web binds to
+  Ctrl; text editing chords never intercepted.
+- Follow the system appearance. No theme toggle on native
+  either; light/dark is the OS setting, same rule as web.
+- Standard gestures and affordances: swipe actions labeled,
+  context menus on rows, drag where the platform expects
+  it, sheets dismiss by swipe and Escape. No animation
+  beyond the platform's own transitions; no layout shift
+  when data refreshes, selection and scroll survive sync.
 
 ## Responsive
 
@@ -453,8 +508,8 @@ list/detail surface must be fully usable without a pointer, and
 the same keys mean the same thing in every app:
 
 - `j` / `k` (and Down/Up where natural): move selection. Selection
-  is always visible (hover ground + straight accent bar, square
-  corners) and survives background refresh, filtering, and
+  is always visible (web: hover ground + straight accent bar,
+  square corners; native: system selection) and survives background refresh, filtering, and
   returning from a detail view.
 - `Enter`: open/confirm the selected item. `Escape`: back out one
   level — close overlay, clear search, leave edit, return to list —
@@ -592,7 +647,7 @@ margin list being visible:
   clicking the backdrop closes it the same way.
 - Rows are plain, never cards. The selected row is square
   corners + straight 2px accent bar + hover ground, as
-  everywhere; in quick app navigation, the current
+  everywhere on web (quick bars are web); in quick app navigation, the current
   property's mark is the same marking the margin list
   uses.
 - No animation on open, close, or filtering. The overlay is
