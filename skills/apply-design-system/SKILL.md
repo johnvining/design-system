@@ -58,9 +58,11 @@ description: Build or change any app surface (web, iOS, Mac) using the shared to
    bar, Cmd-K, Cmd-Enter, Cmd-A select-all, Cmd-O,
    Cmd-digit stay with system/browser; native apps may
    use Cmd; native text editing Cmd-A/C/V/X/Z untouched).
-   Cmd/Ctrl+digit is never bound or advertised on web (browser
-   tab switching); numbered actions use plain digits inert
-   while typing, or Option+digit from a text field.
+   Digits are fine with Control and never with Cmd (ruled
+   Dec 24, 2026): Ctrl+digit / Ctrl+Shift+digit may be bound
+   and advertised on web; Cmd+digit never (browser tab
+   switching). Plain digits inert while typing and
+   Option+digit from a text field also stay.
    Cmd+click (Ctrl+click off Mac) always opens a link in a
    background tab: plain anchors with real hrefs, no click
    handler intercepts a modified click on a link.

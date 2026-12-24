@@ -505,13 +505,16 @@ the same keys mean the same thing in every app:
   Ctrl+S). The quick bars are Ctrl+O (the app's own) and
   Ctrl+Shift+O (go to app) on every platform (see Quick
   bars).
-  Cmd/Ctrl+digit is never bound on web, full stop: Cmd+1..9
-  (Ctrl+1..9 off Mac) switches browser tabs before the page
-  sees it, so it cannot work and must never appear in help,
-  hints, tooltips, or key badges either. Numbered actions on
-  web use plain digits inert while typing (Edition sections),
-  or Option+digit where they must fire from a text field
-  (Loose Ends routes). Native apps may use Cmd+digit in menus.
+  Digits are fine with Control and never with Cmd
+  (ruled Dec 24, 2026): Ctrl+digit and Ctrl+Shift+digit may
+  be bound on web (Commonplace Ctrl+Shift+1-4 view modes and
+  Ctrl+0 PDF zoom reset stay), and may appear in help, hints,
+  tooltips, and key badges. Cmd+digit is never bound: it
+  switches browser tabs and belongs to the browser. Plain
+  digits inert while typing (Edition sections) and
+  Option+digit where they must fire from a text field
+  (Loose Ends routes) also stay. Native apps may use
+  Cmd+digit in menus.
   Native may use Cmd-N/Cmd-L; web uses the plain key or a
   Ctrl chord. Priority/flag is not a concept in these apps:
   no badge, menu, chord, or sort role.
