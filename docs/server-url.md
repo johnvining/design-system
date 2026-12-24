@@ -28,8 +28,17 @@ guess.
 Fresh install has no base URL. That state is *unconfigured*, shown
 plainly with the settings form — never a silent attempt against a
 placeholder host, and never a blank screen that looks like a server
-failure. An app that worked before an update keeps working: stored
-configuration migrates, it is never dropped by a release.
+failure. The unconfigured prompt wins over any prefilled default: a
+documented default port is not a configuration, and a fresh install
+or a cleared setting prompts for setup rather than silently using a
+prefilled value. Reset to Default is the explicit way back to the
+documented default. An app that worked before an update keeps
+working: stored configuration migrates, it is never dropped by a
+release. One exception: on upgrade, an app deletes any token value
+an older version stored — native storage, localStorage, or
+query-parameter handling — rather than leaving it behind or
+continuing to send it. Deleting it is part of the upgrade, not a
+settings action the user has to find.
 
 ## Settings UI
 
