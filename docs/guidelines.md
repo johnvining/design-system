@@ -396,6 +396,22 @@ no emoji, no per-app stroke or size variants. The button carries
 the label (`title` + `aria-label`, and the `?` help under the
 same label); the glyph itself is `aria-hidden`.
 
+The icon button is part of the spec, not app chrome (reference:
+`.icon-button` in `components/components.css`): a quiet 28px
+square (`--button-height` both ways), transparent background,
+1px **transparent** border, `--radius-button`, muted glyph.
+Hover: `--hover` ground, ink glyph. Pressed/selected view
+toggle (`aria-pressed="true"`): `--hover` ground, ink glyph,
+hairline border — the border appears only in that state, never
+as a resting bordered box around every toolbar icon. A toolbar
+row of icon buttons gaps at `--space-xxs` and centers on the
+header track. Bigger squares, visible resting borders, wider
+gaps, and per-surface button classes that restyle any of this
+are drift, even when the glyph itself matches. Legacy icon
+files drawn on another grid (for example 21px) are drift to
+converge when touched; new glyphs are always drawn on the
+16px grid above.
+
 Running timer, wherever it appears (top bar, writing header,
 home): the standard `.timer` component — kind label, subject,
 elapsed, spaced with `--space-md`, elapsed tabular and muted,
