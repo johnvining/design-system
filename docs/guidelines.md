@@ -142,7 +142,7 @@ The header is one row inside the content column, never a card:
   due, unfiled count, last sync). Muted, tabular, 12px; counts
   update silently with the data.
 - Right: global view actions only — controls that apply to the
-  entire site (note type, lookback period, theme, search, new).
+  entire site (note type, lookback period, search, new).
   No cap on the number of icons; the test is scope, not count.
   Nothing local: no per-list or per-item controls in the header;
   those live on the list or item they affect.
@@ -433,8 +433,18 @@ subject truncates with ellipsis. Never a bespoke crammed
 
 ## Dark mode
 
-Follows the system unless a toggle forces it. Every color token
-has a dark value; surfaces stay distinct from the page ground.
+Web follows the OS dark/light setting only
+(`prefers-color-scheme`). No theme button or toggle, in the
+header or anywhere else, and no stored theme override: a page
+that finds a stored theme (for example a `theme` value in
+local storage, or a `data-theme` attribute set from one)
+clears it on load so a stale choice cannot stick an app in
+the wrong scheme. Every web page declares
+`<meta name="color-scheme" content="light dark">` plus
+`theme-color` metas for the light and dark
+`prefers-color-scheme` media, using the background token
+values. Every color token has a dark value; surfaces stay
+distinct from the page ground.
 
 ## Keyboard principles
 
