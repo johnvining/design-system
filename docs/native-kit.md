@@ -6,7 +6,9 @@ version-pinned), a component spec (platform controls, token-tinted),
 and this adoption checklist. The semantic rules live in
 `docs/guidelines.md` (Native windows); server configuration and
 login live in `docs/server-url.md`. This doc does not repeat them —
-it says what to build and how to prove it.
+it says what to build and how to prove it. The compile-checked
+Swift reference for the form, model, and gallery lives in
+`examples/native`.
 
 Native apps feel like good Mac and iOS apps first, siblings of web
 second. Selection is the system's, never an accent bar: the bar is

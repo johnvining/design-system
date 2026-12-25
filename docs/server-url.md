@@ -4,7 +4,9 @@ Every native app talks to one server the user runs. Configuration and
 login are identical in every app, Mac and iOS, so nobody re-learns or
 re-types them per app. This doc is the model; `model/server-url.mjs`
 is the reference logic and `scripts/server-url.test.mjs` its contract.
-Native code mirrors both. Placeholder examples only — no real
+Native code mirrors both: `examples/native` holds the reference
+Swift model (`ServerURLConfig`), the standard settings form, and a
+token/component gallery; apps vendor those files like the tokens. Placeholder examples only — no real
 hostname, address, port, token, or credential in code, tests,
 screenshots, or issues.
 
