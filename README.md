@@ -15,7 +15,11 @@ implementation of the skills using only tokens. `examples/index.html`
 is the living style guide. Native: `docs/native-kit.md` (component
 spec and adoption checklist) and `docs/server-url.md` (the one
 server URL and login model, with reference logic in
-`model/server-url.mjs`).
+`model/server-url.mjs`). Keyboard: `docs/shortcuts.md` (the shared
+shortcut registry and the one shortcut list every app/surface
+shows — Universal first, then per page — generated from the same
+registry as the bindings, reference logic in
+`model/shortcut-registry.mjs`).
 
 ## Principles
 

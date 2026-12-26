@@ -10,8 +10,9 @@
 </head><body>
 <header class="topbar"><div class="topbar-inner">
   <span class="brand">design-system</span>
-  <span class="brand-meta">v0.40.0 · appearance follows the OS, no toggle</span>
+  <span class="brand-meta">v0.41.0 · appearance follows the OS, no toggle</span>
   <nav class="topbar-actions">
+    <button class="icon-button" id="shortcut-open" title="Keyboard shortcuts (?)" aria-label="Keyboard shortcuts"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M6 5.5a2 2 0 1 1 2.6 1.9c-.7.3-1.1.8-1.1 1.6"/><circle cx="7.5" cy="12" r=".5" fill="currentColor"/></svg></button>
     <button class="icon-button" title="Search (/)" aria-label="Search"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="7" cy="7" r="4.5"/><path d="m10.5 10.5 3 3"/></svg></button>
     <button class="icon-button" title="New (n)" aria-label="New"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M8 3v10M3 8h10"/></svg></button>
   </nav>
@@ -39,4 +40,65 @@
 <section class="panel"><div class="panel-head"><h2>Server and login</h2><span class="detail">one model, every app</span></div>
     <p class="detail">Base URL plus optional port override (override wins), username and password, Test Connection, Reset to Default. No token field, ever. See docs/server-url.md and docs/native-kit.md.</p>
     <p><input class="input" placeholder="https://server.example.com" aria-label="Base URL"> <input class="input" placeholder="Port override" aria-label="Port override" size="12"> <button class="button">Test Connection</button> <button class="button">Reset to Default</button></p></section>
-</main></body></html>
+<section class="panel"><div class="panel-head"><h2>Keyboard shortcuts</h2><span class="detail">one list per app: Universal first, then per page; press ? anywhere</span></div>
+    <div class="shortcut-list" data-shortcut-list></div></section>
+</main>
+<div class="shortcut-overlay" id="shortcut-overlay" hidden>
+  <div class="shortcut-panel" role="dialog" aria-modal="true" aria-label="Keyboard shortcuts">
+    <div class="shortcut-panel-head"><h2>Keyboard shortcuts</h2><button class="button" id="shortcut-close">Close (Escape)</button></div>
+    <div class="shortcut-list" data-shortcut-list></div>
+  </div>
+</div>
+<script>
+// Sample registry in the format docs/shortcuts.md specifies; the
+// list below is generated from it, never hand-written. Reference
+// grouping/validation logic: model/shortcut-registry.mjs.
+const registry = {
+  pages: [{ id: "list", title: "List" }, { id: "reader", title: "Reader" }],
+  entries: [
+    { id: "help", label: "Keyboard shortcuts", chord: { key: "?", modifiers: [] }, scope: "universal", surfaces: ["web", "mac", "ios"] },
+    { id: "search", label: "Search", chord: { key: "/", modifiers: [] }, scope: "universal", surfaces: ["web", "mac", "ios"] },
+    { id: "command-bar", label: "Search / command bar", chord: { key: "K", modifiers: ["ctrl"] }, scope: "universal", surfaces: ["web"] },
+    { id: "quick-bar", label: "Quick bar", chord: { key: "O", modifiers: ["ctrl"] }, scope: "universal", surfaces: ["web"], crossApp: true, typingGuard: "active" },
+    { id: "go-to-app", label: "Go to app", chord: { key: "O", modifiers: ["ctrl", "shift"] }, scope: "universal", surfaces: ["web"], crossApp: true, typingGuard: "active" },
+    { id: "back", label: "Back out one level", chord: { key: "Escape", modifiers: [] }, scope: "universal", surfaces: ["web", "mac", "ios"] },
+    { id: "next", label: "Next item", chord: { key: "j", modifiers: [] }, scope: "list", surfaces: ["web", "mac", "ios"] },
+    { id: "previous", label: "Previous item", chord: { key: "k", modifiers: [] }, scope: "list", surfaces: ["web", "mac", "ios"] },
+    { id: "open", label: "Open selected", chord: { key: "Enter", modifiers: [] }, scope: "list", surfaces: ["web", "mac", "ios"] },
+    { id: "new", label: "New item", chord: { key: "n", modifiers: [] }, scope: "list", surfaces: ["web", "mac", "ios"] },
+    { id: "edit", label: "Edit selected", chord: { key: "e", modifiers: [] }, scope: "list", surfaces: ["web", "mac", "ios"] },
+    { id: "zoom-reset", label: "Zoom reset", chord: { key: "0", modifiers: ["ctrl"] }, scope: "reader", surfaces: ["web"] },
+  ],
+};
+const MODS = [["ctrl", "Ctrl"], ["option", "Option"], ["shift", "Shift"], ["cmd", "Cmd"]];
+const formatChord = (c) => [...MODS.filter(([m]) => c.modifiers.includes(m)).map(([, l]) => l), c.key].join("-");
+function renderShortcutList(el, currentPage) {
+  const live = registry.entries.filter((e) => e.surfaces.includes("web"));
+  const pages = [...registry.pages.filter((p) => p.id === currentPage),
+                 ...registry.pages.filter((p) => p.id !== currentPage)];
+  const sections = [{ id: "universal", title: "Universal" }, ...pages]
+    .map((s) => ({ ...s, entries: live.filter((e) => e.scope === s.id) }))
+    .filter((s) => s.entries.length);
+  el.innerHTML = sections.map((s) =>
+    `<h3 class="label">${s.title}${s.id === currentPage ? ' <span class="current">· current</span>' : ""}</h3>` +
+    s.entries.map((e) => `<div class="shortcut-row"><span>${e.label}</span><kbd>${formatChord(e.chord)}</kbd></div>`).join("")
+  ).join("");
+}
+document.querySelectorAll("[data-shortcut-list]").forEach((el) => renderShortcutList(el, "list"));
+const overlay = document.getElementById("shortcut-overlay");
+let invoker = null;
+function setOverlay(open) {
+  overlay.hidden = !open;
+  if (open) { invoker = document.activeElement; document.getElementById("shortcut-close").focus(); }
+  else if (invoker) invoker.focus();
+}
+document.getElementById("shortcut-open").addEventListener("click", () => setOverlay(true));
+document.getElementById("shortcut-close").addEventListener("click", () => setOverlay(false));
+overlay.addEventListener("click", (e) => { if (e.target === overlay) setOverlay(false); });
+document.addEventListener("keydown", (e) => {
+  const typing = /^(INPUT|TEXTAREA|SELECT)$/.test(document.activeElement?.tagName ?? "") || document.activeElement?.isContentEditable;
+  if (e.key === "Escape" && !overlay.hidden) setOverlay(false);
+  else if (e.key === "?" && !typing && !e.ctrlKey && !e.metaKey) setOverlay(overlay.hidden);
+});
+</script>
+</body></html>

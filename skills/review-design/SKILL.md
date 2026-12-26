@@ -101,7 +101,7 @@ checkbox hidden but focusable with an accessible name; flag
 any square or visible native checkbox and any per-app size
 or opacity variant.
 Also check: keyboard path complete (j/k, Enter, Escape, search,
-`?` help accurate); focus visible and never stolen; type sizes
+`?` list present and generated from the binding registry: Universal first, then per page, no working-but-unlisted or listed-but-not-working chords); focus visible and never stolen; type sizes
 all on scale with correct roles; icon/widget colors from tokens,
 not re-specified; app records its pinned design-system version
 and its DESIGN.md points here.

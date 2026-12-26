@@ -194,3 +194,34 @@ table.data th { color: var(--muted); font-weight: var(--weight-medium); font-siz
 .chart .axis { fill: var(--muted); font-size: var(--text-xs); }
 .chart .line { fill: none; stroke: var(--accent); stroke-width: 2.5; }
 .chart .area { fill: var(--accent); opacity: 0.13; }
+
+/* Shortcut list: the one big list per app/surface (docs/shortcuts.md).
+   Universal section first, then one section per page/view; plain
+   hairline rows, label left, chord right in mono at row size.
+   Rendered from the same registry as the bindings — markup:
+   <div class="shortcut-list"><h3 class="label">Universal</h3>
+   <div class="shortcut-row"><span>Go to app</span>
+   <kbd>Ctrl-Shift-O</kbd></div>…</div>
+   In an overlay it sits in .shortcut-overlay: fixed, zero layout
+   shift, no animation, list scrolls inside. */
+.shortcut-list { font-size: var(--text-md); }
+.shortcut-list h3 { margin: var(--space-lg) 0 var(--space-xs); }
+.shortcut-list h3:first-child { margin-top: 0; }
+.shortcut-list h3 .current { color: var(--accent); }
+.shortcut-row { display: flex; align-items: baseline; gap: var(--space-lg);
+  padding: 4px 8px; border-bottom: 1px solid var(--hairline); }
+.shortcut-row kbd { margin-left: auto; font-family: var(--font-mono);
+  font-size: inherit; color: var(--muted); white-space: nowrap; }
+.shortcut-overlay { position: fixed; inset: 0; z-index: 20;
+  display: flex; align-items: flex-start; justify-content: center;
+  padding: var(--space-xxl) var(--main-pad);
+  background: color-mix(in srgb, var(--ink) 24%, transparent); }
+.shortcut-overlay[hidden] { display: none; }
+.shortcut-panel { background: var(--surface); border: 1px solid var(--hairline);
+  border-radius: var(--radius-overlay); padding: 12px 14px;
+  width: min(560px, 100%); max-height: 100%; overflow: auto; }
+.shortcut-panel-head { display: flex; align-items: baseline; gap: var(--space-lg);
+  margin-bottom: var(--space-md); }
+.shortcut-panel-head h2 { font-size: var(--text-lg);
+  font-weight: var(--weight-semibold); margin: 0; }
+.shortcut-panel-head .button { margin-left: auto; }

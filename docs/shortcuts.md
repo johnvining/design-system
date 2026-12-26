@@ -30,7 +30,7 @@ the destructive action is the dialog's sole primary action.
 | Ctrl-K | Search / command bar | App-wide (web) | ctrl, never Cmd-K | active |
 | Ctrl-O | App quick bar (the app's own, where it has one); falls back to quick app navigation where it has none | Every web surface in the eleven | ctrl, never Cmd-O | active, incl. typing |
 | Ctrl-Shift-O | Quick app navigation (go to app: navigate to other properties) | Every web surface in the eleven | ctrl+shift, never Cmd-Shift-O | active, incl. typing |
-| ? | Shortcut help overlay | App-wide | plain | inert typing |
+| ? | Keyboard shortcuts list (Universal, then per page) | App-wide | plain | inert typing |
 | Ctrl-A | Accept dialog (any) | Modal/dialog/overlay | ctrl only, never Cmd-A | accepts even in text fields, overriding select-all; Cmd-A stays native select-all; destructive only if sole primary action |
 | n / c | New item | Where creation is the point | plain | inert typing |
 | Ctrl-Space | Capture (Loose Ends web) | Global capture | ctrl | active |
@@ -73,7 +73,7 @@ closes and restores focus. Fixed overlay, zero layout
 shift, no animation, selected row square + accent bar,
 entries are real anchors with runtime-built URLs (never
 hardcoded hosts/ports), hints hidden by default ("Quick
-bar (Ctrl-O)" and "Go to app (Ctrl-Shift-O)" in `?` help;
+bar (Ctrl-O)" and "Go to app (Ctrl-Shift-O)" in the `?` list;
 where Ctrl+O falls back, help lists go to app on both
 chords).
 
@@ -104,6 +104,122 @@ in menus, and Cmd-N /
 Cmd-L where the platform owns no such chord; the web surface
 uses the plain key or a Ctrl chord instead. Priority/flag chords do
 not exist: priority is not a concept in these apps.
+
+## The shortcut list
+
+Every app, every surface, has one big list of its keyboard
+shortcuts — the same list, opened the same way, generated from
+the same registry the bindings use. Hints stay hidden by
+default everywhere else (no permanent footer hints, no inline
+badges at rest); the list is where shortcuts live. Holding the
+modifier (Ctrl on web, Cmd native) still reveals inline hints
+until released, and tooltips/menus still name their chord, but
+neither replaces the list.
+
+### Structure
+
+- Title: "Keyboard shortcuts". One scrollable list, never
+  paginated, never split across dialogs.
+- Sections, in this order: **Universal** first — every chord
+  that works everywhere in the app, including the cross-app
+  chords (Ctrl-O / Ctrl-Shift-O on web) — then one section
+  per page/view, headed with that page's name. The current
+  page's section comes first among the page sections and is
+  marked current; the rest follow navigation order. A page
+  with no shortcuts of its own gets no section.
+- Every entry is one row: what it does (the same label its
+  tooltip or menu item carries) on the left, the chord with
+  its modifiers on the right, mono, inheriting the row size —
+  "Go to app — Ctrl-Shift-O", "Next item — j". Modifier order
+  in display is fixed: Ctrl, Option, Shift, Cmd, hyphen-joined
+  to the key. Alternatives for one action share a row
+  ("j / k", "Cmd-S / Ctrl-S").
+- Rows are plain rows on the list ground, hairline-separated,
+  never cards. Section heads are the label role (11px
+  uppercase muted). No counts, no stats, no search box — the
+  list is scanned, and it is short enough to scan. Reference
+  markup/styles: `.shortcut-list` in
+  `components/components.css`; rendered sample in
+  `examples/index.html`.
+
+### Opening and closing
+
+- **Web:** `?` opens it from anywhere in the app (inert while
+  typing, like every single key). A quiet `?` icon-button in
+  the header, labeled "Keyboard shortcuts (?)", opens the
+  same list for pointer users. It is a fixed overlay, zero
+  layout shift, no animation; the list scrolls inside it.
+  Close: Escape, backdrop click, the close control, or `?`
+  again. Focus moves into the list on open and returns to
+  the invoking element on close; Tab stays inside while open.
+- **Mac:** Help menu → "Keyboard Shortcuts" (Cmd-?), plus
+  plain `?` when not typing in a text field. Presented as a
+  sheet or utility window with the same sections and rows;
+  menu chords are listed like any other entry. Close:
+  Escape, Cmd-W, or the close control.
+- **iOS (hardware keyboard):** Cmd-? opens the same list as
+  a sheet; every binding is also registered for the system
+  shortcut HUD (hold Cmd) with the same label, so the HUD
+  and the list never disagree. Without a hardware keyboard
+  the list is still reachable: a "Keyboard Shortcuts" row in
+  Help/Settings opens it. Close: Escape, swipe down, or
+  Done.
+
+### Registry format
+
+Each app maintains exactly one registry; bindings and the
+list are both generated from it. There is no hand-maintained
+copy of the list anywhere — a shortcut that works but is not
+listed, or is listed but does not work, is a bug, and adding
+a binding without a registry entry fails the app's checks.
+
+```js
+{
+  pages: [ { id: "list", title: "List" },        // navigation order
+           { id: "reader", title: "Reader" } ],
+  entries: [
+    { id: "help",                 // stable action id; the handler
+                                  // registers under the same id
+      label: "Keyboard shortcuts",// same words as tooltip/menu
+      chord: { key: "?", modifiers: [] },
+      scope: "universal",         // or a page id
+      surfaces: ["web", "mac", "ios"],
+      typingGuard: "inert" },     // "inert" (default) | "active"
+    { id: "go-to-app", label: "Go to app",
+      chord: { key: "O", modifiers: ["ctrl", "shift"] },
+      scope: "universal", surfaces: ["web"],
+      crossApp: true, typingGuard: "active" },
+    { id: "next", label: "Next item",
+      chord: { key: "j", modifiers: [] },
+      scope: "list", surfaces: ["web", "mac", "ios"] },
+  ],
+}
+```
+
+Rules the registry enforces (reference logic and contract
+tests: `model/shortcut-registry.mjs`,
+`scripts/shortcut-registry.test.mjs`; native mirrors the
+shapes):
+
+- One chord, one meaning per scope per surface: no two
+  entries in the same scope share a chord, and a page entry
+  may not shadow a universal chord. Modifier order and key
+  case never make two chords different.
+- Cross-app chords are `scope: "universal"` with
+  `crossApp: true`; they appear in every app's Universal
+  section with the same label. An app outside the cross-app
+  set registers neither chord and lists neither.
+- Web entries never carry Cmd (sole exception: Cmd-S scoped
+  to a writing page, per the registry above). Native entries
+  use Cmd for the same actions web binds to Ctrl; the entry
+  is one, the chord is per-surface where they differ.
+- Entries keep registry order within a section; order the
+  registry the way the list should read (navigation and
+  search first, destructive last).
+- The handler and its entry land in the same change. A
+  check/test validates the registry (shape, duplicates,
+  shadowing, surface rules) and that every registered
+  handler has an entry and every entry a handler.
 
 Per-app audit notes live in each app's DESIGN.md / issues;
 this table is the standard they are diffed against.

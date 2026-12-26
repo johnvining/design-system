@@ -3,6 +3,7 @@ const tokens = JSON.parse(readFileSync("tokens/tokens.json", "utf8"));
 const css = readFileSync("tokens/tokens.css", "utf8");
 const swift = readFileSync("tokens/DesignTokens.swift", "utf8");
 const components = readFileSync("components/components.css", "utf8");
+const shortcuts = readFileSync("docs/shortcuts.md", "utf8");
 const examples = readFileSync("examples/index.html", "utf8");
 const pkg = JSON.parse(readFileSync("package.json", "utf8"));
 let fail = 0;
@@ -56,5 +57,10 @@ const rawHex = components.match(/#[0-9a-fA-F]{3,8}\b/g);
 if (rawHex) bad("components.css raw hex: " + rawHex);
 if (/font-size:\s*\d/.test(components)) bad("components.css raw font-size");
 if (/border-left/.test(components)) bad("components.css border-left status bar");
+// Shortcut list: spec, registry format, component, rendered sample.
+for (const needle of ["## The shortcut list", "### Registry format", "Universal"])
+  if (!shortcuts.includes(needle)) bad(`docs/shortcuts.md missing ${needle}`);
+if (!components.includes(".shortcut-list")) bad("components.css missing .shortcut-list");
+if (!examples.includes("data-shortcut-list")) bad("examples missing shortcut-list sample");
 console.log(fail ? `${fail} check failures` : "design-system checks pass");
 process.exit(fail ? 1 : 0);

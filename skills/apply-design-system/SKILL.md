@@ -38,19 +38,27 @@ description: Build or change any app surface (web, iOS, Mac) using the shared to
    tracks (shared grid/subgrid), text baseline-aligned, one
    left edge everywhere. No eyeballed offsets — fix the shared
    track, never nudge one element into line.
-7. Keyboard: j/k, Enter, Escape, `?` help. Silent refresh that
+7. Keyboard: j/k, Enter, Escape, `?` shortcut list. Silent refresh that
    never moves selection/scroll/focus/drafts. No animation.
 8. Verify in a real render, light and dark, narrow and wide,
    before calling it done. Screenshot beats assertion.
-9. Shortcut display in every app, never by default: `?`
-   overlay "Label (shortcut)", grouped, same layout/order;
-   holding Ctrl on web (Cmd in native apps) reveals inline
-   hints until released; no permanent footer hints or badges
-   at rest. Plain keys in context, modifier only for global
+9. Shortcut list in every app and surface, never by default:
+   `?` on web (Help menu Cmd-? Mac; Cmd-? hardware keyboard
+   iOS, plus Help/Settings row) opens one big list —
+   Universal section first (cross-app chords included), then
+   one section per page/view, current page first and marked,
+   each row label + chord with modifiers. Generated from the
+   one registry the bindings use (format and rules in
+   `docs/shortcuts.md`); working-but-unlisted or
+   listed-but-not-working is a bug, and a binding without a
+   registry entry fails checks. Holding Ctrl on web (Cmd in
+   native apps) reveals inline hints until released; no
+   permanent footer hints or badges at rest — hints live in
+   the list. Plain keys in context, modifier only for global
    actions or typing conflicts; single keys inert while typing
    except Escape.
 10. Keyboard per guidelines: j/k, Enter, Escape (one level),
-   `/`/Ctrl-K search on web, `?` help listing "Label (shortcut)",
+   `/`/Ctrl-K search on web, `?` list (Universal, then per page),
    focus never stolen by refresh, no traps, single-key bindings
    only outside text fields. Same key, same meaning, every app.
    Web app shortcuts are Ctrl chords; Cmd is never bound

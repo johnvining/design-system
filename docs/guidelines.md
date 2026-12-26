@@ -149,7 +149,7 @@ The header is one row inside the content column, never a card:
 - Prefer icons over text buttons in the header. Every icon button
   carries a tooltip and accessible label naming the action, plus
   its keyboard shortcut where one exists ("New note (n)"), and
-  appears in the `?` help under the same label. An icon whose
+  appears in the `?` list under the same label. An icon whose
   meaning is not obvious gets a short text label instead.
 - View options show their state (selected ground / aria-pressed);
   actions do not look selected after firing.
@@ -370,7 +370,7 @@ Drafted from existing practice; flagged items need review.
 ## Interaction
 
 - Keyboard first: j/k move, Enter opens, Escape backs out, `?`
-  shows shortcuts as "Label (shortcut)". Focus always visible.
+  opens the shortcut list (Universal, then per page). Focus always visible.
 - Background refresh is silent: merge by stable id, publish only
   on change, never move selection, scroll, focus, or drafts,
   no spinner, no layout shift. Where auto-refresh exists there
@@ -465,7 +465,7 @@ UI icons: thin line glyphs, same in every app. 16px box
 (`viewBox 0 0 16 16`), `fill: none`, `stroke: currentColor`,
 stroke width 1.4, round line caps and joins. No filled glyphs,
 no emoji, no per-app stroke or size variants. The button carries
-the label (`title` + `aria-label`, and the `?` help under the
+the label (`title` + `aria-label`, and the `?` list under the
 same label); the glyph itself is `aria-hidden`.
 
 The icon button is part of the spec, not app chrome (reference:
@@ -534,8 +534,14 @@ the same keys mean the same thing in every app:
 - `/` or Ctrl-K: search (web). `n` / `c`: new item (Cmd-N native only) where creation is
   the point. Ctrl-Enter: save/submit from a text field on web;
   plain Enter is a newline where text is the point.
-- `?`: shortcut help, listing every binding as "Label (shortcut)".
-  A shortcut that is not in the help does not exist.
+- `?`: the keyboard shortcuts list — one big list per app and
+  surface, Universal section first (including the cross-app
+  chords), then one section per page/view, each row the label
+  and its chord with modifiers. Generated from the same
+  registry the bindings use; a shortcut that works but is not
+  listed, or is listed but does not work, is a bug. Full spec
+  (structure, open/close per platform, registry format):
+  `docs/shortcuts.md`.
 - Focus is always visible and never stolen: refresh, toasts, and
   background sync must not move focus, selection, scroll, or a
   draft. Opening a surface focuses its primary field only when
@@ -545,14 +551,16 @@ the same keys mean the same thing in every app:
 - Single-key shortcuts fire only when not typing in a field.
   On web, modifier shortcuts are Ctrl chords; native apps
   may use Cmd for the same actions.
-- Every app has a shortcut display, never shown by default:
-  `?` opens a help overlay listing actions as
-  "Label (shortcut)", grouped, same layout and order in every
-  app; Escape closes it one level. No permanent footer hints
-  and no inline shortcut badges at rest.
+- Every app has the shortcut list, never shown by default:
+  `?` on web (Help menu Cmd-? on Mac, Cmd-? with a hardware
+  keyboard on iOS, plus a Help/Settings row there) opens one
+  list — Universal first, then per page/view, current page
+  marked — same layout and order in every app; Escape closes
+  it one level. No permanent footer hints and no inline
+  shortcut badges at rest; hints live in the list.
 - Holding the modifier key (Ctrl on web, Cmd in native
   apps) temporarily reveals inline shortcut hints on
-  controls; releasing hides them. The `?` overlay is the
+  controls; releasing hides them. The `?` list is the
   persistent-until-dismissed version of the same display.
 - Modifier rule: plain keys (j/k, Enter, Escape, `/`) for
   in-list/in-context navigation and actions when not typing;
@@ -672,7 +680,7 @@ margin list being visible:
   position, and drafts underneath do not move.
 - Hints hidden by default: no permanent Ctrl+O or
   Ctrl+Shift+O hint or badge at rest. They appear in the
-  `?` help as "Quick bar (Ctrl-O)" (where the app has its
+  `?` list as "Quick bar (Ctrl-O)" (where the app has its
   own) and "Go to app (Ctrl-Shift-O)" — where Ctrl+O falls
   back, help lists go to app on both chords — and in the
   modifier-hold hint reveal, like every other shortcut.
