@@ -44,6 +44,7 @@ for (const [group, entries] of [["weight", tokens.font.weight], ["leading", toke
 }
 // Version pin agrees everywhere.
 if (!swift.includes(`version = "${pkg.version}"`)) bad(`DesignTokens.swift version != package.json ${pkg.version}`);
+if (!css.includes(`design-system v${pkg.version} tokens`)) bad(`tokens.css version stamp != package.json ${pkg.version}`);
 if (!examples.includes(`v${pkg.version}`)) bad(`examples/index.html missing v${pkg.version}`);
 // Appearance is OS-only: no stored-theme machinery anywhere.
 if (/data-theme/.test(css.replace(/no data-theme[^\n]*/g, ""))) bad("tokens.css ships data-theme override");

@@ -45,10 +45,13 @@ marker, no local copies (contract: `docs/app-nav.md`).
 
 ## Use in an app
 
-Copy or vendor `tokens/tokens.css` (web) / `tokens/DesignTokens.swift`
-(native, whole file, never edited locally), pin the version from
-`package.json` (`DS.version` in the vendored file must match), and read
-`skills/apply-design-system/SKILL.md` before adding a surface.
+Vendor `tokens/tokens.css` (web) / `tokens/DesignTokens.swift`
+(native, whole file, never edited locally) under the one vendoring
+contract: a `design-system.json` pin (version + file map) in the
+app, the vendored `scripts/design-system-sync.mjs` to sync it, and
+`--check` in the app's checks so drift fails loudly
+(`docs/vendoring.md`). Read `skills/apply-design-system/SKILL.md`
+before adding a surface.
 Do not invent near-miss values: if a value is not a token, either it
 is wrong or the token set needs a deliberate addition (see
 `skills/extend-design-system/SKILL.md`).
