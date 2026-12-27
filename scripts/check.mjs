@@ -52,6 +52,14 @@ for (const meta of ['name="color-scheme" content="light dark"', 'name="theme-col
   if (!examples.includes(meta)) bad(`examples missing meta ${meta}`);
 // No priority feature in reference components or examples.
 if (/\.pri-|class="[^"]*priority/i.test(components + examples)) bad("priority component/example present");
+// Login is password-only: no username field in the standard form
+// (multi-account exception lives in docs/server-url.md prose).
+const serverUrl = readFileSync("docs/server-url.md", "utf8");
+const guidelines = readFileSync("docs/guidelines.md", "utf8");
+if (!/password-only/i.test(serverUrl)) bad("server-url.md missing password-only login");
+if (!/multiple accounts/i.test(serverUrl)) bad("server-url.md missing multi-account exception");
+if (/username and password|username, password/i.test(serverUrl + guidelines + examples))
+  bad("standard login form teaches a username field");
 // Components: tokens only.
 const rawHex = components.match(/#[0-9a-fA-F]{3,8}\b/g);
 if (rawHex) bad("components.css raw hex: " + rawHex);

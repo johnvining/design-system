@@ -50,7 +50,7 @@ Settings on iOS. One grouped form, same order everywhere:
 - Base URL field
 - Port override field, placeholder showing the default port
 - Resolved URL, muted mono, updating as fields change
-- Username and password (login, below)
+- Password only (login, below) — no username field
 - **Test Connection** and **Reset to Default** buttons
 - Inline error text under the field that is wrong
 
@@ -79,12 +79,26 @@ only destructive action on the screen.
 
 ## Login
 
-One standardized login, same form and words in every app:
+One standardized login, same form and words in every app, web,
+Mac, and iOS. Where a server requires login, it is password-only:
+no username field in any app.
 
-- Username and password fields under the server fields, one
-  **Sign In** button, **Sign Out** when signed in, signed-in name
-  shown muted. Password field is a secure field with the platform
+- Password field under the server fields, one **Sign In** button,
+  **Sign Out** when signed in, signed-in state shown muted.
+  Password field is a secure field with the platform
   password-manager affordance.
+- If the server API needs a username value, the client supplies
+  the server's one fixed account username internally. It is never
+  user input, never shown as an editable field, and any stored
+  username preference from an older version is deleted on upgrade,
+  like a stored token.
+- The only exception: a server with multiple accounts the user
+  must choose between. Then username plus password, identical on
+  web, Mac, and iOS.
+- App Review demo-account information, if ever needed, goes in
+  App Store Connect review information and notes, noting the login
+  is password-only. It is not a reason to add a username field to
+  the app.
 - The session credential the server returns (cookie or session token)
   is stored in the Keychain, never in user defaults, never logged,
   never shown. The password itself is not stored.
@@ -132,5 +146,6 @@ with default port works; explicit base-URL port works; override
 beats both; invalid input is rejected without breaking the saved
 config; Reset restores unconfigured-plus-default; Test Connection
 reports success and each failure correctly; sign-in persists in
-Keychain across relaunch; a codebase search shows no hardcoded
-bypass.
+Keychain across relaunch; the login form is password-only, with no
+username field outside the multi-account exception; a codebase
+search shows no hardcoded bypass.
