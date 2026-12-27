@@ -87,7 +87,7 @@ description: Build or change any app surface (web, iOS, Mac) using the shared to
    quick app navigation (go to app) — the eleven in
    cross-app order (home, commonplace, read later, timer,
    edition, writing,
-   not busy, daily, nutrition, loose ends, dashboard),
+   intention, daily, nutrition, loose ends, dashboard),
    current listed and marked; an app built for someone else
    is not listed and shows no quick app navigation itself,
    on either chord. Where an app in the eleven has no app

@@ -105,7 +105,7 @@ Four roles, no others.
   when the viewport is wide enough to have one (≥1540px).
   Every surface lists all eleven, itself included and marked
   current, in this order: home, commonplace, read later,
-  timer, edition, writing, not busy, daily, nutrition, loose ends, dashboard.
+  timer, edition, writing, intention, daily, nutrition, loose ends, dashboard.
   The list is a vertical stack in the right margin, never a
   horizontal row along the top. A new surface
   is added to every list in the same change that ships it.
@@ -647,7 +647,7 @@ margin list being visible:
 - Quick app navigation contents: navigate to the other
   properties. The list is the same eleven, in the same exact
   order as the cross-app links — home, commonplace, read later,
-  timer, edition, writing, not busy, daily, nutrition, loose ends,
+  timer, edition, writing, intention, daily, nutrition, loose ends,
   dashboard — with the current property listed and marked
   current, never omitted. Same list, order, and behavior on
   every surface; a new surface is added to every app's

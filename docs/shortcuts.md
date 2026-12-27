@@ -59,7 +59,7 @@ own app-specific quick bar, where the app has one.
 Ctrl+Shift+O always opens quick app navigation (go to
 app), same on every web surface in the set: the eleven
 properties in the cross-app order (home, commonplace, read later,
-timer, edition, writing, not busy, daily, nutrition, loose ends,
+timer, edition, writing, intention, daily, nutrition, loose ends,
 dashboard), current listed and marked; an app built for
 someone else is not listed and shows no quick app
 navigation itself, on either chord. Where an app in the
