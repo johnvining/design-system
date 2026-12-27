@@ -103,13 +103,17 @@ Four roles, no others.
   Native windows below.
 - Brand lowercase. Cross-app links sit in the right margin only
   when the viewport is wide enough to have one (≥1540px).
-  Every surface lists all eleven, itself included and marked
-  current, in this order: home, commonplace, read later,
+  Every surface lists all twelve, itself included and marked
+  current, in this order: home, handoff, commonplace, read later,
   timer, edition, writing, intention, daily, nutrition, loose ends, dashboard.
   The list is a vertical stack in the right margin, never a
   horizontal row along the top. A new surface
-  is added to every list in the same change that ships it.
-  The same eleven, in the same order, are the quick app
+  is added to the one registry (`model/app-nav.mjs`) in the same
+  change that ships it; no app keeps a local copy of the list.
+  Both renderings come from the shared embed (`embed/app-nav.js`,
+  loaded with the surface's `data-current` marker; contract in
+  `docs/app-nav.md`).
+  The same twelve, in the same order, are the quick app
   navigation's contents on every web surface, at any
   viewport width: Ctrl+Shift+O, and Ctrl+O where the app
   has no quick bar of its own (see Quick bars).
@@ -639,7 +643,7 @@ margin list being visible:
 
 - Ctrl+O opens the app's own app-specific quick bar, where
   the app has one. Ctrl+Shift+O always opens quick app
-  navigation. Where an app in the eleven has no app quick
+  navigation. Where an app in the twelve has no app quick
   bar of its own, Ctrl+O falls back to quick app
   navigation, so Ctrl+O always opens something there.
   Both chords work on every platform, including while
@@ -647,8 +651,8 @@ margin list being visible:
   accepting a dialog). Never Cmd+O or Cmd+Shift+O: Cmd+O
   is the browser's open-file chord and stays the browser's.
 - Quick app navigation contents: navigate to the other
-  properties. The list is the same eleven, in the same exact
-  order as the cross-app links — home, commonplace, read later,
+  properties. The list is the same twelve, in the same exact
+  order as the cross-app links — home, handoff, commonplace, read later,
   timer, edition, writing, intention, daily, nutrition, loose ends,
   dashboard — with the current property listed and marked
   current, never omitted. Same list, order, and behavior on
@@ -659,8 +663,10 @@ margin list being visible:
   quick app navigation itself, on either chord (the Ctrl+O
   fallback does not apply there).
 - Entry URLs are runtime-built from the current host, never
-  hardcoded: no hostnames or ports in code, so the same build
-  works wherever it is served. Entries are plain anchors with
+  hardcoded: no hostname in code anywhere, and other apps'
+  default ports only as hostname-relative suffixes in the one
+  registry (`model/app-nav.mjs`), so the same build works
+  wherever it is served. Entries are plain anchors with
   real hrefs, so Cmd+click (Ctrl+click off Mac) opens a
   background tab untouched, per the link rule above.
 - Either bar opens as a fixed overlay with a filter input

@@ -28,8 +28,8 @@ the destructive action is the dialog's sole primary action.
 | Escape | Back out one level | Everywhere | plain | always active |
 | / | Search | App-wide | plain | inert typing |
 | Ctrl-K | Search / command bar | App-wide (web) | ctrl, never Cmd-K | active |
-| Ctrl-O | App quick bar (the app's own, where it has one); falls back to quick app navigation where it has none | Every web surface in the eleven | ctrl, never Cmd-O | active, incl. typing |
-| Ctrl-Shift-O | Quick app navigation (go to app: navigate to other properties) | Every web surface in the eleven | ctrl+shift, never Cmd-Shift-O | active, incl. typing |
+| Ctrl-O | App quick bar (the app's own, where it has one); falls back to quick app navigation where it has none | Every web surface in the twelve | ctrl, never Cmd-O | active, incl. typing |
+| Ctrl-Shift-O | Quick app navigation (go to app: navigate to other properties) | Every web surface in the twelve | ctrl+shift, never Cmd-Shift-O | active, incl. typing |
 | ? | Keyboard shortcuts list (Universal, then per page) | App-wide | plain | inert typing |
 | Ctrl-A | Accept dialog (any) | Modal/dialog/overlay | ctrl only, never Cmd-A | accepts even in text fields, overriding select-all; Cmd-A stays native select-all; destructive only if sole primary action |
 | n / c | New item | Where creation is the point | plain | inert typing |
@@ -57,13 +57,13 @@ preventDefaults, or reroutes a Cmd/Ctrl-click on a link.
 Two quick bars, never conflated. Ctrl+O opens the app's
 own app-specific quick bar, where the app has one.
 Ctrl+Shift+O always opens quick app navigation (go to
-app), same on every web surface in the set: the eleven
-properties in the cross-app order (home, commonplace, read later,
+app), same on every web surface in the set: the twelve
+properties in the cross-app order (home, handoff, commonplace, read later,
 timer, edition, writing, intention, daily, nutrition, loose ends,
 dashboard), current listed and marked; an app built for
 someone else is not listed and shows no quick app
 navigation itself, on either chord. Where an app in the
-eleven has no app quick bar of its own, Ctrl+O falls back to
+twelve has no app quick bar of its own, Ctrl+O falls back to
 quick app navigation, so Ctrl+O always opens something
 there. Both bars: filter input focused on open, typing
 filters, Up/Down wrap, Enter same tab, Ctrl+Enter

@@ -33,6 +33,7 @@ body { margin: 0; background: var(--background); color: var(--ink);
     right: var(--space-xl); font-size: var(--text-sm); }
   .app-links a { color: var(--muted); text-decoration: none; padding: 3px 8px; border-radius: var(--radius-button); }
   .app-links a:hover { background: var(--hover); color: var(--ink); }
+  .app-links a[aria-current] { color: var(--ink); font-weight: var(--weight-semibold); }
 }
 
 /* Labels and detail: one role everywhere. */

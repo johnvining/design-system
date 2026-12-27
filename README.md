@@ -19,7 +19,11 @@ server URL and login model, with reference logic in
 shortcut registry and the one shortcut list every app/surface
 shows — Universal first, then per page — generated from the same
 registry as the bindings, reference logic in
-`model/shortcut-registry.mjs`).
+`model/shortcut-registry.mjs`). Cross-app navigation: one
+canonical list (`model/app-nav.mjs`) served to every web app as
+the shared embed `embed/app-nav.js` — right-margin app-links
+stack plus Ctrl+Shift+O go-to bar, loaded with a `data-current`
+marker, no local copies (contract: `docs/app-nav.md`).
 
 ## Principles
 
