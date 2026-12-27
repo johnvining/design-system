@@ -52,6 +52,26 @@ per-app sync script or hand-maintained copy. Native apps vendor
 `tokens/DesignTokens.swift` whole under the same pin; the file
 carries its version (`DS.version`) and is never edited locally.
 
+## Checking drift across apps
+
+From this repo, against any set of app checkouts:
+
+```sh
+node scripts/check-drift.mjs <app-dir> [<app-dir> ...]
+```
+
+Per app it reports the pin vs the canonical version, byte-compare
+drift for every vendored file (tokens, the app-nav embed, the
+shortcut-registry model — whatever the pin lists), a hand-copied
+app-nav destination list outside the vendored embed, and any
+username or client-token field in a vendored file (neither may
+exist; login is password-only where a server has login, and no
+login fields where it does not). It exits 1 if any app has
+drifted and modifies nothing. Shortcut lists stay honest the same
+way: bindings and the Universal-first list are generated from the
+one registry per app, with the cross-app entries taken verbatim
+from `CROSS_APP_SHORTCUTS` (`docs/shortcuts.md`).
+
 Version rules are in `docs/guidelines.md`: patch = token value
 tweak, apps take it blindly; minor = additive, sync and skim;
 major = rename/removal or rule reversal, audit before adopting.

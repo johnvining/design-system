@@ -1,5 +1,5 @@
 import assert from "node:assert";
-import { chordId, formatChord, validateRegistry, groupShortcuts } from "../model/shortcut-registry.mjs";
+import { chordId, formatChord, validateRegistry, groupShortcuts, CROSS_APP_SHORTCUTS } from "../model/shortcut-registry.mjs";
 
 const registry = {
   pages: [
@@ -50,4 +50,10 @@ assert.ok(bad([
 assert.ok(bad([
   { id: "x", label: "", chord: { key: "", modifiers: ["hyper"] }, scope: "universal", surfaces: [] },
 ]).length >= 3);
+// Canonical cross-app entries validate and group Universal-first.
+assert.deepEqual(validateRegistry({ pages: [], entries: CROSS_APP_SHORTCUTS }), []);
+assert.deepEqual(CROSS_APP_SHORTCUTS.map((e) => formatChord(e.chord)), ["Ctrl-O", "Ctrl-Shift-O"]);
+assert.deepEqual(groupShortcuts({ pages: registry.pages, entries: [...CROSS_APP_SHORTCUTS, ...registry.entries.slice(2)] },
+  { surface: "web", currentPage: "list" })[0].entries.map((e) => e.id),
+  ["quick-bar", "go-to-app"]);
 console.log("shortcut-registry tests pass");

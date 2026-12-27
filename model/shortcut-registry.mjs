@@ -103,3 +103,23 @@ export function groupShortcuts({ pages = [], entries = [] } = {}, { surface, cur
     ...orderedPages.map((p) => section(p.id, p.title, p.id === currentPage)),
   ].filter((s) => s.entries.length > 0);
 }
+
+// The canonical cross-app entries: every web surface in the set
+// registers exactly these (same ids, labels, chords) in its
+// Universal section, so the shortcut list and the bindings for the
+// quick bar and go-to bar cannot drift between apps. Apps spread
+// this into their registry entries and register handlers under the
+// same ids; where an app has no quick bar of its own, its
+// quick-bar handler opens quick app navigation instead and the
+// label says so in that app's list. An app outside the cross-app
+// set registers neither entry.
+export const CROSS_APP_SHORTCUTS = Object.freeze([
+  Object.freeze({ id: "quick-bar", label: "Quick bar",
+    chord: Object.freeze({ key: "O", modifiers: Object.freeze(["ctrl"]) }),
+    scope: "universal", surfaces: Object.freeze(["web"]),
+    crossApp: true, typingGuard: "active" }),
+  Object.freeze({ id: "go-to-app", label: "Go to app",
+    chord: Object.freeze({ key: "O", modifiers: Object.freeze(["ctrl", "shift"]) }),
+    scope: "universal", surfaces: Object.freeze(["web"]),
+    crossApp: true, typingGuard: "active" }),
+]);

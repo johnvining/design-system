@@ -1,4 +1,7 @@
 import { readFileSync } from "node:fs";
+import { APP_NAV, validateAppNav } from "../model/app-nav.mjs";
+import { CROSS_APP_SHORTCUTS, formatChord, validateRegistry } from "../model/shortcut-registry.mjs";
+import { renderAppNavEmbed } from "./build-app-nav-embed.mjs";
 const tokens = JSON.parse(readFileSync("tokens/tokens.json", "utf8"));
 const css = readFileSync("tokens/tokens.css", "utf8");
 const swift = readFileSync("tokens/DesignTokens.swift", "utf8");
@@ -71,5 +74,33 @@ for (const needle of ["## The shortcut list", "### Registry format", "Universal"
   if (!shortcuts.includes(needle)) bad(`docs/shortcuts.md missing ${needle}`);
 if (!components.includes(".shortcut-list")) bad("components.css missing .shortcut-list");
 if (!examples.includes("data-shortcut-list")) bad("examples missing shortcut-list sample");
+// App nav: one registry, generated embed, docs in the same order.
+// The private family app is excluded by construction: the registry
+// is exactly the twelve, and a local list anywhere is drift
+// (scripts/check-drift.mjs scans apps for one).
+for (const e of validateAppNav()) bad(`app-nav registry: ${e}`);
+const embed = readFileSync("embed/app-nav.js", "utf8");
+if (embed !== renderAppNavEmbed()) bad("embed/app-nav.js stale; run node scripts/build-app-nav-embed.mjs");
+if (/data-token|name="username"/i.test(embed)) bad("embed carries a username/token field");
+const labelOrder = APP_NAV.map((e) => e.label).join(", ");
+for (const [name, text] of [["docs/app-nav.md", readFileSync("docs/app-nav.md", "utf8")],
+                            ["docs/guidelines.md", guidelines],
+                            ["docs/shortcuts.md", shortcuts]]) {
+  const flat = text.replace(/\s+/g, " ");
+  // The order may wrap across lines; check the label sequence.
+  let at = -1, ordered = true;
+  for (const label of APP_NAV.map((e) => e.label)) {
+    const next = flat.indexOf(label, at + 1);
+    if (next === -1) { ordered = false; break; }
+    at = next;
+  }
+  if (!ordered) bad(`${name} does not list app-nav destinations in registry order (${labelOrder})`);
+}
+if (!examples.includes('src="../embed/app-nav.js"')) bad("examples missing app-nav embed demo");
+// Cross-app shortcut entries: canonical, Universal, Ctrl chords.
+for (const e of validateRegistry({ pages: [], entries: CROSS_APP_SHORTCUTS }))
+  bad(`cross-app shortcuts: ${e}`);
+if (CROSS_APP_SHORTCUTS.map((e) => formatChord(e.chord)).join() !== "Ctrl-O,Ctrl-Shift-O")
+  bad("cross-app shortcuts must be Ctrl-O (quick bar) and Ctrl-Shift-O (go to app)");
 console.log(fail ? `${fail} check failures` : "design-system checks pass");
 process.exit(fail ? 1 : 0);

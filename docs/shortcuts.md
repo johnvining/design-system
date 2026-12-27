@@ -196,6 +196,16 @@ a binding without a registry entry fails the app's checks.
 }
 ```
 
+The cross-app entries are not re-typed per app: every web
+surface in the set registers `CROSS_APP_SHORTCUTS` from
+`model/shortcut-registry.mjs` verbatim — `quick-bar` (Ctrl-O) and
+`go-to-app` (Ctrl-Shift-O), Universal, cross-app — and registers
+its handlers under those ids, so list and bindings for both bars
+are the same everywhere. An app outside the set registers
+neither. Drift between an app's vendored registries and the
+canonical ones is caught by `scripts/check-drift.mjs` (see
+`docs/vendoring.md`).
+
 Rules the registry enforces (reference logic and contract
 tests: `model/shortcut-registry.mjs`,
 `scripts/shortcut-registry.test.mjs`; native mirrors the

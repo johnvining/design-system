@@ -24,6 +24,8 @@ canonical list (`model/app-nav.mjs`) served to every web app as
 the shared embed `embed/app-nav.js` — right-margin app-links
 stack plus Ctrl+Shift+O go-to bar, loaded with a `data-current`
 marker, no local copies (contract: `docs/app-nav.md`).
+Vendored copies are pinned and drift-checked
+(`docs/vendoring.md`; across apps: `scripts/check-drift.mjs`).
 
 ## Principles
 

@@ -1,11 +1,12 @@
 {
   "name": "design-system",
-  "version": "0.44.0",
+  "version": "0.45.0",
   "private": true,
   "description": "Tokens, components, and semantic design skills for a family of small apps",
   "scripts": {
     "check": "node scripts/check.mjs",
-    "test": "node scripts/server-url.test.mjs && node scripts/shortcut-registry.test.mjs && node scripts/app-nav.test.mjs && node scripts/design-system-sync.test.mjs && node scripts/check.mjs",
-    "build:embed": "node scripts/build-app-nav-embed.mjs"
+    "test": "node scripts/server-url.test.mjs && node scripts/shortcut-registry.test.mjs && node scripts/app-nav.test.mjs && node scripts/design-system-sync.test.mjs && node scripts/check-drift.test.mjs && node scripts/check.mjs",
+    "build:embed": "node scripts/build-app-nav-embed.mjs",
+    "check:drift": "node scripts/check-drift.mjs"
   }
 }
