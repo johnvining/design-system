@@ -1,5 +1,5 @@
 {
-  "version": "0.47.0",
+  "version": "0.48.0",
   "parameters": [
     {
       "name": "defaultPort",
@@ -30,7 +30,7 @@
     {
       "path": "examples/native/Sources/DesignSystemExample/DesignTokens.swift",
       "vendorFrom": "tokens/DesignTokens.swift",
-      "sha256": "9295ca37f044f5d83ff596aea0fe3acf8227e3ebeaa92a76144b4cdb0fff0a02"
+      "sha256": "6e7be069f7ac0c11ef981352835366a43f3a3dca7d2aab34cedc59f13dfe4ffb"
     },
     {
       "path": "examples/native/Sources/DesignSystemExample/ServerConfig.swift",

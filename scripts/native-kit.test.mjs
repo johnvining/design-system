@@ -72,6 +72,27 @@ try {
   try { execFileSync("node", [script, "--check", "--root", app, "--from", root], { stdio: "pipe" }); }
   catch (e) { code = e.status; }
   eq(code, 1, "CLI --check exits 1 on an edited vendored file");
+
+  // The same proof inside an iOS app repo (#14): an app with
+  // an iOS target vendors the kit under its Apps/<App>IOS
+  // layout; the check passes, then a local edit to the
+  // vendored ShortcutList fails it and names the file.
+  const iosApp = join(base, "ExampleIOSApp");
+  mkdirSync(join(iosApp, "native", "Apps", "ExampleIOS"), { recursive: true });
+  const iosFiles = {};
+  for (const f of KIT_FILES) iosFiles[`native/Sources/Kit/${f.path.split("/").pop()}`] = f.vendorFrom;
+  writeFileSync(join(iosApp, "design-system.json"),
+    JSON.stringify({ version: "0.0.1", files: iosFiles }, null, 2) + "\n");
+  let ri = syncDesignSystem({ root: iosApp, from: root });
+  eq(ri.results.every((x) => x.status === "synced"), true, "iOS app sync vendors every kit file");
+  ri = syncDesignSystem({ root: iosApp, from: root, check: true });
+  eq(ri.drift, false, "iOS app vendored kit passes the drift check");
+  const iosVendored = join(iosApp, "native/Sources/Kit/ShortcutList.swift");
+  writeFileSync(iosVendored, readFileSync(iosVendored, "utf8") + "// local tweak\n");
+  ri = syncDesignSystem({ root: iosApp, from: root, check: true });
+  eq(ri.drift, true, "iOS app hand-edited vendored file is drift");
+  eq(ri.results.find((x) => x.dest === "native/Sources/Kit/ShortcutList.swift")?.status, "differs",
+     "iOS edited file is named");
 } finally {
   rmSync(base, { recursive: true, force: true });
 }

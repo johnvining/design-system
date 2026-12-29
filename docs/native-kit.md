@@ -139,6 +139,30 @@ An app moving to this kit version:
 6. Render the gallery and the app in light and dark, narrow and
    wide, and compare against the table above before reporting done.
 
+## iOS adoption and verification (#14)
+
+The same kit, verified for iOS. An iOS app adopting the kit:
+
+1. Vendors exactly the files in the adoption checklist above
+   through its `design-system.json` pin — tokens, server config,
+   settings form, keyboard hints, shortcut list, app navigation
+   — and passes only the documented parameters (`defaultPort`,
+   `currentAppId`, runtime server host/scheme, and `login` only
+   where the server has password login).
+2. Renders `ShortcutListView` and `AppDestinationPicker` from
+   the shared registries; the picker marks/excludes the running
+   app by `currentAppId`, and an app outside the registry shows
+   no picker and appears in no list. The private family app
+   stays out of every navigation list.
+3. Verifies: the reference kit (`examples/native`) compiles
+   for the iOS Simulator (`xcodebuild -scheme
+   DesignSystemNativeExample -destination 'generic/platform=iOS
+   Simulator'`); the vendored sync `--check` runs in the iOS
+   app repo and exits 1 naming any hand-edited vendored file
+   (`scripts/native-kit.test.mjs` proves this against an iOS
+   app fixture); and the gallery plus the app render in light
+   and dark, narrow and wide.
+
 Intentionally not provided: a theme toggle, a priority component, a
 native accent-bar row, per-app token variants, and any credential or
 token field. If an app seems to need one, the kit or the app design
