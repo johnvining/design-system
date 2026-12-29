@@ -39,6 +39,12 @@ export const KIT_PARAMETERS = [
     rule: "The app's one documented default port; the only port literal allowed in the app target.",
   },
   {
+    name: "login",
+    type: "ServerSettingsForm.Login?",
+    where: "ServerSettingsForm(initial:test:onSave:onReset:login:)",
+    rule: "Password-only login wiring, passed only when the app's server has login; nil hides the section. No username or token value ever passes through a vendored file.",
+  },
+  {
     name: "currentAppId",
     type: "String",
     where: "AppDestinationPicker(currentAppId:hostname:scheme:)",

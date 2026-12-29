@@ -25,8 +25,11 @@ export function resolveServerConfig({ baseUrl = "", portOverride = "", defaultPo
     return { ok: false, configured: false, errors: errors.length ? errors : ["base URL is empty"], url: null, port: null, portSource: null };
   }
 
+  // A pasted bare host (no scheme) assumes https, so copying just
+  // a host name from another app or a browser works.
+  const withScheme = rawBase.includes("://") ? rawBase : `https://${rawBase}`;
   let parsed;
-  try { parsed = new URL(rawBase); } catch { errors.push("base URL is not a valid URL"); }
+  try { parsed = new URL(withScheme); } catch { errors.push("base URL is not a valid URL"); }
   if (parsed) {
     if (!["http:", "https:"].includes(parsed.protocol)) errors.push("base URL scheme must be http or https");
     if (!parsed.hostname) errors.push("base URL needs a host");

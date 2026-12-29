@@ -2,29 +2,54 @@ import SwiftUI
 
 /// The one settings form every app shows (design-system
 /// `docs/server-url.md`): base URL + optional port override,
-/// derived-port line, inline validation, Test Connection, Reset
-/// to Default. No token field, ever. Apps vendor this shape and
+/// derived-port line, inline validation, identity-verifying
+/// Test Connection, Reset to Default, and — only where the
+/// server has login — a password-only section. No username
+/// field and no token field, ever. Apps vendor this shape and
 /// wire `test`/`onSave` to their own client; the draft never
 /// retargets the live client before Save.
 public struct ServerSettingsForm: View {
+    /// Password-only login wiring for servers that require it.
+    /// Pass `nil` (the default) for a server with no login: the
+    /// section is hidden entirely, never shown disabled. There
+    /// is no username field and no token field, ever.
+    public struct Login {
+        public var isSignedIn: Bool
+        /// Sign in with the entered password.
+        public var onSignIn: (String) -> Void
+        public var onSignOut: () -> Void
+
+        public init(isSignedIn: Bool,
+                    onSignIn: @escaping (String) -> Void,
+                    onSignOut: @escaping () -> Void) {
+            self.isSignedIn = isSignedIn
+            self.onSignIn = onSignIn
+            self.onSignOut = onSignOut
+        }
+    }
+
     @State private var base: String
     @State private var portOverride: String
-    @State private var testResult: String?
+    @State private var password = ""
+    @State private var testOutcome: ConnectionTestOutcome?
     @State private var testing = false
     @State private var confirmingReset = false
 
     private let defaultPort: Int?
-    /// Reachability probe against the *draft* origin; any HTTP
-    /// answer (including 401) proves reachability.
+    /// Identity-verifying probe against the *draft* origin: it
+    /// reports `.verified` only for this service's own health
+    /// answer, never "Connected" on any HTTP response.
     private let test: (URL) async -> ConnectionTestOutcome
     private let onSave: (ServerURLConfig) -> Void
     private let onReset: () -> Void
+    private let login: Login?
 
     public init(
         initial: ServerURLConfig,
         test: @escaping (URL) async -> ConnectionTestOutcome,
         onSave: @escaping (ServerURLConfig) -> Void,
-        onReset: @escaping () -> Void
+        onReset: @escaping () -> Void,
+        login: Login? = nil
     ) {
         _base = State(initialValue: initial.base)
         _portOverride = State(initialValue: initial.portOverride)
@@ -32,6 +57,7 @@ public struct ServerSettingsForm: View {
         self.test = test
         self.onSave = onSave
         self.onReset = onReset
+        self.login = login
     }
 
     private var draft: ServerURLConfig {
@@ -59,7 +85,7 @@ public struct ServerSettingsForm: View {
                     #endif
                 switch draft.resolve() {
                 case .success(let resolved):
-                    Text("Port \(resolved.effectivePort) · \(resolved.origin.absoluteString)")
+                    Text("Port \(resolved.effectivePort) from \(resolved.portSource) · \(resolved.baseURL.absoluteString)")
                         .font(.system(size: DS.Text.xs, design: .monospaced))
                         .foregroundStyle(DS.Color.muted)
                 case .failure(let problem) where draft.isConfigured:
@@ -73,9 +99,9 @@ public struct ServerSettingsForm: View {
                     Button(testing ? "Testing…" : "Test connection") {
                         guard let resolved = draft.resolved else { return }
                         testing = true
-                        testResult = nil
+                        testOutcome = nil
                         Task {
-                            testResult = await test(resolved.origin).message
+                            testOutcome = await test(resolved.baseURL)
                             testing = false
                         }
                     }
@@ -85,10 +111,37 @@ public struct ServerSettingsForm: View {
                     Button("Save") { onSave(draft) }
                         .disabled(draft.resolved == nil)
                 }
-                if let testResult {
-                    Text(testResult)
+                if let testOutcome {
+                    // Failure text is not muted.
+                    Text(testOutcome.message)
                         .font(.system(size: DS.Text.xs))
-                        .foregroundStyle(DS.Color.muted)
+                        .foregroundStyle(testOutcome.isFailure
+                                         ? DS.Color.danger : DS.Color.muted)
+                }
+            }
+            if let login {
+                Section("Login") {
+                    if login.isSignedIn {
+                        Text("Signed in.")
+                            .font(.system(size: DS.Text.xs))
+                            .foregroundStyle(DS.Color.muted)
+                        Button("Sign Out") {
+                            password = ""
+                            login.onSignOut()
+                        }
+                    } else {
+                        SecureField("Password", text: $password)
+                            .textContentType(.password)
+                            .autocorrectionDisabled()
+                            #if os(iOS)
+                            .textInputAutocapitalization(.never)
+                            #endif
+                        Button("Sign In") {
+                            login.onSignIn(password)
+                            password = ""
+                        }
+                        .disabled(password.isEmpty)
+                    }
                 }
             }
         }
@@ -99,7 +152,8 @@ public struct ServerSettingsForm: View {
             Button("Reset", role: .destructive) {
                 base = ""
                 portOverride = ""
-                testResult = nil
+                password = ""
+                testOutcome = nil
                 onReset()
             }
         }

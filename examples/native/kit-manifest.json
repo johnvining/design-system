@@ -1,11 +1,17 @@
 {
-  "version": "0.46.0",
+  "version": "0.47.0",
   "parameters": [
     {
       "name": "defaultPort",
       "type": "Int?",
       "where": "ServerURLConfig(base:portOverride:defaultPort:) and ServerSettingsForm(initial:)",
       "rule": "The app's one documented default port; the only port literal allowed in the app target."
+    },
+    {
+      "name": "login",
+      "type": "ServerSettingsForm.Login?",
+      "where": "ServerSettingsForm(initial:test:onSave:onReset:login:)",
+      "rule": "Password-only login wiring, passed only when the app's server has login; nil hides the section. No username or token value ever passes through a vendored file."
     },
     {
       "name": "currentAppId",
@@ -24,17 +30,17 @@
     {
       "path": "examples/native/Sources/DesignSystemExample/DesignTokens.swift",
       "vendorFrom": "tokens/DesignTokens.swift",
-      "sha256": "87c349b2ec26bd8e42098d08f0c44ab69e35221c5c8ab0831d25d1725905d8aa"
+      "sha256": "9295ca37f044f5d83ff596aea0fe3acf8227e3ebeaa92a76144b4cdb0fff0a02"
     },
     {
       "path": "examples/native/Sources/DesignSystemExample/ServerConfig.swift",
       "vendorFrom": "examples/native/Sources/DesignSystemExample/ServerConfig.swift",
-      "sha256": "f9b89c0e640a059434e04dac883acf9449cb169bb0986035afa11c4a011e19b2"
+      "sha256": "5e1fa276dc261f1cc47aa5899897dd2d79e8f1b6c5679e614d5707c811e48c34"
     },
     {
       "path": "examples/native/Sources/DesignSystemExample/ServerSettingsForm.swift",
       "vendorFrom": "examples/native/Sources/DesignSystemExample/ServerSettingsForm.swift",
-      "sha256": "4bcea4569a5c1188d32d89c7dc90eae4958f95302b9a01ea8768663e56404518"
+      "sha256": "1fd258b825bb2e8035fe2b1e208cf85cbb2b3a6995000c55186d25ca05dd1f54"
     },
     {
       "path": "examples/native/Sources/DesignSystemExample/KeyboardHints.swift",

@@ -6,6 +6,12 @@ assert.equal(resolveServerConfig({ ...d }).configured, false);
 // Custom base, default port.
 let c = resolveServerConfig({ baseUrl: "https://server.example.com/", ...d });
 assert.deepEqual([c.ok, c.url, c.portSource], [true, "https://server.example.com:8443", "default"]);
+// A pasted bare host assumes https and the app default port.
+c = resolveServerConfig({ baseUrl: "server.example.com", ...d });
+assert.deepEqual([c.ok, c.url, c.port, c.portSource], [true, "https://server.example.com:8443", 8443, "default"]);
+// A bare host with an explicit port keeps that port.
+c = resolveServerConfig({ baseUrl: "server.example.com:9000", ...d });
+assert.deepEqual([c.ok, c.url, c.port, c.portSource], [true, "https://server.example.com:9000", 9000, "base-url"]);
 // Explicit port in base URL beats default.
 c = resolveServerConfig({ baseUrl: "https://server.example.com:9000", ...d });
 assert.deepEqual([c.port, c.portSource], [9000, "base-url"]);
@@ -17,7 +23,6 @@ c = resolveServerConfig({ baseUrl: "http://server.example.com/app/", ...d });
 assert.equal(joinServerPath(c, "/api/items"), "http://server.example.com:8443/app/api/items");
 // Invalid input rejected, no partial config to save over a working one.
 for (const bad of [
-  { baseUrl: "server.example.com" },
   { baseUrl: "ftp://server.example.com" },
   { baseUrl: "https://user:pass@server.example.com" },
   { baseUrl: "https://server.example.com?x=1" },
