@@ -16,6 +16,10 @@ description: Build or change any app surface (web, iOS, Mac) using the shared to
    No raw hex, no raw px font sizes, no near-miss values.
 4. Header confined to the 1180px column, never a card: lowercase
    brand (15/600) + system details (counts, muted tabular) left;
+   app name lowercase in brand, tab title, manifest, and native
+   display name; distinct light/dark favicon pair via
+   `prefers-color-scheme` media on the icon link tags, no PNG
+   icon link beside the SVG;
    global view actions only on the right (whole-site scope, no
    icon cap, no per-list/per-item controls), icons preferred,
    each with tooltip/label and shortcut where one exists.
