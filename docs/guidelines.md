@@ -524,6 +524,28 @@ the wrong scheme. Every web page declares
 values. Every color token has a dark value; surfaces stay
 distinct from the page ground.
 
+App names are lowercase everywhere they name the app: header
+brand, browser tab title (dynamic prefixes keep their form, as
+in a running timer's `9:10 · commonplace`), web manifest
+`name`/`short_name`, and native display name and in-app brand.
+Prose about the product is not a title and keeps its case.
+
+Every web surface has its own favicon glyph on the icon tokens
+(`--icon-background` / `--icon-surface` / `--icon-accent`:
+light `#fdf4e0` / `#fffcf5` / `#1d4e79`, dark `#000000` /
+`#141414` / `#5b9bd5`), shipped as a light/dark pair of SVG
+files selected by `media="(prefers-color-scheme: light)"` and
+`media="(prefers-color-scheme: dark)"` on the two
+`<link rel="icon">` tags. Media attributes on the link tags are
+the mechanism, not a media query inside one SVG and not a PNG
+icon link beside the SVG: a PNG link can win over the SVG in
+Chrome and freeze the light icon in a dark browser. A surface
+that shares a host with another surface (read later, timer,
+edition, writing on the commonplace host; home on the
+dashboard host; handoff in intention) still gets its own
+glyph, swapped in with the surface. Native app icons carry
+light and dark variants on both Mac and iOS.
+
 ## Keyboard principles
 
 Keyboard is a primary input, not an accessibility extra. Every

@@ -71,7 +71,10 @@ backdrop behavior, fixed overlay with zero layout shift and
 no animation, runtime-built URLs, hints hidden by default; cards only for discrete units, never links; panels
 only for summary/stat blocks; header right side global-scope
 only, hairline 1px confined inside the page padding at 44px
-total, brand 15/600 lowercase with system details; sidebar at
+total, brand 15/600 lowercase with system details, app name
+lowercase in tab title/manifest/native display name, distinct
+light/dark favicon pair selected by `prefers-color-scheme`
+media on the icon link tags (no PNG icon link); sidebar at
 the shared 250px token; selected row square with straight bar,
 selected card accent border; count labels agree in number
 (1 issue, not 1 issues); serif only in reading text, mono only

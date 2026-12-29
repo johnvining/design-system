@@ -40,7 +40,11 @@ Vendored copies are pinned and drift-checked
   Vertical alignment is exact: shared row tracks and baselines,
   never eyeballed offsets.
 - Dense and keyboard-first; background refresh never moves the UI.
-- Lowercase app names in the brand position; header carries
+- Lowercase app names in the brand position, tab title,
+  manifest, and native display name; every web surface has a
+  distinct light/dark favicon pair selected by
+  `prefers-color-scheme` media on the icon link tags (see
+  Dark mode in `docs/guidelines.md`); header carries
   system details (counts) left and a few global icon actions /
   view options right. No refresh button where auto-refresh
   exists. One sidebar width token for every app.
