@@ -79,6 +79,10 @@ No token field, in any app, ever. No third-party service token
 either: tokens for outside services live on the server, which the
 app already trusts; an app asking the user for one is a bug.
 
+The v0.47.0 reference form is compile-verified on Mac (#16) and
+on iOS (#17) — one cross-platform form, with only keyboard and
+autocapitalization traits conditional on iOS.
+
 ## Validation
 
 Trim whitespace and trailing slashes. A bare host assumes `https`;
