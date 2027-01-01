@@ -50,9 +50,12 @@ the destructive action is the dialog's sole primary action.
 | Ctrl+0 | PDF zoom reset | Commonplace web | ctrl, never Cmd | active |
 
 Cmd+click always works on web (Ctrl+click off Mac): links
-are plain anchors with real hrefs, modified click opens a
-background tab, and no click handler intercepts,
-preventDefaults, or reroutes a Cmd/Ctrl-click on a link.
+are plain anchors with real hrefs, modified click and
+middle-click open a background tab, and no handler (click,
+auxclick, mousedown, dragstart, keydown) intercepts,
+preventDefaults, reroutes, or side-effects a modified or
+middle click on a link. Enter on a focused anchor is the
+link's, never a container toggle's.
 
 Two quick bars, never conflated. Ctrl+O opens the app's
 own app-specific quick bar, where the app has one.

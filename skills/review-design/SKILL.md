@@ -47,7 +47,10 @@ accept from a text field inside it, where Cmd-A accepts
 instead of staying native select-all, any web app action
 bound to a Cmd chord (Cmd-L/K/Enter/A/O/digit — web app
 shortcuts are Ctrl chords; Cmd stays system/browser,
-Cmd+click on plain anchors excepted as browser behavior;
+Cmd+click/middle-click on plain anchors excepted as browser
+behavior — flag any handler that intercepts or side-effects
+a modified/middle click on a link, any href="#" link, and
+any container key handler eating Enter on a focused anchor;
 native apps may use Cmd), or a destructive
 confirmation Ctrl-A can accept when it is not the sole
 primary action; reading text off the reading role tokens

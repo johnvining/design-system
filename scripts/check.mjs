@@ -102,5 +102,26 @@ for (const e of validateRegistry({ pages: [], entries: CROSS_APP_SHORTCUTS }))
   bad(`cross-app shortcuts: ${e}`);
 if (CROSS_APP_SHORTCUTS.map((e) => formatChord(e.chord)).join() !== "Ctrl-O,Ctrl-Shift-O")
   bad("cross-app shortcuts must be Ctrl-O (quick bar) and Ctrl-Shift-O (go to app)");
+// Link rule: plain anchors, modified/middle click is the
+// browser's background-tab gesture. Stated in guidelines,
+// shortcuts, and both skills; the embed keeps rows as real
+// anchors with Ctrl+Enter background-tab and no auxclick or
+// click interception.
+const applySkill = readFileSync("skills/apply-design-system/SKILL.md", "utf8");
+const reviewSkill = readFileSync("skills/review-design/SKILL.md", "utf8");
+for (const [name, text] of [["docs/guidelines.md", guidelines],
+                            ["docs/shortcuts.md", shortcuts],
+                            ["skills/apply-design-system/SKILL.md", applySkill],
+                            ["skills/review-design/SKILL.md", reviewSkill]])
+  if (!/middle-click/i.test(text)) bad(`${name} missing middle-click link rule`);
+if (!/e\.button !== 0/.test(guidelines))
+  bad("guidelines.md missing modified/middle-click guard shape");
+if (/href=\\?["']#|href=\\?["']javascript:/i.test(examples + embed))
+  bad("examples/embed carry a placeholder href");
+if (!/createElement\("a"\)/.test(embed) || !/\.href = entry\.href/.test(embed))
+  bad("embed/app-nav.js rows are not plain anchors with real hrefs");
+if (!/e\.ctrlKey\) window\.open\(shown\[selected\]\.href, "_blank"\)/.test(embed))
+  bad("embed/app-nav.js lost Ctrl+Enter background-tab");
+if (/auxclick/.test(embed)) bad("embed/app-nav.js intercepts auxclick (middle-click)");
 console.log(fail ? `${fail} check failures` : "design-system checks pass");
 process.exit(fail ? 1 : 0);

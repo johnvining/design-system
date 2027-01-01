@@ -608,13 +608,24 @@ the same keys mean the same thing in every app:
   text editing (Cmd-A/C/V/X/Z) is never intercepted.
 - Cmd+click always works on web (Ctrl+click off Mac): every
   link is a plain anchor with a real href, and a modified
-  click opens it in a background tab, always. No JavaScript
-  click handler may intercept, preventDefault, or reroute a
-  Cmd/Ctrl-click on a link — row-click, selection, and
-  in-app-navigation handlers must pass modified clicks on
-  anchors through untouched (check `closest("a")` with
-  meta/ctrl first and return). A title or label that goes
-  somewhere is an anchor, never a click handler on a div.
+  click opens it in a background tab, always. Middle-click
+  does the same; Shift+click (new window) and Alt+click
+  (download, where the browser offers it) are likewise the
+  browser's. No JavaScript handler — click, auxclick,
+  mousedown, pointerdown, dragstart, or keydown — may
+  intercept, preventDefault, reroute, or cause a side effect
+  (selection, sort, re-render, drag-arming) on a modified or
+  middle click on a link. Row-click, selection, drag, and
+  in-app-navigation handlers must pass such clicks on anchors
+  through untouched: check `e.button !== 0 || e.metaKey ||
+  e.ctrlKey || e.shiftKey || e.altKey` (and `closest("a")`
+  where the handler is not itself the link) first and return.
+  Enter on a focused anchor activates the link; a container
+  key handler must never preventDefault it into a toggle.
+  Quick bars: Enter same tab, Ctrl+Enter background tab with
+  the bar left open. A title or label that goes somewhere is
+  an anchor, never a click handler on a div, and never
+  `href="#"` or `href="javascript:..."`.
 - Browser- and system-reserved chords are never bound on
   web: every Cmd chord (Cmd-L address bar, Cmd-K,
   Cmd-Enter, Cmd-A, Cmd-O open-file, Cmd-T/W/N/R/D/S,

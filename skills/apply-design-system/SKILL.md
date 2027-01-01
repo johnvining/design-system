@@ -75,9 +75,11 @@ description: Build or change any app surface (web, iOS, Mac) using the shared to
    and advertised on web; Cmd+digit never (browser tab
    switching). Plain digits inert while typing and
    Option+digit from a text field also stay.
-   Cmd+click (Ctrl+click off Mac) always opens a link in a
-   background tab: plain anchors with real hrefs, no click
-   handler intercepts a modified click on a link.
+   Cmd+click (Ctrl+click off Mac) and middle-click always
+   open a link in a background tab: plain anchors with real
+   hrefs, no click/auxclick/mousedown/dragstart/keydown
+   handler intercepts or side-effects a modified or middle
+   click on a link; Enter on a focused anchor is the link's.
    Ctrl-A only (never Cmd-A) accepts any open dialog, even
    with focus in a text field inside it (Ctrl-A overrides
    select-all there; Cmd-A always stays native select-all).
